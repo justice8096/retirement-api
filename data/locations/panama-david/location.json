@@ -59,7 +59,7 @@
       "min": 300,
       "max": 560,
       "annualInflation": 0.03,
-      "notes": "Groceries for a couple run about $250-400 a month in Chiriqui, based on a general couple table of $250-350 and a real Boquete couple budget of $400. Dog food adds about $50-70 or more a month, but that figure is a 2019 Panama estimate, so the dog food part is weakly sourced.",
+      "notes": "Groceries for a couple run about $250-400 a month in Chiriqui, based on a general couple table of $250-350 and a real Boquete couple budget of $400. Dog food adds about $50-70 or more a month, but that figure is a 2019 Panama estimate, so the dog food part is weakly sourced. Shelf prices checked 2026-09-08 on the chains' online stores: a staples basket (items stocked by both chains, cheapest match in each) cost $113.28 at Super Baru and $114.53 at Super Xtra.",
       "sources": [
         {
           "title": "Six Places in Panama Where a Couple Can Live Well for $2000 a Month (or Less)",
@@ -80,6 +80,16 @@
           "title": "Atender mascotas es un negocio rentable en Panama (Panama America, 2019)",
           "url": "https://www.panamaamerica.com.pa/economia/atender-mascotas-es-un-negocio-rentable-en-panama-1125570",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Super Baru online store",
+          "url": "https://superbaru.com/",
+          "accessed": "2026-09-08"
+        },
+        {
+          "title": "Super Xtra online store",
+          "url": "https://superxtra.com/",
+          "accessed": "2026-09-08"
         }
       ],
       "lastVerified": "2026-11-06"
@@ -280,9 +290,9 @@
       "annualInflation": 0.03
     },
     "medicine": {
-      "min": 250,
-      "typical": 479,
-      "max": 700,
+      "min": 255,
+      "typical": 484,
+      "max": 705,
       "annualInflation": 0.04,
       "notes": "Monthly prescription medication costs for household"
     },
@@ -323,7 +333,8 @@
     "qualityRating": 6,
     "dentalIncluded": false,
     "waitTimes": "Moderate; good for a regional city",
-    "prescriptionCoverage": "Good availability at local pharmacies"
+    "prescriptionCoverage": "Good availability at local pharmacies",
+    "notes": "Two private hospitals, Hospital Chiriqui and Centro Medico Mae Lewis, carry nearly every specialty in the province. Expats report English-speaking specialists at both, though reception is often Spanish only. Hospital Regional Rafael Hernandez is the public CSS hospital for adults and works in Spanish."
   },
   "lifestyle": {
     "internetSpeed": "50-100Mbps",
@@ -377,5 +388,34 @@
   "coordinates": {
     "lat": 8.4273,
     "lon": -82.4309
+  },
+  "internetOptions": {
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps"
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call"
+  },
+  "powerInfrastructure": {
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }

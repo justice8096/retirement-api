@@ -347,5 +347,38 @@
   "coordinates": {
     "lat": 8.612,
     "lon": -80.126
+  },
+  "internetOptions": {
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps",
+    "localBroadband": "Local broadband quality is uncertain; plan on Starlink."
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call",
+    "climateRiskForColdBreeds": "low",
+    "avgHighTempF": 75
+  },
+  "powerInfrastructure": {
+    "gridReliability": "fair",
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }

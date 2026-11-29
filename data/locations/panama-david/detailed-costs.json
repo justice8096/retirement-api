@@ -1,9 +1,9 @@
 {
   "medicine": {
     "monthlyPrescriptionCosts": {
-      "min": 383,
-      "typical": 479,
-      "max": 529
+      "min": 388,
+      "typical": 484,
+      "max": 534
     },
     "commonMedications": [
       {
@@ -50,9 +50,9 @@
       },
       {
         "name": "Metformin 500mg [P2]",
-        "monthlyCost": 6,
+        "monthlyCost": 7,
         "withoutInsurance": 8,
-        "coverageNote": "Inexpensive generic"
+        "coverageNote": "About $7.25 a month; sold without a prescription at most pharmacies."
       },
       {
         "name": "Allopurinol [P2]",
@@ -62,9 +62,9 @@
       },
       {
         "name": "Lisinopril [P2]",
-        "monthlyCost": 8,
+        "monthlyCost": 12,
         "withoutInsurance": 12,
-        "coverageNote": "Generic available"
+        "coverageNote": "About $11.56 a month; sold without a prescription."
       },
       {
         "name": "Topiramate [P2]",
@@ -85,8 +85,8 @@
         "coverageNote": "Generic widely available"
       }
     ],
-    "pharmacyAccess": "Farmacia Arrocha (major chain), Metro Plus, and independent farmacias. Many medications available without prescription. Zona Libre in Colón offers discounted medications.",
-    "notes": "Panama has no universal drug coverage for expats. CSS (Caja de Seguro Social) covers residents who contribute. Most expats pay cash. Pensionado visa holders get 15-25% pharmacy discounts. GLP-1 drugs are expensive as they must be imported."
+    "pharmacyAccess": "Farmacia Arrocha (major chain), Metro Plus, and independent farmacias. Many medications available without prescription. Zona Libre in Colón offers discounted medications. Farmacias El Javillo (6:00 AM to 9:30 PM, home delivery), Arrocha (7:00 AM to 10:00 PM), Metro Plus and Farmacias Revilla all have David branches.",
+    "notes": "Panama has no universal drug coverage for expats. CSS (Caja de Seguro Social) covers residents who contribute. Most expats pay cash. Pensionado holders get 10% off prescription medicines. GLP-1 drugs are expensive as they must be imported. Law 419 of 2024 set up centralized medicine purchasing, expected to lower prices a further 20-30%, and the low-cost medicine program covers 140 essential drugs at 110 participating pharmacies."
   },
   "cellPhone": {
     "monthlyBudget": {
@@ -541,6 +541,18 @@
         "type": "supermarket",
         "website": "https://www.elrey.com/",
         "notes": "Local chain with competitive pricing"
+      },
+      {
+        "name": "Super Baru",
+        "type": "supermarket",
+        "website": "https://superbaru.com/",
+        "notes": "Regional Chiriqui chain: Bajo Boquete plus six David stores. Fresh meat and produce by the kilo; carries Bowl & Basket and Essential Everyday US private labels."
+      },
+      {
+        "name": "Super Xtra",
+        "type": "supermarket",
+        "website": "https://superxtra.com/",
+        "notes": "National discount chain at Los Algarrobos (Dolega, on the Boquete road), David Este and David Sur. Pharmacy, pet, household and hardware departments."
       }
     ]
   },
@@ -550,7 +562,7 @@
     "gpVisit": {
       "withInsurance": 15,
       "withoutInsurance": 40,
-      "notes": "Private GP visits $30-50. Pensionado discount 15-25% at many providers."
+      "notes": "Private GP visits $30-50. Pensionado discount: 20% on consultations."
     },
     "specialist": {
       "withInsurance": 25,
@@ -572,7 +584,7 @@
       "crown": 250,
       "notes": "Good quality dental care. Prices 40-60% less than US."
     },
-    "notes": "Panama has Johns Hopkins-affiliated hospital. Pensionado visa holders get 15-25% discounts on healthcare. Panama City has best facilities."
+    "notes": "Panama has Johns Hopkins-affiliated hospital. Pensionado discounts: 20% on medical consultations, 15% on hospital bills, 15% on dental and eye exams, 10% on prescription medicines. Panama City has best facilities."
   },
   "personalCare": {
     "hairCare": {
@@ -635,7 +647,7 @@
       },
       {
         "name": "Medical Services",
-        "description": "15-25% off medical consultations, dental, eye exams, and hospital services.",
+        "description": "20% off medical consultations, 15% off hospital bills, 15% off dental and eye exams, 10% off prescription medicines.",
         "eligibilityAge": 55
       },
       {

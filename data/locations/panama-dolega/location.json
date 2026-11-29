@@ -56,8 +56,20 @@
       "min": 590,
       "max": 940,
       "typical": 760,
-      "notes": "2 adults + pet food; shop primarily in David (Super Baru, PriceSmart, Romero). Local Dolega market for produce. Prices similar to Boquete — same regional supply chain. Basket model kept on the 2026-11-06 refresh: INEC food CPI +2.1% y/y to Sep 2026.",
-      "annualInflation": 0.03
+      "notes": "2 adults + pet food; shop primarily in David (Super Baru, PriceSmart, Romero). Local Dolega market for produce. Prices similar to Boquete — same regional supply chain. Basket model kept on the 2026-11-06 refresh: INEC food CPI +2.1% y/y to Sep 2026. Shelf prices checked 2026-09-08 on the chains' online stores: a staples basket (items stocked by both chains, cheapest match in each) cost $113.28 at Super Baru and $114.53 at Super Xtra.",
+      "annualInflation": 0.03,
+      "sources": [
+        {
+          "title": "Super Baru online store",
+          "url": "https://superbaru.com/",
+          "accessed": "2026-09-08"
+        },
+        {
+          "title": "Super Xtra online store",
+          "url": "https://superxtra.com/",
+          "accessed": "2026-09-08"
+        }
+      ]
     },
     "utilities": {
       "min": 50,
@@ -304,9 +316,9 @@
       "lastVerified": "2026-11-09"
     },
     "medicine": {
-      "min": 383,
-      "typical": 479,
-      "max": 529,
+      "min": 388,
+      "typical": 484,
+      "max": 534,
       "annualInflation": 0.045,
       "notes": "Monthly prescription medication costs for household. Farmacia Arrocha and local pharmacies in David carry most common medications at Panama prices."
     },
@@ -347,7 +359,8 @@
     "qualityRating": 6,
     "waitTimes": "low for private in David",
     "dentalIncluded": false,
-    "prescriptionCoverage": "varies by plan; good pharmacy availability in David"
+    "prescriptionCoverage": "varies by plan; good pharmacy availability in David",
+    "notes": "Dolega has no specialist practices of its own. Primary care is in Dolega or Boquete; specialists are in David, 15 to 20 minutes away, at Hospital Chiriqui and Centro Medico Mae Lewis."
   },
   "lifestyle": {
     "internetSpeed": "50-150Mbps; fiber expanding but patchier than Boquete",
@@ -406,5 +419,34 @@
   "coordinates": {
     "lat": 8.534,
     "lon": -82.416
+  },
+  "internetOptions": {
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps"
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call"
+  },
+  "powerInfrastructure": {
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }
