@@ -302,6 +302,14 @@ export interface MonteCarloParams {
      *  $). Clamped to [0, monthlyIncome]. Grows at `incGrowth` alongside
      *  `income`. */
     ssMonthlyIncome?: number;
+    /**
+     * Months from the first month of the simulation before the Social
+     * Security slice starts paying: 0 = from the start, 2 = first check in
+     * the third month (March of year 0). Until then the slice is left out of
+     * the year's cash and of its taxable Social Security. Needs
+     * `ssMonthlyIncome`; without it there is no slice to delay.
+     */
+    ssStartMonth?: number;
     /** Sim year (0-indexed) at which the scheduled SS benefit reduction
      *  fires. Negative or zero ⇒ the cut is already in effect at year 0.
      *  Undefined ⇒ no cut is modeled. */

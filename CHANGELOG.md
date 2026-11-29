@@ -24,6 +24,11 @@ All notable changes to `retirement-api`. Format based on
   still runs. Whole-year schedules produce identical results to before
   (checked against the previous engine on nine seeded scenarios).
 
+- **Partial-year Social Security**: `ssStartMonth` on the run params delays
+  the `ssMonthlyIncome` slice by that many months from the start of the run
+  (2 = first check in March of year 0). Unpaid months are left out of the
+  year's cash and of its taxable Social Security. Other income is not delayed.
+
 ### Data
 - **us-virginia (Fairfax)**: eCOBRA at $3,609/mo for two adults is the
   selected pre-Medicare coverage (12-month limit). ACA benchmark silver

@@ -299,6 +299,14 @@ export interface MonteCarloParams {
    *  $). Clamped to [0, monthlyIncome]. Grows at `incGrowth` alongside
    *  `income`. */
   ssMonthlyIncome?: number;
+  /**
+   * Months from the first month of the simulation before the Social
+   * Security slice starts paying: 0 = from the start, 2 = first check in
+   * the third month (March of year 0). Until then the slice is left out of
+   * the year's cash and of its taxable Social Security. Needs
+   * `ssMonthlyIncome`; without it there is no slice to delay.
+   */
+  ssStartMonth?: number;
   /** Sim year (0-indexed) at which the scheduled SS benefit reduction
    *  fires. Negative or zero ⇒ the cut is already in effect at year 0.
    *  Undefined ⇒ no cut is modeled. */
@@ -1528,6 +1536,8 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
     // `incGrowth` alongside `income`; at `ssCutSimYear` it is reduced once by
     // (1 - ssCutFactor). No cut year ⇒ the slice is inert.
     const ssCutFactor = p.ssCutFactor ?? 0.77;
+    const ssStartRaw = Math.floor(p.ssStartMonth ?? 0);
+    const ssStartMonth = isFinite(ssStartRaw) ? Math.max(0, ssStartRaw) : 0;
     let ssIncome = Math.min(Math.max(p.ssMonthlyIncome ?? 0, 0), monthlyIncome);
     let ssCutApplied = false;
     // Part-time income tracked separately so it can cliff to zero at
@@ -1928,7 +1938,10 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       // can be reduced (favorable FX, costShockMult between 0 and 1) but cannot
       // fund the portfolio.
       const costAnnualWithShock = Math.max(0, cost * 12 * costShockMult);
-      bal += (income + activePartTime) * 12 - costAnnualWithShock + hsaDraw;
+      // Social Security not yet started: the unpaid months of this year.
+      const ssUnpaidMonths = Math.min(12, Math.max(0, ssStartMonth - y * 12));
+      const ssUnpaidAnnual = ssUnpaidMonths > 0 ? ssIncome * ssUnpaidMonths : 0;
+      bal += (income + activePartTime) * 12 - ssUnpaidAnnual - costAnnualWithShock + hsaDraw;
 
       // Primary-residence mortgage P+I (Todo #28). Sticky — NO cumInfl
       // multiplier (mortgage payments are nominal) and NO costShockMult
@@ -1956,7 +1969,7 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       if (rmdOn && rmdAcc) {
         // 1. Attribute the year's spending shortfall to buckets.
         const mortgageAnnual = (mortgageMonthlyPayment > 0 && y < mortgageEndYear) ? mortgageMonthlyPayment * 12 : 0;
-        const netCash = (income + activePartTime) * 12 - costAnnualWithShock + hsaDraw
+        const netCash = (income + activePartTime) * 12 - ssUnpaidAnnual - costAnnualWithShock + hsaDraw
           - mortgageAnnual - householdExtraAnnual * cumInfl;
         const tradTotalBefore = trad.reduce((s, v) => s + v, 0);
         const otherBefore = Math.max(0, (bal - netCash) - tradTotalBefore);
@@ -1989,8 +2002,10 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
         // Tax position for this year (nominal USD). Voluntary pre-tax draws
         // count as ordinary income already on the return; conversions stack
         // on top of them, then the forced RMD excess on top of both.
-        const ssAnnualNow = (p.ssMonthlyIncome != null ? ssIncome : income) * 12;
-        const otherOrdinaryNow = Math.max(0, income * 12 - ssAnnualNow) + activePartTime * 12 + voluntaryTrad;
+        const ssAnnualFull = (p.ssMonthlyIncome != null ? ssIncome : income) * 12;
+        // Only the months actually paid count as Social Security income.
+        const ssAnnualNow = Math.max(0, ssAnnualFull - ssUnpaidAnnual);
+        const otherOrdinaryNow = Math.max(0, income * 12 - ssAnnualFull) + activePartTime * 12 + voluntaryTrad;
         let livingAdults = 0;
         let filers65 = 0;
         for (let i = 0; i < rmdAdults.length; i++) {
