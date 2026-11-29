@@ -317,6 +317,18 @@ export default async function locationRoutes(app: FastifyInstance): Promise<void
         };
       }
 
+      // Pre-Medicare coverage choice (COBRA / ACA options) — same _units
+      // treatment so UIs know the premiums are whole USD per month and
+      // maxMonths is a duration, not money.
+      const coverage = healthcare?.preMedicareCoverage as Record<string, unknown> | undefined;
+      if (coverage && Array.isArray(coverage.options)) {
+        coverage._units = {
+          monthly2Adult: { encoding: 'amount', currency: 'USD', periodicity: 'month' },
+          monthlySingle: { encoding: 'amount', currency: 'USD', periodicity: 'month' },
+          maxMonths: { encoding: 'count', unit: 'month' },
+        };
+      }
+
       // Dyscalculia F-208 — flag non-US locations explicitly so consumers
       // don't have to infer from field absence.
       if (healthcare && loc.country !== 'United States' && !aca) {

@@ -85,7 +85,13 @@ function segmentCostAtYear(m, y, p, survivorPhase = false, magiAugment = 0) {
             const medicareCount = adults.filter(by => (calYear - by) >= 65).length;
             const acaCount = nAdults - medicareCount;
             const medicarePerAdult = medicareTotal / nAdults;
-            const acaFullPerAdult = (m.acaUnsubsidizedMonthly ?? 0) / nAdults;
+            // Chosen pre-Medicare coverage (COBRA / full-price ACA) replaces the
+            // ACA benchmark while it lasts. `years` is counted from sim year 0.
+            const chosen = m.preMedicareCoverage;
+            const chosenActive = !!chosen && chosen.monthly > 0
+                && (chosen.years == null || y < chosen.years);
+            const acaFullPerAdult = (chosenActive ? chosen.monthly : (m.acaUnsubsidizedMonthly ?? 0)) / nAdults;
+            const subsidyAllowed = !chosenActive || chosen.subsidyEligible === true;
             // Year-aware MAGI: transition value in year 0, steady state thereafter.
             // Plus optional caller-supplied augmentation for inherited-IRA drain
             // years (#31 priority 5) — the per-year distribution from a SECURE Act
@@ -114,9 +120,9 @@ function segmentCostAtYear(m, y, p, survivorPhase = false, magiAugment = 0) {
                 const cap = m.acaSubsidyCapPct ?? 0.085;
                 annualCap = magi * cap;
             }
-            const acaPerAdult = acaCount > 0 && magi > 0 && isFinite(annualCap)
+            const acaPerAdult = subsidyAllowed && acaCount > 0 && magi > 0 && isFinite(annualCap)
                 ? Math.min(acaFullPerAdult, (annualCap / 12) / acaCount)
-                : acaFullPerAdult; // above cliff (or zero MAGI) → full sticker
+                : acaFullPerAdult; // above cliff, zero MAGI, or not subsidy-eligible → full sticker
             healthcare = medicareCount * medicarePerAdult + acaCount * acaPerAdult;
         }
     }
@@ -572,6 +578,10 @@ export function runMonteCarlo(p) {
                 }
             }
             const ageTransition = ageTransitionAtYear(y, p);
+            // Time-limited chosen coverage (COBRA) lapses at the start of year
+            // `years`: reprice the active segment so it drops to the ACA benchmark.
+            const coverageLapse = y > 0
+                && activeSegmentAt(y, trialSchedule).preMedicareCoverage?.years === y;
             // Location swap at the start of the year: new cost = new baseCost
             // scaled by accumulated inflation so we move to "$X in today's dollars".
             // FX resets (new currency baseline). Optional one-time move cost.
@@ -586,8 +596,9 @@ export function runMonteCarlo(p) {
                 if (m.moveCostUSD)
                     bal -= m.moveCostUSD;
             }
-            else if (ageTransition) {
-                // Medicare crossover or any age-65 transition in a US segment —
+            else if (ageTransition || coverageLapse) {
+                // Medicare crossover or any age-65 transition in a US segment (or a
+                // chosen pre-Medicare coverage running out) —
                 // recompute the segment's cost without resetting FX. Reads from
                 // `trialSchedule` so a post-spouseDeath survivor-relocation
                 // (#31 priority 4) sticks across the transition.

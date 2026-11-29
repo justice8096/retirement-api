@@ -124,34 +124,24 @@
       "lastVerified": "2026-11-20"
     },
     "healthcarePreMedicare": {
-      "min": 1712,
-      "max": 2332,
-      "typical": 2332,
+      "min": 1781,
+      "max": 2405,
+      "typical": 2405,
       "annualInflation": 0.06,
-      "notes": "KFF 2027 Virginia statewide averages for a 40-year-old are bronze $403, benchmark silver $549 and lowest gold $518, scaled to age 60 with the federal default age curve (2.714/1.278) for two people. Lowest gold ($2,200 for two) is below benchmark silver because of silver loading, so max is set to the benchmark. These are statewide averages, not Fairfax-specific.",
+      "notes": "ACA benchmark silver for 2 adults aged 63 and 62, 2027 plan year, before any premium tax credit. Fairfax County. Min is the lowest-priced bronze (Kaiser, $346.96 at age 30) for the same two adults; max is the benchmark, because the lowest gold ($445.62 at age 30) is priced under benchmark silver. Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
       "sources": [
+        {
+          "title": "Health Insurance Plans in Northern Virginia Suburbs (Fairfax, Loudoun and Prince William), 2027 (Policymage)",
+          "url": "https://policymage.com/best-health-insurance-in-virginia/nova-suburbs-fairfax-loudoun",
+          "accessed": "2026-11-29"
+        },
         {
           "title": "KFF Average Monthly Marketplace Premiums by Metal Tier",
           "url": "https://www.kff.org/affordable-care-act/state-indicator/average-marketplace-premiums-by-metal-tier/",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "KFF Marketplace Average Benchmark Premiums",
-          "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "2027 Rate Changes - Virginia (ACASignups)",
-          "url": "https://acasignups.net/node/9968",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "Virginia ACA marketplace (healthinsurance.org)",
-          "url": "https://www.healthinsurance.org/aca-marketplace/virginia/",
-          "accessed": "2026-11-06"
+          "accessed": "2026-11-29"
         }
       ],
-      "lastVerified": "2026-11-06"
+      "lastVerified": "2026-11-29"
     },
     "insurance": {
       "min": 8,
@@ -403,13 +393,52 @@
     "prescriptionCoverage": "Part D plan",
     "notes": "Inova Fairfax Medical Center (Level I trauma), Virginia Hospital Center, access to Johns Hopkins/Georgetown specialists. Excellent healthcare infrastructure.",
     "acaMarketplace": {
-      "benchmarkSilverMonthly2Adult": 2300,
-      "benchmarkSilverMonthlySingle": 1150,
+      "benchmarkSilverMonthly2Adult": 2405,
+      "benchmarkSilverMonthlySingle": 1203,
       "premiumCapPctOfIncome": 0.085,
       "rateArea": "Fairfax County",
-      "notes": "NOVA marketplace: Anthem HealthKeepers, CareFirst, Kaiser. Metro pricing.",
+      "notes": "Virginia's Insurance Marketplace, 2027 plan year. Benchmark silver $468.62/mo at age 30 for the Fairfax / Loudoun / Prince William area, scaled to two adults aged 63 and 62 with the federal age curve. Sentara has the lowest-priced silver; Kaiser the lowest bronze and gold.",
       "estimationLevel": "county",
-      "disclaimer": "Estimated ±15% vs healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "disclaimer": "Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "planYear": 2027
+    },
+    "preMedicareCoverage": {
+      "selected": "ecobra",
+      "options": [
+        {
+          "id": "ecobra",
+          "type": "cobra",
+          "label": "eCOBRA (employer plan continuation)",
+          "monthly2Adult": 3609,
+          "subsidyEligible": false,
+          "maxMonths": 12,
+          "notes": "Household choice for the 2027 bridge. Virginia state continuation of the Core Interface group plan, confirmed by the employer for up to 12 months; the plan uses 10 months in 2027. Not eligible for the premium tax credit.",
+          "source": "Employer quote, as recorded by Justice",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-full-price",
+          "type": "aca",
+          "label": "ACA benchmark silver, full price",
+          "monthly2Adult": 2405,
+          "monthlySingle": 1203,
+          "subsidyEligible": false,
+          "notes": "Benchmark silver (second-lowest-cost silver) at the full sticker price. No premium tax credit applied, whatever the income.",
+          "source": "policymage.com Northern Virginia Suburbs page (2027 rates, updated 2026-11-04), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-subsidized",
+          "type": "aca",
+          "label": "ACA benchmark silver, with tax credit",
+          "monthly2Adult": 2405,
+          "monthlySingle": 1203,
+          "subsidyEligible": true,
+          "notes": "Same plan with the premium tax credit applied (income at or under 400% of the poverty level).",
+          "source": "policymage.com Northern Virginia Suburbs page (2027 rates, updated 2026-11-04), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        }
+      ]
     }
   },
   "lifestyle": {

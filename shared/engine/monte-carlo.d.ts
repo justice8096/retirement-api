@@ -94,6 +94,26 @@ export interface LocationMove {
     acaUnsubsidizedMonthly?: number;
     /** US location: ACA premium cap as fraction of MAGI (e.g. 0.085 = 8.5%). */
     acaSubsidyCapPct?: number;
+    /**
+     * US location: the household's chosen pre-Medicare coverage when it is not
+     * the plain subsidised ACA benchmark (e.g. COBRA / eCOBRA, or an ACA plan
+     * priced at the full sticker). While it applies, under-65 adults are priced
+     * on `monthly` instead of `acaUnsubsidizedMonthly`, and the premium tax
+     * credit is skipped unless `subsidyEligible` is true. See
+     * `pre-medicare-coverage.ts`.
+     */
+    preMedicareCoverage?: {
+        /** Monthly premium for the whole household (today's $). */
+        monthly: number;
+        /** False for COBRA and for full-price ACA: no subsidy cap is applied. */
+        subsidyEligible: boolean;
+        /**
+         * Whole simulation years the coverage lasts, counted from year 0
+         * (COBRA continuation limit). After that the segment falls back to
+         * `acaUnsubsidizedMonthly` with normal subsidy rules. Omit = no limit.
+         */
+        years?: number;
+    };
     /** Foreign location: monthly healthcare from stored data (public system or local private). */
     foreignHealthcareMonthly?: number;
     /** True if this is a US location — drives Medicare eligibility. */
