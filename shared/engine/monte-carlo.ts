@@ -85,6 +85,14 @@ export interface OneTimeIncome {
 export interface LocationMove {
   /** Year from simulation start when this segment begins (0 = start). */
   fromYear: number;
+  /**
+   * Month within `fromYear` when this segment begins: 0 = January through
+   * 11 = December. Omitted or 0 = the start of the year (legacy behaviour).
+   * A year that holds more than one segment is priced as the month-weighted
+   * average of those segments. Currency handling for that year follows the
+   * last segment to start in it.
+   */
+  fromMonth?: number;
   /** Baseline monthly cost of living at this location, in today's USD. */
   baseCost: number;
   /** Whether this location's currency is not USD. */
@@ -130,6 +138,13 @@ export interface LocationMove {
      * `acaUnsubsidizedMonthly` with normal subsidy rules. Omit = no limit.
      */
     years?: number;
+    /**
+     * Months the coverage lasts, counted from the first month of the
+     * simulation. Wins over `years` when both are set, and may end
+     * mid-year: that year is priced part on this coverage, part on the
+     * ACA benchmark.
+     */
+    months?: number;
   };
   /** Foreign location: monthly healthcare from stored data (public system or local private). */
   foreignHealthcareMonthly?: number;
@@ -332,6 +347,15 @@ export interface MonteCarloParams {
    * their ACA baseline regardless of year.
    */
   adultBirthYears?: number[];
+  /**
+   * A US plan the household keeps paying after it moves abroad (for
+   * example COBRA carried for a few months). Added on top of a foreign
+   * segment's own healthcare for the under-65 share of the household,
+   * for the months it still runs. `months` counts from the first month
+   * of the simulation. US segments ignore it: their own
+   * `preMedicareCoverage` already prices the plan.
+   */
+  carriedCoverage?: { monthly: number; months: number };
   /** Calendar year at sim start (y=0). Defaults to current year. */
   simStartYear?: number;
   /** MAGI for ACA subsidy calc. Held constant across the sim (v1 simplification). */
@@ -929,7 +953,7 @@ interface SegmentCost {
   healthcare: number;
 }
 
-function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, survivorPhase = false, magiAugment = 0): SegmentCost {
+function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, survivorPhase = false, magiAugment = 0, range: MonthRange = FULL_YEAR): SegmentCost {
   if (m.nonHealthcareBase == null) return { total: m.baseCost, healthcare: 0 };
   // Survivor-phase overrides: single-filer tax, single-IRMAA Medicare, and a
   // ratio applied to the non-tax / non-healthcare lifestyle portion.
@@ -981,10 +1005,13 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
       // Chosen pre-Medicare coverage (COBRA / full-price ACA) replaces the
       // ACA benchmark while it lasts. `years` is counted from sim year 0.
       const chosen = m.preMedicareCoverage;
-      const chosenActive = !!chosen && chosen.monthly > 0
-        && (chosen.years == null || y < chosen.years);
-      const acaFullPerAdult = (chosenActive ? chosen!.monthly : (m.acaUnsubsidizedMonthly ?? 0)) / nAdults;
-      const subsidyAllowed = !chosenActive || chosen!.subsidyEligible === true;
+      // Share of this year's months (within `range`) the chosen coverage runs.
+      const chosenShare = chosen && chosen.monthly > 0
+        ? coveredShare(coverageLimitMonths(chosen), y, range)
+        : 0;
+      const benchmarkPerAdult = (m.acaUnsubsidizedMonthly ?? 0) / nAdults;
+      const chosenPerAdult = chosenShare > 0 ? chosen!.monthly / nAdults : 0;
+      const chosenSubsidy = chosen?.subsidyEligible === true;
       // Year-aware MAGI: transition value in year 0, steady state thereafter.
       // Plus optional caller-supplied augmentation for inherited-IRA drain
       // years (#31 priority 5) — the per-year distribution from a SECURE Act
@@ -1014,9 +1041,13 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
         annualCap = magi * cap;
       }
 
-      const acaPerAdult = subsidyAllowed && acaCount > 0 && magi > 0 && isFinite(annualCap)
-        ? Math.min(acaFullPerAdult, (annualCap / 12) / acaCount)
-        : acaFullPerAdult; // above cliff, zero MAGI, or not subsidy-eligible → full sticker
+      const priced = (fullPerAdult: number, subsidyAllowed: boolean): number =>
+        subsidyAllowed && acaCount > 0 && magi > 0 && isFinite(annualCap)
+          ? Math.min(fullPerAdult, (annualCap / 12) / acaCount)
+          : fullPerAdult; // above cliff, zero MAGI, or not subsidy-eligible: full sticker
+      const acaPerAdult = chosenShare >= 1 ? priced(chosenPerAdult, chosenSubsidy)
+        : chosenShare <= 0 ? priced(benchmarkPerAdult, true)
+        : chosenShare * priced(chosenPerAdult, chosenSubsidy) + (1 - chosenShare) * priced(benchmarkPerAdult, true);
       healthcare = medicareCount * medicarePerAdult + acaCount * acaPerAdult;
     }
   } else {
@@ -1026,6 +1057,18 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
     // adjusting `foreignHealthcareMonthly` directly per segment, or via the
     // lifestyle ratio on `nonHealthcareBase` — but not here).
     healthcare = m.foreignHealthcareMonthly ?? 0;
+    // A US plan kept after the move abroad, for the months it still runs.
+    const carried = p.carriedCoverage;
+    if (carried && carried.monthly > 0) {
+      const share = coveredShare(Math.max(0, carried.months), y, range);
+      if (share > 0) {
+        const ages = p.adultBirthYears ?? [];
+        const under65 = ages.length
+          ? ages.filter(by => (calYear - by) < 65).length / ages.length
+          : 1;
+        healthcare += carried.monthly * under65 * share;
+      }
+    }
   }
 
   // Lifestyle ratio scales the non-tax / non-healthcare portion only —
@@ -1036,6 +1079,89 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
     total: m.nonHealthcareBase * lifestyleRatio + tax + healthcare,
     healthcare,
   };
+}
+
+/** Months [from, to) within one simulation year (0 = January, 12 = year end). */
+interface MonthRange { from: number; to: number }
+const FULL_YEAR: MonthRange = { from: 0, to: 12 };
+
+/** Absolute month (from the start of the simulation) a segment begins. */
+export function moveStartMonth(m: LocationMove): number {
+  const raw = Math.floor(m.fromMonth ?? 0);
+  const month = isFinite(raw) ? Math.min(11, Math.max(0, raw)) : 0;
+  return m.fromYear * 12 + month;
+}
+
+/** Absolute month at which a time-limited coverage ends (Infinity = no limit). */
+function coverageLimitMonths(c: { years?: number; months?: number } | undefined): number {
+  if (!c) return Infinity;
+  if (c.months != null) return Math.max(0, c.months);
+  if (c.years != null) return Math.max(0, c.years) * 12;
+  return Infinity;
+}
+
+/** Share (0..1) of the months in `range` of year `y` that fall before `limitMonths`. */
+function coveredShare(limitMonths: number, y: number, range: MonthRange): number {
+  const len = range.to - range.from;
+  if (len <= 0) return 0;
+  const covered = Math.min(range.to, limitMonths - y * 12) - range.from;
+  return Math.min(1, Math.max(0, covered / len));
+}
+
+/**
+ * The segments in effect during year `y` and the months each one covers.
+ * `sched` must be sorted by start month. The first entry is the starting
+ * location and always begins at month 0. A later entry that also starts at
+ * month 0 is ignored, as it always has been (legacy: a second year-0 entry
+ * is not a move). Entries sharing a later start month: the last one wins.
+ */
+function piecesForYear(y: number, sched: LocationMove[]): { seg: LocationMove; range: MonthRange }[] {
+  const yearStart = y * 12;
+  const yearEnd = yearStart + 12;
+  const eff: { seg: LocationMove; start: number }[] = [];
+  sched.forEach((seg, i) => {
+    const start = i === 0 ? 0 : moveStartMonth(seg);
+    if (i > 0 && start === 0) return;
+    eff.push({ seg, start });
+  });
+  const out: { seg: LocationMove; range: MonthRange }[] = [];
+  for (let i = 0; i < eff.length; i++) {
+    const lo = Math.max(eff[i].start, yearStart);
+    const hi = Math.min(i + 1 < eff.length ? eff[i + 1].start : Infinity, yearEnd);
+    if (hi > lo) out.push({ seg: eff[i].seg, range: { from: lo - yearStart, to: hi - yearStart } });
+  }
+  return out.length ? out : [{ seg: sched[sched.length - 1], range: FULL_YEAR }];
+}
+
+/** Month-weighted cost of year `y` across every segment in effect that year. */
+function blendedCostAtYear(y: number, sched: LocationMove[], p: MonteCarloParams, survivorPhase = false, magiAugment = 0): SegmentCost {
+  const pieces = piecesForYear(y, sched);
+  if (pieces.length === 1) return segmentCostAtYear(pieces[0].seg, y, p, survivorPhase, magiAugment, pieces[0].range);
+  let total = 0;
+  let healthcare = 0;
+  for (const piece of pieces) {
+    const weight = (piece.range.to - piece.range.from) / 12;
+    const sc = segmentCostAtYear(piece.seg, y, p, survivorPhase, magiAugment, piece.range);
+    total += weight * sc.total;
+    healthcare += weight * sc.healthcare;
+  }
+  return { total, healthcare };
+}
+
+/**
+ * Must year `y` be repriced even though no move or birthday falls in it?
+ * Yes when the year before was split across locations (the new location now
+ * applies for a full year), or when a time-limited coverage ends during the
+ * year before, at the turn of the year, or during this year.
+ */
+function blendNeedsReprice(y: number, sched: LocationMove[], p: MonteCarloParams): boolean {
+  if (y <= 0) return false;
+  const before = piecesForYear(y - 1, sched);
+  if (before.length > 1) return true;
+  const limits = [p.carriedCoverage ? Math.max(0, p.carriedCoverage.months) : Infinity];
+  for (const piece of before) limits.push(coverageLimitMonths(piece.seg.preMedicareCoverage));
+  for (const piece of piecesForYear(y, sched)) limits.push(coverageLimitMonths(piece.seg.preMedicareCoverage));
+  return limits.some(limit => isFinite(limit) && limit > (y - 1) * 12 && limit < (y + 1) * 12);
 }
 
 /** Whether any adult crosses 65 exactly at calendar year (simStartYear + y). */
@@ -1169,9 +1295,14 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
   // `m.isUS` (Medicaid spend-down, US-specific Medicare swap) work for
   // legacy callers without forcing them to provide a full LocationMove.
   const schedule: LocationMove[] = p.moveSchedule?.length
-    ? [...p.moveSchedule].sort((a, b) => a.fromYear - b.fromYear)
+    ? [...p.moveSchedule].sort((a, b) => moveStartMonth(a) - moveStartMonth(b))
     : [{ fromYear: 0, baseCost, isForeign, isUS: !isForeign, fxDrift: drift }];
   const initial = schedule[0];
+  // Years that need a cost reprice with no move or birthday in them (the
+  // year after a mid-year move; a coverage limit ending). Same for every
+  // trial unless a survivor relocation rewrites the trial's schedule.
+  const repriceYears: boolean[] = [];
+  for (let yy = 0; yy < p.years; yy++) repriceYears.push(blendNeedsReprice(yy, schedule, p));
 
   // Unified Life Events timeline (#31 steps 2a + 2b + 2c).
   // `compileLifeEvents` projects legacy fields (oneTimeExpenses,
@@ -1407,7 +1538,7 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
     // otherwise the legacy flat `baseCost`. `costHealthcare` tracks the
     // healthcare-only portion of `cost` in parallel — used for HSA draw
     // each year (#33 item 3).
-    let { total: cost, healthcare: costHealthcare } = segmentCostAtYear(initial, 0, p, false, magiAugmentByYear[0] ?? 0);
+    let { total: cost, healthcare: costHealthcare } = blendedCostAtYear(0, schedule, p, false, magiAugmentByYear[0] ?? 0);
     let curIsForeign = initial.isForeign;
     let curDrift = initial.fxDrift ?? drift;
     let fxMult = 1;
@@ -1487,29 +1618,49 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       // updating `moveEvent` so we end on the last match — byte-identical
       // to the legacy Map semantics for callers using `moveSchedule`.
       let moveEvent: { kind: 'move'; year: number; segment: LocationMove } | null = null;
-      if (y > 0 && eventsThisYear) {
+      // Mid-year moves: the latest-starting move of the year sets the
+      // location going forward; earlier moves in the same year still
+      // happened, so their one-time move costs are still paid.
+      let earlierMoveCosts = 0;
+      if (eventsThisYear) {
         for (const ev of eventsThisYear) {
-          if (ev.kind === 'move') moveEvent = ev;
+          if (ev.kind !== 'move') continue;
+          const start = moveStartMonth(ev.segment);
+          // A year-0 entry with no start month is the starting location.
+          if (y === 0 && start === 0) continue;
+          if (!moveEvent || start >= moveStartMonth(moveEvent.segment)) {
+            if (moveEvent && start !== moveStartMonth(moveEvent.segment)) {
+              earlierMoveCosts += moveEvent.segment.moveCostUSD ?? 0;
+            }
+            moveEvent = ev;
+          } else {
+            earlierMoveCosts += ev.segment.moveCostUSD ?? 0;
+          }
         }
       }
       const ageTransition = ageTransitionAtYear(y, p);
       // Time-limited chosen coverage (COBRA) lapses at the start of year
       // `years`: reprice the active segment so it drops to the ACA benchmark.
-      const coverageLapse = y > 0
-        && activeSegmentAt(y, trialSchedule).preMedicareCoverage?.years === y;
+      const coverageLapse = trialSchedule === schedule
+        ? repriceYears[y] === true
+        : blendNeedsReprice(y, trialSchedule, p);
 
       // Location swap at the start of the year: new cost = new baseCost
       // scaled by accumulated inflation so we move to "$X in today's dollars".
       // FX resets (new currency baseline). Optional one-time move cost.
       if (moveEvent) {
         const m = moveEvent.segment;
-        const sc = segmentCostAtYear(m, y, p, survivorPhase, magiAugmentY);
+        // A year split across locations is priced month-weighted.
+        const sc = piecesForYear(y, trialSchedule).length > 1
+          ? blendedCostAtYear(y, trialSchedule, p, survivorPhase, magiAugmentY)
+          : segmentCostAtYear(m, y, p, survivorPhase, magiAugmentY);
         cost = sc.total * cumInfl;
         costHealthcare = sc.healthcare * cumInfl;
         curIsForeign = m.isForeign;
         curDrift = m.fxDrift ?? curDrift;
         fxMult = 1;
         if (m.moveCostUSD) bal -= m.moveCostUSD;
+        if (earlierMoveCosts) bal -= earlierMoveCosts;
       } else if (ageTransition || coverageLapse) {
         // Medicare crossover or any age-65 transition in a US segment (or a
         // chosen pre-Medicare coverage running out) —
@@ -1517,7 +1668,9 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
         // `trialSchedule` so a post-spouseDeath survivor-relocation
         // (#31 priority 4) sticks across the transition.
         const active = activeSegmentAt(y, trialSchedule);
-        const sc = segmentCostAtYear(active, y, p, survivorPhase, magiAugmentY);
+        const sc = coverageLapse
+          ? blendedCostAtYear(y, trialSchedule, p, survivorPhase, magiAugmentY)
+          : segmentCostAtYear(active, y, p, survivorPhase, magiAugmentY);
         cost = sc.total * cumInfl;
         costHealthcare = sc.healthcare * cumInfl;
       }

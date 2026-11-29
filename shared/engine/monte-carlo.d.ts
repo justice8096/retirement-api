@@ -74,6 +74,14 @@ export interface OneTimeIncome {
 export interface LocationMove {
     /** Year from simulation start when this segment begins (0 = start). */
     fromYear: number;
+    /**
+     * Month within `fromYear` when this segment begins: 0 = January through
+     * 11 = December. Omitted or 0 = the start of the year (legacy behaviour).
+     * A year that holds more than one segment is priced as the month-weighted
+     * average of those segments. Currency handling for that year follows the
+     * last segment to start in it.
+     */
+    fromMonth?: number;
     /** Baseline monthly cost of living at this location, in today's USD. */
     baseCost: number;
     /** Whether this location's currency is not USD. */
@@ -113,6 +121,13 @@ export interface LocationMove {
          * `acaUnsubsidizedMonthly` with normal subsidy rules. Omit = no limit.
          */
         years?: number;
+        /**
+         * Months the coverage lasts, counted from the first month of the
+         * simulation. Wins over `years` when both are set, and may end
+         * mid-year: that year is priced part on this coverage, part on the
+         * ACA benchmark.
+         */
+        months?: number;
     };
     /** Foreign location: monthly healthcare from stored data (public system or local private). */
     foreignHealthcareMonthly?: number;
@@ -333,6 +348,18 @@ export interface MonteCarloParams {
      * their ACA baseline regardless of year.
      */
     adultBirthYears?: number[];
+    /**
+     * A US plan the household keeps paying after it moves abroad (for
+     * example COBRA carried for a few months). Added on top of a foreign
+     * segment's own healthcare for the under-65 share of the household,
+     * for the months it still runs. `months` counts from the first month
+     * of the simulation. US segments ignore it: their own
+     * `preMedicareCoverage` already prices the plan.
+     */
+    carriedCoverage?: {
+        monthly: number;
+        months: number;
+    };
     /** Calendar year at sim start (y=0). Defaults to current year. */
     simStartYear?: number;
     /** MAGI for ACA subsidy calc. Held constant across the sim (v1 simplification). */
@@ -885,6 +912,8 @@ export interface MonteCarloResult {
     /** Present only when `rmdEnabled` (see RmdSummary). */
     rmd?: RmdSummary;
 }
+/** Absolute month (from the start of the simulation) a segment begins. */
+export declare function moveStartMonth(m: LocationMove): number;
 /**
  * Mulberry32 seeded PRNG factory. Returns a function that produces a
  * deterministic stream of `Math.random()`-compatible values in `[0, 1)`

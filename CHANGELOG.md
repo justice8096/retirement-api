@@ -15,6 +15,15 @@ All notable changes to `retirement-api`. Format based on
   /locations/:id` adds `_units` to the block. Locations without the block
   price exactly as before.
 
+- **Month-level moves**: `LocationMove.fromMonth` (0 = January) lets a move
+  start mid-year, including later in year 0. A year split across locations is
+  priced as the month-weighted average of its segments, and every move's
+  one-time cost in that year is paid. `preMedicareCoverage.months` lets
+  time-limited coverage end mid-year. `carriedCoverage` on the run params adds
+  a US plan the household keeps paying after a move abroad, for the months it
+  still runs. Whole-year schedules produce identical results to before
+  (checked against the previous engine on nine seeded scenarios).
+
 ### Data
 - **us-virginia (Fairfax)**: eCOBRA at $3,609/mo for two adults is the
   selected pre-Medicare coverage (12-month limit). ACA benchmark silver
