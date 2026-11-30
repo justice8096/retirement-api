@@ -1,9 +1,9 @@
 {
   "medicine": {
     "monthlyPrescriptionCosts": {
-      "min": 383,
-      "typical": 479,
-      "max": 529
+      "min": 388,
+      "typical": 484,
+      "max": 534
     },
     "commonMedications": [
       {
@@ -50,9 +50,9 @@
       },
       {
         "name": "Metformin 500mg [P2]",
-        "monthlyCost": 6,
+        "monthlyCost": 7,
         "withoutInsurance": 8,
-        "coverageNote": "Generic widely available. Pensionado 15% discount."
+        "coverageNote": "About $7.25 a month; sold without a prescription at most pharmacies."
       },
       {
         "name": "Allopurinol [P2]",
@@ -62,9 +62,9 @@
       },
       {
         "name": "Lisinopril [P2]",
-        "monthlyCost": 8,
+        "monthlyCost": 12,
         "withoutInsurance": 12,
-        "coverageNote": "Generic available. Pensionado 15% discount."
+        "coverageNote": "About $11.56 a month; sold without a prescription."
       },
       {
         "name": "Topiramate [P2]",
@@ -85,7 +85,7 @@
         "coverageNote": "Generic widely available. Pensionado 15% discount."
       }
     ],
-    "pharmacyAccess": "Limited compared to cities. Boquete has 2-3 small pharmacies (Farmacia Boquete, Farmacia Don Bosco). Stock of specialty medications can be inconsistent. David (40 km, 45 min drive) has Farmacias Arrocha and full-service pharmacies. Many expats stock up during David trips.",
+    "pharmacyAccess": "Limited compared to cities. Boquete has 2-3 small pharmacies (Farmacia Boquete, Farmacia Don Bosco). Stock of specialty medications can be inconsistent. David (40 km, 45 min drive) has Farmacias Arrocha and full-service pharmacies. Many expats stock up during David trips. Farmacias El Javillo has a Boquete branch (6:00 AM to 9:30 PM, home delivery); Farmacias Revilla, Arrocha and Metro Plus are in David.",
     "prescriptionSystem": "Same as Panama City: prescriptions from licensed doctors. Boquete has several expat-oriented clinics. For chronic medications, expats typically get 3-month supplies from David or Panama City pharmacies. Pensionado 15% discount applies everywhere. Some medications imported from Costa Rica are available.",
     "insuranceCoverage": "Private insurance required. Same plans as Panama City ($150-350/mo for seniors in Chiriqui region, slightly lower premiums than capital). Hospital Chiriqui in David is the main covered facility. Emergency transport to David may be needed for serious conditions.",
     "sources": [
@@ -97,7 +97,8 @@
         "title": "Hospital Chiriqui",
         "url": "https://www.hospitalchiriqui.com/"
       }
-    ]
+    ],
+    "notes": "Most expats pay cash for medicines. Pensionado holders get 10% off prescription medicines. Law 419 of 2024 set up centralized medicine purchasing, expected to lower prices a further 20-30%, and the low-cost medicine program covers 140 essential drugs at 110 participating pharmacies."
   },
   "vision": {
     "annualExamCost": {
@@ -620,6 +621,18 @@
             "url": "https://www.instagram.com/visitboquete/"
           }
         ]
+      },
+      {
+        "name": "Super Baru",
+        "type": "supermarket",
+        "website": "https://superbaru.com/",
+        "notes": "Regional Chiriqui chain: Bajo Boquete plus six David stores. Fresh meat and produce by the kilo; carries Bowl & Basket and Essential Everyday US private labels."
+      },
+      {
+        "name": "Super Xtra",
+        "type": "supermarket",
+        "website": "https://superxtra.com/",
+        "notes": "National discount chain at Los Algarrobos (Dolega, on the Boquete road), David Este and David Sur. Pharmacy, pet, household and hardware departments."
       }
     ]
   },
@@ -988,7 +1001,7 @@
   },
   "healthcare": {
     "system": "Private insurance + out-of-pocket",
-    "coverageSummary": "No public healthcare for expats. Private insurance required. Pre-existing condition exclusions common for first 12-24 months. Pensionado visa: 15-25% discount on medical services.",
+    "coverageSummary": "No public healthcare for expats. Private insurance required. Pre-existing condition exclusions common for first 12-24 months. Pensionado discounts: 20% on medical consultations, 15% on hospital bills, 15% on dental and eye exams, 10% on prescription medicines.",
     "person1": {
       "label": "Person 1",
       "conditions": [
@@ -1023,7 +1036,7 @@
         {
           "item": "Pensionado discount savings",
           "monthlyCost": -30,
-          "notes": "15% off medical consultations, 10-15% off hospital services."
+          "notes": "20% off medical consultations, 15% off hospital bills."
         }
       ]
     },
