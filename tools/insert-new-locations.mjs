@@ -2,13 +2,21 @@
  * Upsert specific location JSON files into AdminLocation.
  * Usage: node tools/insert-new-locations.mjs us-gainesville-va us-annapolis-md
  */
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
-import { readFileSync } from 'fs';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const prisma = new PrismaClient();
+// Prisma 7 requires the driver adapter pattern (see src/db/prisma.ts).
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+});
+
+// Same supplement files prisma/seed.ts loads.
+const SUPPLEMENT_TYPES = ['neighborhoods', 'services', 'inclusion', 'detailed-costs', 'local-info'];
 
 const ids = process.argv.slice(2);
 if (!ids.length) {
@@ -68,6 +76,17 @@ for (const id of ids) {
     });
     created++;
     console.log(`  + created ${loc.name}  (${search.monthlyCostTotal}/mo)`);
+  }
+  for (const dataType of SUPPLEMENT_TYPES) {
+    const supplementPath = join(__dirname, '..', 'data', 'locations', id, `${dataType}.json`);
+    if (!existsSync(supplementPath)) continue;
+    const data = JSON.parse(readFileSync(supplementPath, 'utf-8'));
+    await prisma.adminLocationSupplement.upsert({
+      where: { locationId_dataType: { locationId: loc.id, dataType } },
+      create: { locationId: loc.id, dataType, data },
+      update: { data },
+    });
+    console.log(`    supplement ${dataType}`);
   }
 }
 console.log(`\nDone: ${created} created, ${updated} updated.`);

@@ -24,8 +24,23 @@ export async function initSentry(): Promise<void> {
       environment: process.env.NODE_ENV || 'development',
       release: process.env.npm_package_version || '0.1.0',
       tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
-      // Don't send PII (user emails, IPs) by default
-      sendDefaultPii: false,
+      // Don't send PII (user emails, IPs, cookies, bodies, query data).
+      // Sentry 11 replaced sendDefaultPii with dataCollection and collects
+      // these categories unless told otherwise, so each one is set here to
+      // keep the restrictive v10 behaviour (sendDefaultPii: false).
+      dataCollection: {
+        userInfo: false,
+        cookies: false,
+        httpHeaders: {
+          request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+          response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        },
+        httpBodies: [],
+        urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        genAI: { inputs: false, outputs: false },
+        databaseQueryData: false,
+        graphQL: { document: false, variables: false },
+      },
     });
     console.log('[sentry] Initialized error monitoring');
   } catch (err) {
