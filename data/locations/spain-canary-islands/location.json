@@ -74,12 +74,12 @@
       ]
     },
     "groceries": {
-      "typical": 570,
-      "min": 470,
-      "max": 720,
+      "typical": 945,
+      "min": 820,
+      "max": 1075,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-09",
-      "notes": "OCU 2026 study: average household basket EUR 6,602/yr (EUR 550/mo) nationally; Las Palmas shows a wide price spread (EUR 2,167/yr savings potential) and island import costs offset the lower IGIC. Food CPI +2.3% y/y Aug 2026. Includes about EUR 60-80/mo of food for a 100 lb dog.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.566 grocery price level (Numbeo Groceries Index, Nov 2026: Las Palmas de Gran Canaria 49.5 vs Washington DC 87.5), with 2027 inflation of 2.7% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Las Palmas de Gran Canaria is used as the proxy. Local context: OCU 2026 study: average household basket EUR 6,602/yr (EUR 550/mo) nationally; Las Palmas shows a wide price spread (EUR 2,167/yr savings potential) and island import costs offset the lower IGIC. Food CPI +2.3% y/y Aug 2026. Includes about EUR 60-80/mo of food for a 100 lb dog.",
       "sources": [
         {
           "title": "idealista/news: OCU 2026 supermarket price study",

@@ -36,10 +36,11 @@
       "annualInflation": 0.03
     },
     "groceries": {
-      "typical": 550,
-      "min": 420,
-      "max": 700,
-      "annualInflation": 0.035
+      "typical": 1470,
+      "min": 1280,
+      "max": 1675,
+      "annualInflation": 0.035,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.888 grocery price level (Numbeo Groceries Index, Nov 2026: San Juan 77.7 vs Washington DC 87.5). USD at current exchange rates. No city-level index for this location; San Juan is used as the proxy."
     },
     "utilities": {
       "typical": 240,
