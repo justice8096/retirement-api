@@ -5,6 +5,46 @@ All notable changes to `retirement-api`. Format based on
 
 ## [Unreleased]
 
+### Added
+- **Pre-Medicare coverage choice**: a US location can now list COBRA / eCOBRA
+  and marketplace options under `healthcare.preMedicareCoverage` and name the
+  selected one. `shared/engine/pre-medicare-coverage.ts` resolves the choice;
+  the Monte Carlo engine accepts `preMedicareCoverage` on a segment and skips
+  the premium tax credit for coverage that cannot take it, falling back to the
+  ACA benchmark when a time-limited option (COBRA) runs out. `GET
+  /locations/:id` adds `_units` to the block. Locations without the block
+  price exactly as before.
+
+- **Month-level moves**: `LocationMove.fromMonth` (0 = January) lets a move
+  start mid-year, including later in year 0. A year split across locations is
+  priced as the month-weighted average of its segments, and every move's
+  one-time cost in that year is paid. `preMedicareCoverage.months` lets
+  time-limited coverage end mid-year. `carriedCoverage` on the run params adds
+  a US plan the household keeps paying after a move abroad, for the months it
+  still runs. Whole-year schedules produce identical results to before
+  (checked against the previous engine on nine seeded scenarios).
+
+- **Partial-year Social Security**: `ssStartMonth` on the run params delays
+  the `ssMonthlyIncome` slice by that many months from the start of the run
+  (2 = first check in March of year 0). Unpaid months are left out of the
+  year's cash and of its taxable Social Security. Other income is not delayed.
+
+### Data
+- **us-virginia (Fairfax)**: eCOBRA at $3,609/mo for two adults is the
+  selected pre-Medicare coverage (12-month limit). ACA benchmark silver
+  updated to 2027: $2,405/mo for two adults aged 63 and 62.
+- **us-philadelphia, us-florida**: 2027 ACA benchmark silver at full price
+  ($2,386 and $3,383/mo for two adults aged 63 and 62) added and selected, so
+  these comparison points are priced without a premium tax credit.
+- **panama-dolega, panama-david, panama-boquete**: Pensionado discount rates
+  corrected (20% consultations, 15% hospital bills, 15% dental and eye exams,
+  10% prescription medicines), metformin and lisinopril prices, pharmacy
+  chains, facility-level healthcare notes, Super Baru and Super Xtra with a
+  2026-09-08 shelf-price check. Household medicine 479 -> 484.
+- **Panama**: optional `internetOptions`, `petConsiderations` and
+  `powerInfrastructure` blocks on Boquete, El Valle and Panama City, with
+  national facts only on Dolega and David.
+
 ### Security
 - **Dependency audit — cleared a new batch of high-severity advisories** —
   `npm audit fix` resolved newly-published findings in `brace-expansion`,

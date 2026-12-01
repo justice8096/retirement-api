@@ -26,9 +26,9 @@
   },
   "monthlyCosts": {
     "rent": {
-      "min": 1357,
-      "max": 2103,
-      "typical": 1730,
+      "min": 1276,
+      "max": 2004,
+      "typical": 1640,
       "type": "2-bedroom single-family house",
       "annualInflation": 0.035,
       "notes": "North Carolina has no rental tax. Research Triangle area with strong demand. Water, sewage, and trash are separate utility bills (not included in rent).",
@@ -38,10 +38,10 @@
       "gigInternetNotes": "Google Fiber covers 56% of Raleigh, AT&T 80%. Research Triangle area well-served. Durham has similar coverage. New Google Fiber neighborhoods in Chapel Hill/Carrboro."
     },
     "groceries": {
-      "min": 1150,
-      "max": 1550,
-      "typical": 1350,
-      "notes": "2 adults + pet food",
+      "min": 1320,
+      "max": 1725,
+      "typical": 1515,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.916 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Raleigh MSA 96.7 vs Washington DC metro 105.6). Local context: 2 adults + pet food",
       "annualInflation": 0.03
     },
     "utilities": {

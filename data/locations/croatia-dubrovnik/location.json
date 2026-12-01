@@ -42,10 +42,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 400,
-      "min": 320,
-      "max": 500,
-      "annualInflation": 0.03
+      "typical": 890,
+      "min": 775,
+      "max": 1015,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.529 grocery price level (Numbeo Groceries Index, Nov 2026: Split 46.3 vs Washington DC 87.5), with 2027 inflation of 3.3% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Split is used as the proxy."
     },
     "utilities": {
       "typical": 155,
@@ -115,10 +116,19 @@
       "annualInflation": 0.05
     },
     "phoneCell": {
-      "typical": 85,
-      "min": 70,
-      "max": 105,
-      "annualInflation": 0.02
+      "typical": 26,
+      "min": 16,
+      "max": 40,
+      "annualInflation": 0.02,
+      "lastVerified": "2026-11-06",
+      "notes": "National figure: mobile plans EUR 8-18 per line per month, 2 lines. Stored 85 looked far too high.",
+      "sources": [
+        {
+          "title": "Cost of Living in Split 2026 - Freenance",
+          "url": "https://freenance.io/cities/split-cost-of-living/",
+          "accessed": "2026-11-06"
+        }
+      ]
     },
     "taxes": {
       "typical": 720,
