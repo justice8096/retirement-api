@@ -8,8 +8,16 @@
       "dogWeightLbs": 100
     },
     "frequency": "weekly",
-    "estimatedWeeklyUSD": 371.25,
-    "estimatedMonthlyUSD": 1609
+    "estimatedWeeklyUSD": 381.84,
+    "estimatedMonthlyUSD": 1655,
+    "basePricing": {
+      "estimatedWeeklyUSD": 371.25,
+      "estimatedMonthlyUSD": 1609,
+      "pricedAt": "early 2026"
+    },
+    "pricingYear": 2027,
+    "asOf": "2026-11-30",
+    "pricingNote": "Early-2026 Fairfax prices (basePriceUSD) indexed to 2027 with USDA ERS food-at-home forecasts."
   },
   "categories": [
     {
@@ -20,145 +28,161 @@
           "name": "Sweet Potatoes",
           "quantity": 5,
           "unit": "lbs",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Carb source for dog meals + adults"
+          "notes": "Carb source for dog meals + adults",
+          "basePriceUSD": 5
         },
         {
           "name": "Carrots",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 3,
+          "weeklyPriceUSD": 3.09,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Dog-safe vegetable, good for stews"
+          "notes": "Dog-safe vegetable, good for stews",
+          "basePriceUSD": 3
         },
         {
           "name": "Green Beans",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Low-cal vegetable for dog meals"
+          "notes": "Low-cal vegetable for dog meals",
+          "basePriceUSD": 4
         },
         {
           "name": "Peas (frozen or fresh)",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 3.5,
+          "weeklyPriceUSD": 3.6,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Protein-rich vegetable for dog + adults"
+          "notes": "Protein-rich vegetable for dog + adults",
+          "basePriceUSD": 3.5
         },
         {
           "name": "Blueberries",
           "quantity": 2,
           "unit": "pints",
-          "weeklyPriceUSD": 7,
+          "weeklyPriceUSD": 7.2,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Antioxidants — safe treat for dog"
+          "notes": "Antioxidants — safe treat for dog",
+          "basePriceUSD": 7
         },
         {
           "name": "Bananas",
           "quantity": 1,
           "unit": "bunch",
-          "weeklyPriceUSD": 1.5,
+          "weeklyPriceUSD": 1.54,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 1.5
         },
         {
           "name": "Apples",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4.5
         },
         {
           "name": "Leafy Greens (spinach/kale)",
           "quantity": 2,
           "unit": "bags",
-          "weeklyPriceUSD": 6,
+          "weeklyPriceUSD": 6.17,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Spinach OK for dog in small amounts"
+          "notes": "Spinach OK for dog in small amounts",
+          "basePriceUSD": 6
         },
         {
           "name": "Broccoli",
           "quantity": 2,
           "unit": "heads",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4
         },
         {
           "name": "Tomatoes",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4
         },
         {
           "name": "Onions",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 2,
+          "weeklyPriceUSD": 2.06,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Toxic to dogs — adults only"
+          "notes": "Toxic to dogs — adults only",
+          "basePriceUSD": 2
         },
         {
           "name": "Garlic",
           "quantity": 1,
           "unit": "head",
-          "weeklyPriceUSD": 0.75,
+          "weeklyPriceUSD": 0.77,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Toxic to dogs — adults only"
+          "notes": "Toxic to dogs — adults only",
+          "basePriceUSD": 0.75
         },
         {
           "name": "Bell Peppers",
           "quantity": 3,
           "unit": "each",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4.5
         },
         {
           "name": "Lemons/Limes",
           "quantity": 4,
           "unit": "each",
-          "weeklyPriceUSD": 2,
+          "weeklyPriceUSD": 2.06,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 2
         },
         {
           "name": "Avocados",
           "quantity": 3,
           "unit": "each",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4.5
         },
         {
           "name": "Pumpkin (canned, pure)",
           "quantity": 2,
           "unit": "cans",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Digestive aid for the dog"
+          "notes": "Digestive aid for the dog",
+          "basePriceUSD": 4
         }
       ]
     },
@@ -170,100 +194,111 @@
           "name": "Chicken Thighs (bone-in)",
           "quantity": 5,
           "unit": "lbs",
-          "weeklyPriceUSD": 12.5,
+          "weeklyPriceUSD": 12.86,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Primary protein for dog meals — cook and debone"
+          "notes": "Primary protein for dog meals — cook and debone",
+          "basePriceUSD": 12.5
         },
         {
           "name": "Ground Turkey",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 13.5,
+          "weeklyPriceUSD": 13.89,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Lean protein rotation for dog"
+          "notes": "Lean protein rotation for dog",
+          "basePriceUSD": 13.5
         },
         {
           "name": "Beef Liver",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 3.5,
+          "weeklyPriceUSD": 3.6,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Organ meat 1-2x/week — rich in vitamins A, B, iron"
+          "notes": "Organ meat 1-2x/week — rich in vitamins A, B, iron",
+          "basePriceUSD": 3.5
         },
         {
           "name": "Chicken Hearts",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 3,
+          "weeklyPriceUSD": 3.09,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Organ meat rotation — taurine source"
+          "notes": "Organ meat rotation — taurine source",
+          "basePriceUSD": 3
         },
         {
           "name": "Sardines (canned in water)",
           "quantity": 3,
           "unit": "cans",
-          "weeklyPriceUSD": 6,
+          "weeklyPriceUSD": 6.17,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Omega-3 source, 2-3 cans/week for large breed"
+          "notes": "Omega-3 source, 2-3 cans/week for large breed",
+          "basePriceUSD": 6
         },
         {
           "name": "Eggs",
           "quantity": 2,
           "unit": "dozen",
-          "weeklyPriceUSD": 8,
+          "weeklyPriceUSD": 8.23,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Dog gets 2-3/week (shell is calcium); adults use rest"
+          "notes": "Dog gets 2-3/week (shell is calcium); adults use rest",
+          "basePriceUSD": 8
         },
         {
           "name": "Chicken Breast",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 10.5,
+          "weeklyPriceUSD": 10.8,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 10.5
         },
         {
           "name": "Salmon Fillets",
           "quantity": 1.5,
           "unit": "lbs",
-          "weeklyPriceUSD": 15,
+          "weeklyPriceUSD": 15.43,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Heart-healthy; 2 meals/week"
+          "notes": "Heart-healthy; 2 meals/week",
+          "basePriceUSD": 15
         },
         {
           "name": "Ground Beef (90/10)",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 12,
+          "weeklyPriceUSD": 12.34,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 12
         },
         {
           "name": "Pork Tenderloin",
           "quantity": 1.5,
           "unit": "lbs",
-          "weeklyPriceUSD": 7.5,
+          "weeklyPriceUSD": 7.71,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 7.5
         },
         {
           "name": "Deli Turkey/Ham",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 7,
+          "weeklyPriceUSD": 7.2,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 7
         }
       ]
     },
@@ -275,64 +310,71 @@
           "name": "Brown Rice",
           "quantity": 5,
           "unit": "lbs",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Carb staple for dog meals + adults"
+          "notes": "Carb staple for dog meals + adults",
+          "basePriceUSD": 4.5
         },
         {
           "name": "White Rice",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 2,
+          "weeklyPriceUSD": 2.06,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Easier to digest for dog; used when stomach is upset"
+          "notes": "Easier to digest for dog; used when stomach is upset",
+          "basePriceUSD": 2
         },
         {
           "name": "Oatmeal (rolled oats)",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Breakfast for adults; occasional dog meal addition"
+          "notes": "Breakfast for adults; occasional dog meal addition",
+          "basePriceUSD": 4
         },
         {
           "name": "Whole Wheat Pasta",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 3.5,
+          "weeklyPriceUSD": 3.6,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 3.5
         },
         {
           "name": "Whole Wheat Bread",
           "quantity": 2,
           "unit": "loaves",
-          "weeklyPriceUSD": 7,
+          "weeklyPriceUSD": 7.2,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 7
         },
         {
           "name": "Tortillas",
           "quantity": 1,
           "unit": "pkg",
-          "weeklyPriceUSD": 3.5,
+          "weeklyPriceUSD": 3.6,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 3.5
         },
         {
           "name": "Potatoes",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 3,
+          "weeklyPriceUSD": 3.09,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 3
         }
       ]
     },
@@ -344,55 +386,61 @@
           "name": "Plain Yogurt (whole milk)",
           "quantity": 2,
           "unit": "32oz",
-          "weeklyPriceUSD": 8,
+          "weeklyPriceUSD": 8.23,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Probiotics — dog gets 2-3 tbsp/day; adults eat rest"
+          "notes": "Probiotics — dog gets 2-3 tbsp/day; adults eat rest",
+          "basePriceUSD": 8
         },
         {
           "name": "Cottage Cheese",
           "quantity": 1,
           "unit": "16oz",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Protein + calcium for dog; adults use in meals"
+          "notes": "Protein + calcium for dog; adults use in meals",
+          "basePriceUSD": 4
         },
         {
           "name": "Milk (2%)",
           "quantity": 1,
           "unit": "gallon",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4.5
         },
         {
           "name": "Cheddar Cheese",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 5.5,
+          "weeklyPriceUSD": 5.66,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 5.5
         },
         {
           "name": "Butter",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 5
         },
         {
           "name": "Parmesan Cheese",
           "quantity": 1,
           "unit": "wedge",
-          "weeklyPriceUSD": 6,
+          "weeklyPriceUSD": 6.17,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 6
         }
       ]
     },
@@ -404,91 +452,101 @@
           "name": "Olive Oil (extra virgin)",
           "quantity": 1,
           "unit": "750ml",
-          "weeklyPriceUSD": 3.5,
+          "weeklyPriceUSD": 3.6,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Biweekly purchase amortized"
+          "notes": "Biweekly purchase amortized",
+          "basePriceUSD": 3.5
         },
         {
           "name": "Coconut Oil",
           "quantity": 1,
           "unit": "14oz",
-          "weeklyPriceUSD": 2,
+          "weeklyPriceUSD": 2.06,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Coat health — 1 tsp/day for large breed; lasts ~3 weeks"
+          "notes": "Coat health — 1 tsp/day for large breed; lasts ~3 weeks",
+          "basePriceUSD": 2
         },
         {
           "name": "Canned Beans (black, kidney)",
           "quantity": 4,
           "unit": "cans",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 5
         },
         {
           "name": "Canned Tomatoes (diced)",
           "quantity": 3,
           "unit": "cans",
-          "weeklyPriceUSD": 4.5,
+          "weeklyPriceUSD": 4.63,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4.5
         },
         {
           "name": "Chicken Broth (low sodium)",
           "quantity": 2,
           "unit": "32oz",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Low-sodium for dog meals; adults use for cooking"
+          "notes": "Low-sodium for dog meals; adults use for cooking",
+          "basePriceUSD": 5
         },
         {
           "name": "Peanut Butter (natural, no xylitol)",
           "quantity": 1,
           "unit": "16oz",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "MUST be xylitol-free for dog safety; Kong filling"
+          "notes": "MUST be xylitol-free for dog safety; Kong filling",
+          "basePriceUSD": 4
         },
         {
           "name": "Honey",
           "quantity": 1,
           "unit": "12oz",
-          "weeklyPriceUSD": 1.5,
+          "weeklyPriceUSD": 1.54,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Monthly purchase amortized"
+          "notes": "Monthly purchase amortized",
+          "basePriceUSD": 1.5
         },
         {
           "name": "Spices & Seasonings",
           "quantity": 1,
           "unit": "assorted",
-          "weeklyPriceUSD": 2,
+          "weeklyPriceUSD": 2.06,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Salt, pepper, cumin, paprika, etc. Amortized"
+          "notes": "Salt, pepper, cumin, paprika, etc. Amortized",
+          "basePriceUSD": 2
         },
         {
           "name": "Vinegar (apple cider)",
           "quantity": 1,
           "unit": "16oz",
-          "weeklyPriceUSD": 1,
+          "weeklyPriceUSD": 1.03,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Small amount in dog food for digestion; adults use in cooking"
+          "notes": "Small amount in dog food for digestion; adults use in cooking",
+          "basePriceUSD": 1
         },
         {
           "name": "Flour (all-purpose)",
           "quantity": 1,
           "unit": "5lbs",
-          "weeklyPriceUSD": 1,
+          "weeklyPriceUSD": 1.03,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Monthly amortized"
+          "notes": "Monthly amortized",
+          "basePriceUSD": 1
         }
       ]
     },
@@ -500,46 +558,51 @@
           "name": "Coffee (ground)",
           "quantity": 1,
           "unit": "12oz bag",
-          "weeklyPriceUSD": 9,
+          "weeklyPriceUSD": 9.26,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 9
         },
         {
           "name": "Tea (assorted)",
           "quantity": 1,
           "unit": "box",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4
         },
         {
           "name": "Orange Juice",
           "quantity": 1,
           "unit": "64oz",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 5
         },
         {
           "name": "Sparkling Water",
           "quantity": 2,
           "unit": "12-packs",
-          "weeklyPriceUSD": 8,
+          "weeklyPriceUSD": 8.23,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 8
         },
         {
           "name": "Wine (table)",
           "quantity": 2,
           "unit": "bottles",
-          "weeklyPriceUSD": 16,
+          "weeklyPriceUSD": 16.46,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 16
         }
       ]
     },
@@ -551,55 +614,61 @@
           "name": "Mixed Nuts (unsalted)",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 8,
+          "weeklyPriceUSD": 8.23,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Heart-healthy snacking"
+          "notes": "Heart-healthy snacking",
+          "basePriceUSD": 8
         },
         {
           "name": "Dark Chocolate (70%+)",
           "quantity": 2,
           "unit": "bars",
-          "weeklyPriceUSD": 6,
+          "weeklyPriceUSD": 6.17,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "TOXIC to dogs — store safely"
+          "notes": "TOXIC to dogs — store safely",
+          "basePriceUSD": 6
         },
         {
           "name": "Crackers (whole grain)",
           "quantity": 1,
           "unit": "box",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 4
         },
         {
           "name": "Dried Fruit (no raisins)",
           "quantity": 1,
           "unit": "bag",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "No raisins/grapes — toxic to dogs"
+          "notes": "No raisins/grapes — toxic to dogs",
+          "basePriceUSD": 5
         },
         {
           "name": "Dog Dental Chews",
           "quantity": 7,
           "unit": "each",
-          "weeklyPriceUSD": 10,
+          "weeklyPriceUSD": 10.29,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Daily dental chew for large breed"
+          "notes": "Daily dental chew for large breed",
+          "basePriceUSD": 10
         },
         {
           "name": "Dog Training Treats",
           "quantity": 1,
           "unit": "bag",
-          "weeklyPriceUSD": 5,
+          "weeklyPriceUSD": 5.14,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Small, low-calorie treats"
+          "notes": "Small, low-calorie treats",
+          "basePriceUSD": 5
         }
       ]
     },
@@ -611,37 +680,41 @@
           "name": "Frozen Mixed Vegetables",
           "quantity": 3,
           "unit": "lbs",
-          "weeklyPriceUSD": 6,
+          "weeklyPriceUSD": 6.17,
           "forWhom": "shared",
           "isDefault": true,
-          "notes": "Backup for dog meal prep when fresh runs low"
+          "notes": "Backup for dog meal prep when fresh runs low",
+          "basePriceUSD": 6
         },
         {
           "name": "Frozen Berries",
           "quantity": 2,
           "unit": "lbs",
-          "weeklyPriceUSD": 7,
+          "weeklyPriceUSD": 7.2,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Smoothies"
+          "notes": "Smoothies",
+          "basePriceUSD": 7
         },
         {
           "name": "Ice Cream",
           "quantity": 1,
           "unit": "pint",
-          "weeklyPriceUSD": 5.5,
+          "weeklyPriceUSD": 5.66,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": ""
+          "notes": "",
+          "basePriceUSD": 5.5
         },
         {
           "name": "Frozen Fish Fillets",
           "quantity": 1,
           "unit": "lb",
-          "weeklyPriceUSD": 7,
+          "weeklyPriceUSD": 7.2,
           "forWhom": "adults",
           "isDefault": true,
-          "notes": "Backup protein"
+          "notes": "Backup protein",
+          "basePriceUSD": 7
         }
       ]
     },
@@ -653,46 +726,51 @@
           "name": "Glucosamine/Chondroitin (large breed)",
           "quantity": 1,
           "unit": "monthly supply",
-          "weeklyPriceUSD": 7.5,
+          "weeklyPriceUSD": 7.71,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Joint support — Bernese prone to hip dysplasia; amortized weekly"
+          "notes": "Joint support — Bernese prone to hip dysplasia; amortized weekly",
+          "basePriceUSD": 7.5
         },
         {
           "name": "Fish Oil Capsules (dog)",
           "quantity": 1,
           "unit": "bottle",
-          "weeklyPriceUSD": 3,
+          "weeklyPriceUSD": 3.09,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Omega-3 for coat/joints; 2 capsules/day for 100 lb dog; amortized"
+          "notes": "Omega-3 for coat/joints; 2 capsules/day for 100 lb dog; amortized",
+          "basePriceUSD": 3
         },
         {
           "name": "Probiotics (dog)",
           "quantity": 1,
           "unit": "monthly supply",
-          "weeklyPriceUSD": 4,
+          "weeklyPriceUSD": 4.11,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Digestive health supplement; amortized weekly"
+          "notes": "Digestive health supplement; amortized weekly",
+          "basePriceUSD": 4
         },
         {
           "name": "Vitamin E (dog)",
           "quantity": 1,
           "unit": "bottle",
-          "weeklyPriceUSD": 1.5,
+          "weeklyPriceUSD": 1.54,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Antioxidant supplement with home-cooked diet; amortized"
+          "notes": "Antioxidant supplement with home-cooked diet; amortized",
+          "basePriceUSD": 1.5
         },
         {
           "name": "Eggshell Powder / Calcium",
           "quantity": 1,
           "unit": "container",
-          "weeklyPriceUSD": 1,
+          "weeklyPriceUSD": 1.03,
           "forWhom": "dog",
           "isDefault": true,
-          "notes": "Calcium supplement for balanced home-cooked diet; amortized"
+          "notes": "Calcium supplement for balanced home-cooked diet; amortized",
+          "basePriceUSD": 1
         }
       ]
     }
