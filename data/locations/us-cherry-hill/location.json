@@ -33,10 +33,10 @@
       "notes": "New Jersey has no residential rental tax. Water, sewage, and trash are separate utility bills (not included in rent)."
     },
     "groceries": {
-      "min": 1225,
-      "max": 1575,
-      "typical": 1400,
-      "notes": "2 adults + pet food; no sales tax on groceries in NJ",
+      "min": 1330,
+      "max": 1745,
+      "typical": 1530,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.923 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Philadelphia-Camden-Wilmington MSA 97.5 vs Washington DC metro 105.6). Local context: 2 adults + pet food; no sales tax on groceries in NJ",
       "annualInflation": 0.03
     },
     "utilities": {
@@ -112,9 +112,9 @@
       "annualInflation": 0.03
     },
     "entertainment": {
-      "min": 420,
-      "max": 640,
-      "typical": 520,
+      "min": 424,
+      "max": 644,
+      "typical": 524,
       "annualInflation": 0.025,
       "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)"
     },
