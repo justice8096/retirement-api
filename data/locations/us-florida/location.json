@@ -35,10 +35,11 @@
       "notes": "Florida residential rent exempt from sales tax since June 2023 (was previously taxed at 5. Water, sewage, and trash are separate utility bills (not included in rent)."
     },
     "groceries": {
-      "min": 1135,
-      "max": 1485,
-      "typical": 1310,
-      "annualInflation": 0.03
+      "min": 1340,
+      "max": 1755,
+      "typical": 1540,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.929 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Florida statewide 98.1 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "min": 264,
@@ -110,9 +111,9 @@
       "annualInflation": 0.03
     },
     "entertainment": {
-      "min": 400,
-      "max": 620,
-      "typical": 500,
+      "min": 404,
+      "max": 624,
+      "typical": 504,
       "annualInflation": 0.025,
       "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)"
     },
@@ -177,11 +178,29 @@
       "notes": "Estimated monthly income tax on $72,000/yr household income. Based on jurisdiction's effective retiree rate; excludes sales/VAT/property tax."
     },
     "healthcarePreMedicare": {
-      "min": 1927,
-      "max": 2773,
-      "typical": 2350,
+      "min": 2774,
+      "max": 3992,
+      "typical": 3383,
       "annualInflation": 0.06,
-      "notes": "ACA silver benchmark for a 2-adult household, both age ~60, before subsidies. Representative Florida metro-county estimate, anchored to Florida's populous county records (Miami-Dade / Hillsborough / Broward, all ~$2,300 in this dataset) rather than one blended figure for the whole state; less-populous and rural panhandle counties run higher (~$2,500). Derived estimate, not a ZIP quote. Estimated +/-15% vs a healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "notes": "ACA benchmark silver for 2 adults aged 63 and 62, 2027 plan year, before any premium tax credit. Miami-Dade County. Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "sources": [
+        {
+          "title": "Health Insurance in Miami, FL: 2027 Plans, Prices and Insurers (HealthCare Insider)",
+          "url": "https://healthcareinsider.com/miami-health-insurance",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Health Insurance in Orlando, FL: 2027 Plans, Prices and Insurers (HealthCare Insider)",
+          "url": "https://healthcareinsider.com/orlando-health-insurance",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "KFF Average Monthly Marketplace Premiums by Metal Tier",
+          "url": "https://www.kff.org/affordable-care-act/state-indicator/average-marketplace-premiums-by-metal-tier/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "lastVerified": "2026-11-29"
     }
   },
   "taxes": {
@@ -216,13 +235,52 @@
     "dentalIncluded": false,
     "prescriptionCoverage": "Part D plan",
     "acaMarketplace": {
-      "benchmarkSilverMonthly2Adult": 2350,
-      "benchmarkSilverMonthlySingle": 1175,
+      "benchmarkSilverMonthly2Adult": 3383,
+      "benchmarkSilverMonthlySingle": 1692,
       "premiumCapPctOfIncome": 0.085,
-      "rateArea": "FL populous metro (Miami-Dade/Hillsborough/Broward)",
-      "notes": "Representative metro-county benchmark, anchored to Florida's populous county records (~$2,300); less-populous and rural panhandle counties run higher (~$2,500).",
+      "rateArea": "Miami-Dade County",
+      "notes": "HealthCare.gov, 2027 plan year. Benchmark silver $742.33/mo at age 40 in Miami-Dade County, scaled to two adults aged 63 and 62 with the federal age curve. Broward and Palm Beach run about 2.5% higher. HealthCare.gov plan-preview quotes for the same two adults: Orlando (Orange County) $3,273, Melbourne (Brevard County) $2,932.",
       "estimationLevel": "county",
-      "disclaimer": "Derived estimate, not a ZIP quote. Anchored to the populous FL metro-county records rather than one blended figure for the whole state. Estimated +/-15% vs a healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "disclaimer": "Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "planYear": 2027
+    },
+    "preMedicareCoverage": {
+      "selected": "aca-silver-full-price",
+      "options": [
+        {
+          "id": "ecobra",
+          "type": "cobra",
+          "label": "eCOBRA (employer plan continuation)",
+          "monthly2Adult": 3609,
+          "subsidyEligible": false,
+          "maxMonths": 12,
+          "notes": "Household choice for the 2027 bridge, carried from Virginia: state continuation of the Core Interface group plan, up to 12 months from the end of employer coverage, so months already used in Virginia count against the limit. The plan covers care in Florida and on trips to Panama. Not eligible for the premium tax credit.",
+          "source": "Employer quote, as recorded by Justice",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-full-price",
+          "type": "aca",
+          "label": "ACA benchmark silver, full price",
+          "monthly2Adult": 3383,
+          "monthlySingle": 1692,
+          "subsidyEligible": false,
+          "notes": "Benchmark silver (second-lowest-cost silver) at the full sticker price. No premium tax credit applied, whatever the income.",
+          "source": "healthcareinsider.com Miami page (CMS QHP landscape file, plan year 2027), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-subsidized",
+          "type": "aca",
+          "label": "ACA benchmark silver, with tax credit",
+          "monthly2Adult": 3383,
+          "monthlySingle": 1692,
+          "subsidyEligible": true,
+          "notes": "Same plan with the premium tax credit applied (income at or under 400% of the poverty level).",
+          "source": "healthcareinsider.com Miami page (CMS QHP landscape file, plan year 2027), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        }
+      ]
     }
   },
   "lifestyle": {

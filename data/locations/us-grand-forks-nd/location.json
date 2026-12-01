@@ -37,10 +37,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 470,
-      "min": 380,
-      "max": 570,
-      "annualInflation": 0.03
+      "typical": 1510,
+      "min": 1315,
+      "max": 1720,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.912 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Grand Forks MSA 96.3 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 240,
