@@ -14,9 +14,9 @@
  * dollar of IRA income can pull up to 85 cents of SS into taxable income
  * on top of itself.
  *
- * Constants are the 2026 tables in tax-sources.ts. Brackets and the
- * standard deduction are indexed by the caller-supplied `indexFactor`
- * (accumulated inflation since 2026); the SS provisional-income thresholds
+ * Constants are the 2027 tables in tax-sources.ts (Rev. Proc. 2026-35).
+ * Brackets and the standard deduction are indexed by the caller-supplied
+ * `indexFactor` (accumulated inflation since 2027); the SS provisional-income thresholds
  * are NOT indexed, matching statute (fixed since 1984 / 1994).
  *
  * Not modeled: state tax, the OBBBA 6,000 senior bonus (expires after
@@ -24,9 +24,10 @@
  */
 
 import {
-  FED_BRACKETS_2026_MFJ,
-  FED_BRACKETS_2026_SINGLE,
-  FED_STD_DEDUCTION_2026,
+  FED_BRACKETS_2027_MFJ,
+  FED_BRACKETS_2027_SINGLE,
+  FED_STD_DEDUCTION_2027,
+  FED_ADDL_STD_DEDUCTION_65_2027,
 } from './tax-sources.js';
 
 export type OrdinaryFilingStatus = 'mfj' | 'single';
@@ -51,7 +52,7 @@ export interface OrdinaryTaxInputs {
   /** Number of filers aged 65+ this year (0, 1 or 2). Adds the additional
    *  standard deduction per person. */
   filers65: number;
-  /** Multiplier applied to brackets and deductions relative to 2026
+  /** Multiplier applied to brackets and deductions relative to 2027
    *  (e.g. accumulated inflation). Default 1. */
   indexFactor?: number;
 }
@@ -78,7 +79,7 @@ export function taxableSocialSecurity(
 }
 
 function bracketTax(taxable: number, filingStatus: OrdinaryFilingStatus, indexFactor: number): number {
-  const brackets = filingStatus === 'mfj' ? FED_BRACKETS_2026_MFJ : FED_BRACKETS_2026_SINGLE;
+  const brackets = filingStatus === 'mfj' ? FED_BRACKETS_2027_MFJ : FED_BRACKETS_2027_SINGLE;
   let tax = 0;
   for (const b of brackets) {
     const lo = b.min * indexFactor;
@@ -94,8 +95,8 @@ export function ordinaryFederalTax(inp: OrdinaryTaxInputs): number {
   const idx = inp.indexFactor ?? 1;
   const status = inp.filingStatus;
   const taxableSs = taxableSocialSecurity(inp.ssAnnual, inp.otherOrdinary, status);
-  const stdDed = FED_STD_DEDUCTION_2026[status] * idx
-    + Math.max(0, Math.min(2, inp.filers65)) * FED_ADDL_STD_DEDUCTION_65_2026[status] * idx;
+  const stdDed = FED_STD_DEDUCTION_2027[status] * idx
+    + Math.max(0, Math.min(2, inp.filers65)) * FED_ADDL_STD_DEDUCTION_65_2027[status] * idx;
   const taxable = Math.max(0, Math.max(0, inp.otherOrdinary) + taxableSs - stdDed);
   return bracketTax(taxable, status, idx);
 }
@@ -114,7 +115,7 @@ export function bracketTopTaxable(
   filingStatus: OrdinaryFilingStatus,
   indexFactor = 1,
 ): number {
-  const brackets = filingStatus === 'mfj' ? FED_BRACKETS_2026_MFJ : FED_BRACKETS_2026_SINGLE;
+  const brackets = filingStatus === 'mfj' ? FED_BRACKETS_2027_MFJ : FED_BRACKETS_2027_SINGLE;
   const b = brackets.find((x) => Math.abs(x.rate - ceilingRate) < 1e-9);
   if (!b) return 0;
   return b.max == null ? Infinity : b.max * indexFactor;
@@ -136,8 +137,8 @@ export function ordinaryHeadroomToBracketTop(inp: OrdinaryTaxInputs, ceilingRate
   const status = inp.filingStatus;
   const top = bracketTopTaxable(ceilingRate, status, idx);
   if (!(top > 0)) return 0;
-  const stdDed = FED_STD_DEDUCTION_2026[status] * idx
-    + Math.max(0, Math.min(2, inp.filers65)) * FED_ADDL_STD_DEDUCTION_65_2026[status] * idx;
+  const stdDed = FED_STD_DEDUCTION_2027[status] * idx
+    + Math.max(0, Math.min(2, inp.filers65)) * FED_ADDL_STD_DEDUCTION_65_2027[status] * idx;
   const base = Math.max(0, inp.otherOrdinary);
   const taxableAt = (extra: number): number =>
     Math.max(0, base + extra + taxableSocialSecurity(inp.ssAnnual, base + extra, status) - stdDed);

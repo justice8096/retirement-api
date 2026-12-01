@@ -15,10 +15,10 @@ import {
  * Security (no ssMonthlyIncome), cost 3000/mo, so the household draws
  * 12000/yr from the pre-tax bucket (traditional-first) before converting.
  *
- * Single filer under 65 (born 1990): standard deduction 16100, 12% bracket
- * tops out at 50400 taxable. With 12000 of voluntary draws and 24000 of SS,
- * the headroom to that line is 34100 (SS is 85% taxable once provisional
- * income clears 34000): 12000 + 34100 + 20400 - 16100 = 50400.
+ * Single filer under 65 (born 1990): standard deduction 16600 (2027), 12% bracket
+ * tops out at 52025 taxable. With 12000 of voluntary draws and 24000 of SS,
+ * the headroom to that line is 36225 (SS is 85% taxable once provisional
+ * income clears 34000): 12000 + 36225 + 20400 - 16600 = 52025.
  */
 function baseParams(overrides: Partial<MonteCarloParams> = {}): MonteCarloParams {
   return {
@@ -48,11 +48,11 @@ const single1990 = { otherOrdinary: 12_000, ssAnnual: 24_000, filingStatus: 'sin
 describe('ordinaryHeadroomToBracketTop', () => {
   it('lands taxable income on the bracket top, including the SS torpedo', () => {
     const h = ordinaryHeadroomToBracketTop(single1990, 0.12);
-    expect(h).toBeCloseTo(34_100, -1);
-    const taxable = 12_000 + h + taxableSocialSecurity(24_000, 12_000 + h, 'single') - 16_100;
+    expect(h).toBeCloseTo(36_225, -1);
+    const taxable = 12_000 + h + taxableSocialSecurity(24_000, 12_000 + h, 'single') - 16_600;
     expect(taxable).toBeCloseTo(bracketTopTaxable(0.12, 'single'), 0);
-    // 1240 at 10% + 38000 at 12%
-    expect(ordinaryTaxDelta(single1990, h)).toBeCloseTo(5_800, 0);
+    // 1280 at 10% + 39225 at 12%
+    expect(ordinaryTaxDelta(single1990, h)).toBeCloseTo(5_987, 0);
   });
 
   it('is zero when already past the target and infinite for the open top bracket', () => {
@@ -71,10 +71,10 @@ describe('ordinaryHeadroomToBracketTop', () => {
 describe('fill-bracket Roth conversions in the kernel', () => {
   it('converts exactly the headroom under the ceiling and taxes it by bracket', () => {
     const r = runMonteCarlo(baseParams({ rothConversionMode: 'fill-bracket', rothConversionBracketCeiling: 0.12 }));
-    expect(r.rmd?.meanConversionByYear[0]).toBeCloseTo(34_100, -1);
-    expect(r.rmd?.meanConversionTaxByYear[0]).toBeCloseTo(5_800, 0);
-    expect(r.median).toBeCloseTo(500_000 - 12_000 - 5_800, 0);
-    expect(r.rmd?.meanTraditionalEndByYear[0]).toBeCloseTo(500_000 - 12_000 - 34_100, -1);
+    expect(r.rmd?.meanConversionByYear[0]).toBeCloseTo(36_225, -1);
+    expect(r.rmd?.meanConversionTaxByYear[0]).toBeCloseTo(5_987, 0);
+    expect(r.median).toBeCloseTo(500_000 - 12_000 - 5_987, 0);
+    expect(r.rmd?.meanTraditionalEndByYear[0]).toBeCloseTo(500_000 - 12_000 - 36_225, -1);
   });
 
   it('ignores rothConversionByYear in fill-bracket mode and is bracket-taxed even under rmdTaxMode flat', () => {
@@ -82,8 +82,8 @@ describe('fill-bracket Roth conversions in the kernel', () => {
       rothConversionMode: 'fill-bracket', rothConversionBracketCeiling: 0.12,
       rothConversionByYear: [250_000], rmdTaxMode: 'flat', rothConversionTaxRate: 0.40,
     }));
-    expect(r.rmd?.meanConversionByYear[0]).toBeCloseTo(34_100, -1);
-    expect(r.rmd?.meanConversionTaxByYear[0]).toBeCloseTo(5_800, 0);
+    expect(r.rmd?.meanConversionByYear[0]).toBeCloseTo(36_225, -1);
+    expect(r.rmd?.meanConversionTaxByYear[0]).toBeCloseTo(5_987, 0);
   });
 
   it('defaults to 22% ceiling and converts more under a higher ceiling', () => {
@@ -138,9 +138,9 @@ describe('fill-bracket Roth conversions in the kernel', () => {
   });
 
   it('takes the forced RMD first, then fills only the remaining headroom on top of it', () => {
-    // Owner born 1950 (age 77 in 2027, 65+ deduction 2050): RMD on 1,000,000 = 43,668.12,
+    // Owner born 1950 (age 77 in 2027, 65+ deduction 2100): RMD on 1,000,000 = 43,668.12,
     // voluntary draw 12,000, forced excess 31,668.12. Conversion sizes the headroom to the
-    // 22% top AFTER that excess, so taxable income lands on 105,700 rather than above it.
+    // 22% top AFTER that excess, so taxable income lands on 109,125 rather than above it.
     const r = runMonteCarlo(baseParams({
       adultBirthYears: [1950], portfolio: 1_000_000, traditionalBalance: 1_000_000,
       rmdTaxMode: 'bracket', rothConversionMode: 'fill-bracket', rothConversionBracketCeiling: 0.22,
@@ -149,8 +149,8 @@ describe('fill-bracket Roth conversions in the kernel', () => {
     const m = r.rmd!;
     expect(m.meanExcessByYear[0]).toBeCloseTo(31_668.12, 1);
     const other = 12_000 + 31_668.12 + m.meanConversionByYear[0];
-    const taxable = other + taxableSocialSecurity(24_000, other, 'single') - 16_100 - 2_050;
-    expect(taxable).toBeCloseTo(105_700, -1);
+    const taxable = other + taxableSocialSecurity(24_000, other, 'single') - 16_600 - 2_100;
+    expect(taxable).toBeCloseTo(109_125, -1);
     // Conversion tax is the 22%-bracket marginal cost of the conversion alone.
     expect(m.meanConversionTaxByYear[0] / m.meanConversionByYear[0]).toBeLessThan(0.221);
   });
