@@ -74,12 +74,12 @@
       ]
     },
     "groceries": {
-      "typical": 480,
-      "min": 400,
-      "max": 620,
+      "typical": 860,
+      "min": 750,
+      "max": 980,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-09",
-      "notes": "National supermarket basket for a couple 350-600 EUR (Porto survey used as proxy; small-town prices slightly lower) plus ~70-90 EUR large-breed dog food. Unprocessed food CPI +3.7% y/y Oct 2026 flash.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.513 grocery price level (Numbeo Groceries Index, Nov 2026: average of Lisbon, Coimbra 44.9 vs Washington DC 87.5), with 2027 inflation of 3.0% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; average of Lisbon, Coimbra is used as the proxy. Local context: National supermarket basket for a couple 350-600 EUR (Porto survey used as proxy; small-town prices slightly lower) plus ~70-90 EUR large-breed dog food. Unprocessed food CPI +3.7% y/y Oct 2026 flash.",
       "sources": [
         {
           "title": "Euro Dicas - Custo de vida no Porto (values checked May 2026, updated Oct 2026)",

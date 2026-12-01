@@ -59,12 +59,12 @@
       ]
     },
     "groceries": {
-      "typical": 470,
-      "min": 380,
-      "max": 580,
+      "typical": 890,
+      "min": 775,
+      "max": 1015,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-09",
-      "notes": "Couple grocery spend in Malaga 350-500 EUR/mo (WaypointSur model on Numbeo Aug 2026 data) plus roughly 60-90 EUR/mo of kibble for a 100 lb dog (modelled share, not separately sourced). Spain headline CPI was 4.9% y/y in Oct 2026 (INE flash), food rising but below last year's pace.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.534 grocery price level (Numbeo Groceries Index, Nov 2026: Malaga 46.7 vs Washington DC 87.5), with 2027 inflation of 2.7% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Malaga is used as the proxy. Local context: Couple grocery spend in Malaga 350-500 EUR/mo (WaypointSur model on Numbeo Aug 2026 data) plus roughly 60-90 EUR/mo of kibble for a 100 lb dog (modelled share, not separately sourced). Spain headline CPI was 4.9% y/y in Oct 2026 (INE flash), food rising but below last year's pace.",
       "sources": [
         {
           "title": "Cost of Living in Malaga 2026 (WaypointSur, updated 31 Aug 2026)",
