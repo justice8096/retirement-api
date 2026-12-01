@@ -59,10 +59,11 @@
       "lastVerified": "2026-11-06"
     },
     "groceries": {
-      "min": 700,
-      "max": 1050,
-      "typical": 875,
-      "annualInflation": 0.03
+      "min": 915,
+      "max": 1195,
+      "typical": 1050,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.633 grocery price level (Numbeo Groceries Index, Nov 2026: Panama City 55.4 vs Washington DC 87.5), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates."
     },
     "utilities": {
       "min": 130,
@@ -382,5 +383,36 @@
   "coordinates": {
     "lat": 8.9936,
     "lon": -79.5197
+  },
+  "internetOptions": {
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps"
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call",
+    "climateRiskForColdBreeds": "dangerous"
+  },
+  "powerInfrastructure": {
+    "gridReliability": "good",
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }

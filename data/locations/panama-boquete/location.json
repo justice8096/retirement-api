@@ -62,11 +62,23 @@
       "lastVerified": "2026-11-06"
     },
     "groceries": {
-      "min": 610,
-      "max": 960,
-      "typical": 785,
-      "notes": "2 adults + pet food; local markets cheaper",
-      "annualInflation": 0.03
+      "min": 855,
+      "max": 1115,
+      "typical": 980,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.633 grocery price level (Numbeo Groceries Index, Nov 2026: Panama City 55.4 vs Washington DC 87.5) x 0.934 interior factor (MEF canasta basica, Mar 2026: rest-of-urban B/.341.81 vs Panama City B/.365.88), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index outside Panama City; the national interior ratio is applied. Local context: 2 adults + pet food; local markets cheaper Shelf prices checked 2026-09-08 on the chains' online stores: a staples basket (items stocked by both chains, cheapest match in each) cost $113.28 at Super Baru and $114.53 at Super Xtra.",
+      "annualInflation": 0.03,
+      "sources": [
+        {
+          "title": "Super Baru online store",
+          "url": "https://superbaru.com/",
+          "accessed": "2026-09-08"
+        },
+        {
+          "title": "Super Xtra online store",
+          "url": "https://superxtra.com/",
+          "accessed": "2026-09-08"
+        }
+      ]
     },
     "utilities": {
       "min": 55,
@@ -297,9 +309,9 @@
       "lastVerified": "2026-11-06"
     },
     "medicine": {
-      "min": 383,
-      "typical": 479,
-      "max": 529,
+      "min": 388,
+      "typical": 484,
+      "max": 534,
       "annualInflation": 0.045,
       "notes": "Monthly prescription medication costs for household"
     },
@@ -340,14 +352,16 @@
     "qualityRating": 6,
     "waitTimes": "low for private",
     "dentalIncluded": false,
-    "prescriptionCoverage": "varies by plan"
+    "prescriptionCoverage": "varies by plan",
+    "notes": "Several clinics in Boquete offer general medicine in Spanish and English, one with 24-hour emergency cover. The public CSS clinic charges $7.50 a visit ($6 for jubilados). Nearly every specialty is in David, about 40 minutes away, at Hospital Chiriqui and Centro Medico Mae Lewis. Beyond David, specialist care means Panama City: about 5 hours by road or a domestic flight from David."
   },
   "lifestyle": {
     "internetSpeed": "100-300Mbps; fiber expanding",
     "dogFriendly": 8,
     "expatCommunity": 9,
     "englishPrevalence": 7,
-    "safetyRating": 8
+    "safetyRating": 8,
+    "notes": "Nearest beach is the Chiriqui coast at Las Lajas, about 90 minutes away."
   },
   "pros": [
     "USD currency (no exchange risk)",
@@ -392,11 +406,48 @@
           "accessed": "2026-04-23"
         }
       ]
+    },
+    {
+      "text": "Grid power is only fair; solar with a battery is the usual fix"
     }
   ],
   "subregion": "Chiriquí",
   "coordinates": {
     "lat": 8.7802,
     "lon": -82.4414
+  },
+  "internetOptions": {
+    "fiber": true,
+    "fiberSpeed": "up to 100+ Mbps",
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps",
+    "localBroadband": "Fiber in some neighborhoods only; Starlink is the usual backup or primary line."
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call",
+    "climateRiskForColdBreeds": "low"
+  },
+  "powerInfrastructure": {
+    "gridReliability": "fair",
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }

@@ -344,110 +344,180 @@
         "items": [
           {
             "name": "Seasonal Vegetables (mixed)",
-            "monthlyCost": 30,
+            "monthlyCost": 106,
             "quantity": 1,
             "unit": "weekly box",
             "forWhom": "shared",
-            "notes": "Local markets or supermarket"
+            "notes": "Farmers market or CSA box"
           },
           {
             "name": "Fresh Fruit",
-            "monthlyCost": 23,
+            "monthlyCost": 72,
             "quantity": 1,
             "unit": "weekly variety",
             "forWhom": "adults",
-            "notes": "Seasonal local fruit"
+            "notes": "Bananas, berries, apples, citrus"
           },
           {
-            "name": "Leafy Greens",
-            "monthlyCost": 10,
+            "name": "Leafy Greens (salads/spinach)",
+            "monthlyCost": 36,
             "quantity": 1,
             "unit": "weekly",
             "forWhom": "adults",
             "notes": ""
           },
           {
-            "name": "Tomatoes",
-            "monthlyCost": 7,
-            "quantity": 2,
-            "unit": "kg/month",
+            "name": "Sweet Potatoes / Potatoes",
+            "monthlyCost": 27,
+            "quantity": 4,
+            "unit": "lbs/week",
             "forWhom": "shared",
-            "notes": "Local grown"
+            "notes": "Dog diet staple"
           },
           {
-            "name": "Potatoes/Onions",
-            "monthlyCost": 5,
-            "quantity": 2,
-            "unit": "kg/month",
+            "name": "Carrots / Peas / Green Beans",
+            "monthlyCost": 21,
+            "quantity": 3,
+            "unit": "lbs/week",
             "forWhom": "shared",
+            "notes": "Dog diet vegetables"
+          },
+          {
+            "name": "Pumpkin / Squash",
+            "monthlyCost": 18,
+            "quantity": 2,
+            "unit": "lbs/week",
+            "forWhom": "dog",
+            "notes": "Digestive health, home-cooked diet"
+          }
+        ]
+      },
+      {
+        "id": "proteins",
+        "name": "Proteins",
+        "items": [
+          {
+            "name": "Chicken (whole/thighs)",
+            "monthlyCost": 90,
+            "quantity": 5,
+            "unit": "lbs/week",
+            "forWhom": "shared",
+            "notes": "Primary protein for both adults & dog"
+          },
+          {
+            "name": "Ground Turkey / Beef",
+            "monthlyCost": 81,
+            "quantity": 3,
+            "unit": "lbs/week",
+            "forWhom": "shared",
+            "notes": "Lean ground for dog food base"
+          },
+          {
+            "name": "Fish (salmon/tilapia)",
+            "monthlyCost": 72,
+            "quantity": 2,
+            "unit": "lbs/week",
+            "forWhom": "adults",
+            "notes": "Omega-3 rich"
+          },
+          {
+            "name": "Eggs",
+            "monthlyCost": 27,
+            "quantity": 2,
+            "unit": "dozen/week",
+            "forWhom": "shared",
+            "notes": "Eggs also for dog diet"
+          },
+          {
+            "name": "Organ Meat (liver/heart)",
+            "monthlyCost": 21,
+            "quantity": 1,
+            "unit": "lb/week",
+            "forWhom": "dog",
+            "notes": "Essential for balanced home-cooked dog diet"
+          },
+          {
+            "name": "Beans / Lentils",
+            "monthlyCost": 14,
+            "quantity": 2,
+            "unit": "lbs/week",
+            "forWhom": "adults",
             "notes": ""
           }
         ]
       },
       {
-        "id": "protein",
-        "name": "Protein",
+        "id": "grains",
+        "name": "Grains & Starches",
         "items": [
           {
-            "name": "Chicken breast",
-            "monthlyCost": 21,
-            "quantity": 2,
-            "unit": "kg/month",
-            "forWhom": "adults",
-            "notes": "~€5.0/kg"
-          },
-          {
-            "name": "Ground beef",
-            "monthlyCost": 26,
-            "quantity": 2,
-            "unit": "kg/month",
-            "forWhom": "adults",
-            "notes": "~€6.0/kg"
-          },
-          {
-            "name": "Fish (local catch)",
-            "monthlyCost": 23,
-            "quantity": 1.5,
-            "unit": "kg/month",
-            "forWhom": "adults",
-            "notes": "Market fish, seasonal"
-          },
-          {
-            "name": "Eggs",
-            "monthlyCost": 8,
-            "quantity": 4,
-            "unit": "dozen/month",
+            "name": "Rice (brown/white)",
+            "monthlyCost": 18,
+            "quantity": 5,
+            "unit": "lbs/month",
             "forWhom": "shared",
-            "notes": "~€1.9/dozen"
+            "notes": "Dog diet carb source"
+          },
+          {
+            "name": "Bread / Tortillas",
+            "monthlyCost": 27,
+            "quantity": 2,
+            "unit": "loaves/week",
+            "forWhom": "adults",
+            "notes": ""
+          },
+          {
+            "name": "Pasta",
+            "monthlyCost": 14,
+            "quantity": 2,
+            "unit": "lbs/week",
+            "forWhom": "adults",
+            "notes": ""
+          },
+          {
+            "name": "Oats / Cereal",
+            "monthlyCost": 18,
+            "quantity": 1,
+            "unit": "container/week",
+            "forWhom": "adults",
+            "notes": ""
           }
         ]
       },
       {
         "id": "dairy",
-        "name": "Dairy",
+        "name": "Dairy & Alternatives",
         "items": [
           {
-            "name": "Milk",
-            "monthlyCost": 7,
-            "quantity": 8,
-            "unit": "liters/month",
-            "forWhom": "shared",
-            "notes": "~€0.8/L"
+            "name": "Milk / Plant Milk",
+            "monthlyCost": 27,
+            "quantity": 2,
+            "unit": "gallons/week",
+            "forWhom": "adults",
+            "notes": ""
           },
           {
-            "name": "Cheese (local + imported)",
-            "monthlyCost": 12,
+            "name": "Cheese",
+            "monthlyCost": 36,
             "quantity": 1,
-            "unit": "kg/month",
-            "forWhom": "shared",
-            "notes": "Mix of local and imported"
+            "unit": "lb/week",
+            "forWhom": "adults",
+            "notes": ""
           },
           {
-            "name": "Yogurt",
-            "monthlyCost": 5,
-            "quantity": 8,
-            "unit": "pots/month",
+            "name": "Yogurt / Kefir",
+            "monthlyCost": 27,
+            "quantity": 1,
+            "unit": "quart/week",
             "forWhom": "shared",
+            "notes": "Probiotics for dog digestion too"
+          },
+          {
+            "name": "Butter / Cooking Oil",
+            "monthlyCost": 18,
+            "quantity": 1,
+            "unit": "unit/month",
+            "forWhom": "adults",
             "notes": ""
           }
         ]
@@ -457,43 +527,35 @@
         "name": "Pantry Staples",
         "items": [
           {
-            "name": "Bread",
-            "monthlyCost": 8,
+            "name": "Olive Oil / Cooking Oils",
+            "monthlyCost": 27,
             "quantity": 1,
-            "unit": "daily",
-            "forWhom": "shared",
-            "notes": "Local bakery or supermarket"
-          },
-          {
-            "name": "Pasta",
-            "monthlyCost": 5,
-            "quantity": 2,
-            "unit": "kg/month",
-            "forWhom": "shared",
+            "unit": "bottle/month",
+            "forWhom": "adults",
             "notes": ""
           },
           {
-            "name": "Rice",
-            "monthlyCost": 4,
+            "name": "Spices & Seasonings",
+            "monthlyCost": 18,
             "quantity": 1,
-            "unit": "kg/month",
-            "forWhom": "shared",
+            "unit": "assorted",
+            "forWhom": "adults",
             "notes": ""
           },
           {
-            "name": "Olive oil",
-            "monthlyCost": 9,
-            "quantity": 1,
-            "unit": "L/month",
-            "forWhom": "shared",
-            "notes": "~€4.4/L"
+            "name": "Canned Goods (tomatoes, beans)",
+            "monthlyCost": 21,
+            "quantity": 6,
+            "unit": "cans/month",
+            "forWhom": "adults",
+            "notes": ""
           },
           {
-            "name": "Canned goods/sauces",
-            "monthlyCost": 10,
+            "name": "Condiments & Sauces",
+            "monthlyCost": 18,
             "quantity": 1,
-            "unit": "monthly",
-            "forWhom": "shared",
+            "unit": "assorted",
+            "forWhom": "adults",
             "notes": ""
           }
         ]
@@ -504,59 +566,153 @@
         "items": [
           {
             "name": "Coffee",
-            "monthlyCost": 8,
+            "monthlyCost": 45,
+            "quantity": 2,
+            "unit": "lbs/month",
+            "forWhom": "adults",
+            "notes": ""
+          },
+          {
+            "name": "Tea",
+            "monthlyCost": 14,
             "quantity": 1,
-            "unit": "monthly",
+            "unit": "box/month",
             "forWhom": "adults",
-            "notes": "Ground coffee ~€2.3/250g"
+            "notes": ""
           },
           {
-            "name": "Water",
-            "monthlyCost": 5,
-            "quantity": 20,
-            "unit": "bottles/month",
-            "forWhom": "shared",
-            "notes": "Tap safe in most areas; mineral preferred"
-          },
-          {
-            "name": "Wine",
-            "monthlyCost": 15,
-            "quantity": 4,
-            "unit": "bottles/month",
-            "forWhom": "adults",
-            "notes": "Local wine ~€3.4/bottle"
-          },
-          {
-            "name": "Beer",
-            "monthlyCost": 9,
+            "name": "Wine / Beer",
+            "monthlyCost": 72,
             "quantity": 8,
             "unit": "bottles/month",
             "forWhom": "adults",
-            "notes": "Local beer ~€1.0/500ml"
+            "notes": "Optional"
+          },
+          {
+            "name": "Sparkling Water / Juice",
+            "monthlyCost": 21,
+            "quantity": 1,
+            "unit": "case/week",
+            "forWhom": "adults",
+            "notes": ""
           }
         ]
       },
       {
-        "id": "pet",
-        "name": "Pet Food",
+        "id": "snacks",
+        "name": "Snacks & Treats",
         "items": [
           {
-            "name": "Premium dog food",
-            "monthlyCost": 37,
-            "quantity": 1,
-            "unit": "monthly",
-            "forWhom": "dog",
-            "notes": "Royal Canin/Hills from pet shops or vet clinics"
+            "name": "Nuts & Trail Mix",
+            "monthlyCost": 27,
+            "quantity": 2,
+            "unit": "bags/month",
+            "forWhom": "adults",
+            "notes": ""
           },
           {
-            "name": "Dog treats",
-            "monthlyCost": 8,
-            "quantity": 1,
-            "unit": "monthly",
-            "forWhom": "dog",
+            "name": "Crackers / Chips",
+            "monthlyCost": 18,
+            "quantity": 2,
+            "unit": "bags/month",
+            "forWhom": "adults",
+            "notes": ""
+          },
+          {
+            "name": "Dark Chocolate",
+            "monthlyCost": 14,
+            "quantity": 4,
+            "unit": "bars/month",
+            "forWhom": "adults",
             "notes": ""
           }
         ]
+      },
+      {
+        "id": "frozen",
+        "name": "Frozen Foods",
+        "items": [
+          {
+            "name": "Frozen Vegetables",
+            "monthlyCost": 21,
+            "quantity": 4,
+            "unit": "bags/month",
+            "forWhom": "shared",
+            "notes": "Backup for dog food prep"
+          },
+          {
+            "name": "Frozen Fruit (smoothies)",
+            "monthlyCost": 18,
+            "quantity": 2,
+            "unit": "bags/month",
+            "forWhom": "adults",
+            "notes": ""
+          },
+          {
+            "name": "Frozen Meals (convenience)",
+            "monthlyCost": 27,
+            "quantity": 4,
+            "unit": "meals/month",
+            "forWhom": "adults",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "supplements",
+        "name": "Pet Supplements & Health",
+        "items": [
+          {
+            "name": "Joint Supplement (glucosamine)",
+            "monthlyCost": 54,
+            "quantity": 1,
+            "unit": "bottle/month",
+            "forWhom": "dog",
+            "notes": "Essential for Bernese — hip/joint health"
+          },
+          {
+            "name": "Fish Oil (omega-3)",
+            "monthlyCost": 27,
+            "quantity": 1,
+            "unit": "bottle/month",
+            "forWhom": "dog",
+            "notes": "Coat & skin health"
+          },
+          {
+            "name": "Multivitamin / Mineral Mix",
+            "monthlyCost": 36,
+            "quantity": 1,
+            "unit": "container/month",
+            "forWhom": "dog",
+            "notes": "Balance home-cooked diet"
+          },
+          {
+            "name": "Dog Treats",
+            "monthlyCost": 27,
+            "quantity": 2,
+            "unit": "bags/month",
+            "forWhom": "dog",
+            "notes": "Training & dental chews"
+          }
+        ]
+      }
+    ],
+    "monthlyTotal": 1275,
+    "pricingYear": 2027,
+    "asOf": "2026-11-30",
+    "basis": "2 adults + large dog (home-cooked diet)",
+    "sources": [
+      {
+        "name": "USDA ERS Food Price Outlook, summary findings (updated 2026-11-24)",
+        "url": "https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings"
+      },
+      {
+        "name": "Numbeo Groceries Index by City, current (read 2026-11-30)",
+        "url": "https://www.numbeo.com/cost-of-living/rankings_current.jsp"
+      },
+      {
+        "name": "IMF World Economic Outlook, October 2026: inflation, average consumer prices",
+        "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO"
       }
     ]
   },

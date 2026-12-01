@@ -66,10 +66,11 @@
       ]
     },
     "groceries": {
-      "typical": 380,
-      "min": 280,
-      "max": 500,
-      "annualInflation": 0.03
+      "typical": 795,
+      "min": 690,
+      "max": 905,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.464 grocery price level (Numbeo Groceries Index, Nov 2026: average of Bogota, Medellin, Cali 40.6 vs Washington DC 87.5), with 2027 inflation of 5.7% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; average of Bogota, Medellin, Cali is used as the proxy."
     },
     "utilities": {
       "typical": 200,

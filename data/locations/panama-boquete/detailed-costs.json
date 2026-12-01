@@ -1,9 +1,9 @@
 {
   "medicine": {
     "monthlyPrescriptionCosts": {
-      "min": 383,
-      "typical": 479,
-      "max": 529
+      "min": 388,
+      "typical": 484,
+      "max": 534
     },
     "commonMedications": [
       {
@@ -50,9 +50,9 @@
       },
       {
         "name": "Metformin 500mg [P2]",
-        "monthlyCost": 6,
+        "monthlyCost": 7,
         "withoutInsurance": 8,
-        "coverageNote": "Generic widely available. Pensionado 15% discount."
+        "coverageNote": "About $7.25 a month; sold without a prescription at most pharmacies."
       },
       {
         "name": "Allopurinol [P2]",
@@ -62,9 +62,9 @@
       },
       {
         "name": "Lisinopril [P2]",
-        "monthlyCost": 8,
+        "monthlyCost": 12,
         "withoutInsurance": 12,
-        "coverageNote": "Generic available. Pensionado 15% discount."
+        "coverageNote": "About $11.56 a month; sold without a prescription."
       },
       {
         "name": "Topiramate [P2]",
@@ -85,7 +85,7 @@
         "coverageNote": "Generic widely available. Pensionado 15% discount."
       }
     ],
-    "pharmacyAccess": "Limited compared to cities. Boquete has 2-3 small pharmacies (Farmacia Boquete, Farmacia Don Bosco). Stock of specialty medications can be inconsistent. David (40 km, 45 min drive) has Farmacias Arrocha and full-service pharmacies. Many expats stock up during David trips.",
+    "pharmacyAccess": "Limited compared to cities. Boquete has 2-3 small pharmacies (Farmacia Boquete, Farmacia Don Bosco). Stock of specialty medications can be inconsistent. David (40 km, 45 min drive) has Farmacias Arrocha and full-service pharmacies. Many expats stock up during David trips. Farmacias El Javillo has a Boquete branch (6:00 AM to 9:30 PM, home delivery); Farmacias Revilla, Arrocha and Metro Plus are in David.",
     "prescriptionSystem": "Same as Panama City: prescriptions from licensed doctors. Boquete has several expat-oriented clinics. For chronic medications, expats typically get 3-month supplies from David or Panama City pharmacies. Pensionado 15% discount applies everywhere. Some medications imported from Costa Rica are available.",
     "insuranceCoverage": "Private insurance required. Same plans as Panama City ($150-350/mo for seniors in Chiriqui region, slightly lower premiums than capital). Hospital Chiriqui in David is the main covered facility. Emergency transport to David may be needed for serious conditions.",
     "sources": [
@@ -97,7 +97,8 @@
         "title": "Hospital Chiriqui",
         "url": "https://www.hospitalchiriqui.com/"
       }
-    ]
+    ],
+    "notes": "Most expats pay cash for medicines. Pensionado holders get 10% off prescription medicines. Law 419 of 2024 set up centralized medicine purchasing, expected to lower prices a further 20-30%, and the low-cost medicine program covers 140 essential drugs at 110 participating pharmacies."
   },
   "vision": {
     "annualExamCost": {
@@ -620,6 +621,18 @@
             "url": "https://www.instagram.com/visitboquete/"
           }
         ]
+      },
+      {
+        "name": "Super Baru",
+        "type": "supermarket",
+        "website": "https://superbaru.com/",
+        "notes": "Regional Chiriqui chain: Bajo Boquete plus six David stores. Fresh meat and produce by the kilo; carries Bowl & Basket and Essential Everyday US private labels."
+      },
+      {
+        "name": "Super Xtra",
+        "type": "supermarket",
+        "website": "https://superxtra.com/",
+        "notes": "National discount chain at Los Algarrobos (Dolega, on the Boquete road), David Este and David Sur. Pharmacy, pet, household and hardware departments."
       }
     ]
   },
@@ -631,7 +644,7 @@
         "items": [
           {
             "name": "Seasonal Vegetables (mixed)",
-            "monthlyCost": 45,
+            "monthlyCost": 74,
             "quantity": 1,
             "unit": "weekly box",
             "forWhom": "shared",
@@ -639,7 +652,7 @@
           },
           {
             "name": "Fresh Fruit",
-            "monthlyCost": 30,
+            "monthlyCost": 55,
             "quantity": 1,
             "unit": "weekly variety",
             "forWhom": "adults",
@@ -647,7 +660,7 @@
           },
           {
             "name": "Leafy Greens (salads/spinach)",
-            "monthlyCost": 15,
+            "monthlyCost": 28,
             "quantity": 1,
             "unit": "weekly",
             "forWhom": "adults",
@@ -655,7 +668,7 @@
           },
           {
             "name": "Sweet Potatoes / Potatoes",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 4,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -663,7 +676,7 @@
           },
           {
             "name": "Carrots / Peas / Green Beans",
-            "monthlyCost": 9,
+            "monthlyCost": 17,
             "quantity": 3,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -671,7 +684,7 @@
           },
           {
             "name": "Pumpkin / Squash",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "dog",
@@ -685,7 +698,7 @@
         "items": [
           {
             "name": "Chicken (whole/thighs)",
-            "monthlyCost": 37.5,
+            "monthlyCost": 69,
             "quantity": 5,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -693,7 +706,7 @@
           },
           {
             "name": "Ground Turkey / Beef",
-            "monthlyCost": 33.75,
+            "monthlyCost": 62,
             "quantity": 3,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -701,7 +714,7 @@
           },
           {
             "name": "Fish (salmon/tilapia)",
-            "monthlyCost": 30,
+            "monthlyCost": 55,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -709,7 +722,7 @@
           },
           {
             "name": "Eggs",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 2,
             "unit": "dozen/week",
             "forWhom": "shared",
@@ -717,7 +730,7 @@
           },
           {
             "name": "Organ Meat (liver/heart)",
-            "monthlyCost": 9,
+            "monthlyCost": 17,
             "quantity": 1,
             "unit": "lb/week",
             "forWhom": "dog",
@@ -725,7 +738,7 @@
           },
           {
             "name": "Beans / Lentils",
-            "monthlyCost": 6,
+            "monthlyCost": 11,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -739,7 +752,7 @@
         "items": [
           {
             "name": "Rice (brown/white)",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 5,
             "unit": "lbs/month",
             "forWhom": "shared",
@@ -747,7 +760,7 @@
           },
           {
             "name": "Bread / Tortillas",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 2,
             "unit": "loaves/week",
             "forWhom": "adults",
@@ -755,7 +768,7 @@
           },
           {
             "name": "Pasta",
-            "monthlyCost": 6,
+            "monthlyCost": 11,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -763,7 +776,7 @@
           },
           {
             "name": "Oats / Cereal",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 1,
             "unit": "container/week",
             "forWhom": "adults",
@@ -777,7 +790,7 @@
         "items": [
           {
             "name": "Milk / Plant Milk",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 2,
             "unit": "gallons/week",
             "forWhom": "adults",
@@ -785,7 +798,7 @@
           },
           {
             "name": "Cheese",
-            "monthlyCost": 15,
+            "monthlyCost": 28,
             "quantity": 1,
             "unit": "lb/week",
             "forWhom": "adults",
@@ -793,7 +806,7 @@
           },
           {
             "name": "Yogurt / Kefir",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 1,
             "unit": "quart/week",
             "forWhom": "shared",
@@ -801,7 +814,7 @@
           },
           {
             "name": "Butter / Cooking Oil",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 1,
             "unit": "unit/month",
             "forWhom": "adults",
@@ -815,7 +828,7 @@
         "items": [
           {
             "name": "Olive Oil / Cooking Oils",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "adults",
@@ -823,7 +836,7 @@
           },
           {
             "name": "Spices & Seasonings",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 1,
             "unit": "assorted",
             "forWhom": "adults",
@@ -831,7 +844,7 @@
           },
           {
             "name": "Canned Goods (tomatoes, beans)",
-            "monthlyCost": 9,
+            "monthlyCost": 17,
             "quantity": 6,
             "unit": "cans/month",
             "forWhom": "adults",
@@ -839,7 +852,7 @@
           },
           {
             "name": "Condiments & Sauces",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 1,
             "unit": "assorted",
             "forWhom": "adults",
@@ -853,7 +866,7 @@
         "items": [
           {
             "name": "Coffee",
-            "monthlyCost": 18.75,
+            "monthlyCost": 34,
             "quantity": 2,
             "unit": "lbs/month",
             "forWhom": "adults",
@@ -861,7 +874,7 @@
           },
           {
             "name": "Tea",
-            "monthlyCost": 6,
+            "monthlyCost": 11,
             "quantity": 1,
             "unit": "box/month",
             "forWhom": "adults",
@@ -869,7 +882,7 @@
           },
           {
             "name": "Wine / Beer",
-            "monthlyCost": 30,
+            "monthlyCost": 55,
             "quantity": 8,
             "unit": "bottles/month",
             "forWhom": "adults",
@@ -877,7 +890,7 @@
           },
           {
             "name": "Sparkling Water / Juice",
-            "monthlyCost": 9,
+            "monthlyCost": 17,
             "quantity": 1,
             "unit": "case/week",
             "forWhom": "adults",
@@ -891,7 +904,7 @@
         "items": [
           {
             "name": "Nuts & Trail Mix",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -899,7 +912,7 @@
           },
           {
             "name": "Crackers / Chips",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -907,7 +920,7 @@
           },
           {
             "name": "Dark Chocolate",
-            "monthlyCost": 6,
+            "monthlyCost": 11,
             "quantity": 4,
             "unit": "bars/month",
             "forWhom": "adults",
@@ -921,7 +934,7 @@
         "items": [
           {
             "name": "Frozen Vegetables",
-            "monthlyCost": 9,
+            "monthlyCost": 17,
             "quantity": 4,
             "unit": "bags/month",
             "forWhom": "shared",
@@ -929,7 +942,7 @@
           },
           {
             "name": "Frozen Fruit (smoothies)",
-            "monthlyCost": 7.5,
+            "monthlyCost": 14,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -937,7 +950,7 @@
           },
           {
             "name": "Frozen Meals (convenience)",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 4,
             "unit": "meals/month",
             "forWhom": "adults",
@@ -951,7 +964,7 @@
         "items": [
           {
             "name": "Joint Supplement (glucosamine)",
-            "monthlyCost": 22.5,
+            "monthlyCost": 41,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "dog",
@@ -959,7 +972,7 @@
           },
           {
             "name": "Fish Oil (omega-3)",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "dog",
@@ -967,7 +980,7 @@
           },
           {
             "name": "Multivitamin / Mineral Mix",
-            "monthlyCost": 15,
+            "monthlyCost": 28,
             "quantity": 1,
             "unit": "container/month",
             "forWhom": "dog",
@@ -975,7 +988,7 @@
           },
           {
             "name": "Dog Treats",
-            "monthlyCost": 11.25,
+            "monthlyCost": 21,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "dog",
@@ -984,11 +997,32 @@
         ]
       }
     ],
-    "monthlyTotal": 534
+    "monthlyTotal": 980,
+    "pricingYear": 2027,
+    "asOf": "2026-11-30",
+    "basis": "2 adults + large dog (home-cooked diet)",
+    "sources": [
+      {
+        "name": "USDA ERS Food Price Outlook, summary findings (updated 2026-11-24)",
+        "url": "https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings"
+      },
+      {
+        "name": "Numbeo Groceries Index by City, current (read 2026-11-30)",
+        "url": "https://www.numbeo.com/cost-of-living/rankings_current.jsp"
+      },
+      {
+        "name": "MEF Panama: Canasta Basica Familiar de Alimentos, marzo 2026",
+        "url": "https://www.mef.gob.pa/wp-content/uploads/2026/06/MEF-DAES-Canasta-Basica-Familiar-de-Alimentos-MARZO-2026.pdf"
+      },
+      {
+        "name": "IMF World Economic Outlook, October 2026: inflation, average consumer prices",
+        "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO"
+      }
+    ]
   },
   "healthcare": {
     "system": "Private insurance + out-of-pocket",
-    "coverageSummary": "No public healthcare for expats. Private insurance required. Pre-existing condition exclusions common for first 12-24 months. Pensionado visa: 15-25% discount on medical services.",
+    "coverageSummary": "No public healthcare for expats. Private insurance required. Pre-existing condition exclusions common for first 12-24 months. Pensionado discounts: 20% on medical consultations, 15% on hospital bills, 15% on dental and eye exams, 10% on prescription medicines.",
     "person1": {
       "label": "Person 1",
       "conditions": [
@@ -1023,7 +1057,7 @@
         {
           "item": "Pensionado discount savings",
           "monthlyCost": -30,
-          "notes": "15% off medical consultations, 10-15% off hospital services."
+          "notes": "20% off medical consultations, 15% off hospital bills."
         }
       ]
     },

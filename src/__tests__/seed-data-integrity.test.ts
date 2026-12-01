@@ -342,6 +342,81 @@ describe('ACA pre-Medicare data (US locations)', () => {
   }
 });
 
+// ─── Pre-Medicare coverage choice (optional block) ──────────────────────────
+// `healthcare.preMedicareCoverage` lists the ways an under-65 household can
+// be insured (COBRA / eCOBRA, marketplace) and which one was picked. The
+// block is optional; when present it must be well-formed, because the
+// dashboard and the Monte Carlo runner price healthcare straight from it.
+
+describe('Pre-Medicare coverage choice (US locations that declare one)', () => {
+  type Option = {
+    id?: unknown; type?: unknown; label?: unknown; monthly2Adult?: unknown;
+    monthlySingle?: unknown; subsidyEligible?: unknown; maxMonths?: unknown;
+  };
+  type Coverage = { selected?: unknown; options?: unknown };
+  const withCoverage = loadCanonicalUsLocations()
+    .map((loc) => ({
+      loc,
+      coverage: (loc.healthcare as { preMedicareCoverage?: Coverage }).preMedicareCoverage,
+    }))
+    .filter((x): x is { loc: LocationData; coverage: Coverage } => x.coverage !== undefined);
+
+  it('at least one location declares a coverage choice', () => {
+    expect(withCoverage.length).toBeGreaterThan(0);
+  });
+
+  for (const { loc, coverage } of withCoverage) {
+    describe(loc.name || loc.id, () => {
+      const options = (Array.isArray(coverage.options) ? coverage.options : []) as Option[];
+
+      it('has a non-empty options array', () => {
+        expect(Array.isArray(coverage.options)).toBe(true);
+        expect(options.length).toBeGreaterThan(0);
+      });
+
+      it('option ids are unique, non-empty strings', () => {
+        const ids = options.map((o) => o.id);
+        for (const id of ids) {
+          expect(typeof id).toBe('string');
+          expect((id as string).length).toBeGreaterThan(0);
+        }
+        expect(new Set(ids).size).toBe(ids.length);
+      });
+
+      it('every option has a type, label, price and subsidy flag', () => {
+        for (const o of options) {
+          expect(['cobra', 'aca']).toContain(o.type);
+          expect(typeof o.label).toBe('string');
+          expect(typeof o.monthly2Adult).toBe('number');
+          expect(o.monthly2Adult as number).toBeGreaterThan(0);
+          expect(o.monthly2Adult as number).toBeLessThan(10000);
+          expect(typeof o.subsidyEligible).toBe('boolean');
+          if (o.monthlySingle !== undefined) {
+            expect(typeof o.monthlySingle).toBe('number');
+            expect(o.monthlySingle as number).toBeGreaterThan(0);
+            expect(o.monthlySingle as number).toBeLessThanOrEqual(o.monthly2Adult as number);
+          }
+          if (o.maxMonths !== undefined) {
+            expect(Number.isInteger(o.maxMonths)).toBe(true);
+            expect(o.maxMonths as number).toBeGreaterThan(0);
+          }
+        }
+      });
+
+      it('COBRA options are never subsidy-eligible', () => {
+        for (const o of options.filter((x) => x.type === 'cobra')) {
+          expect(o.subsidyEligible).toBe(false);
+        }
+      });
+
+      it('selected, when set, names one of the options', () => {
+        if (coverage.selected === undefined) return;
+        expect(options.map((o) => o.id)).toContain(coverage.selected);
+      });
+    });
+  }
+});
+
 describe('Lifestyle data', () => {
   for (const loc of allLocations) {
     describe(loc.name || loc.id, () => {
