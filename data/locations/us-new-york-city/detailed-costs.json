@@ -254,7 +254,7 @@
         "name": "Museum Memberships & Admission",
         "monthlyCost": 60,
         "seniorDiscounts": "MoMA, Met Museum, NY Public Library offer senior memberships. IDNYC card provides free/discounted museum entry."
-        },
+      },
       {
         "name": "Gym/Fitness",
         "monthlyCost": 35,
@@ -320,8 +320,8 @@
       "seniorDiscount": "Seniors 65+ get 50% discount on all MTA services with reduced-fare MetroCard. Must bring proof of age to customer center. OMNY payment offers same discounts."
     },
     "rideShare": {
-      "baseFare": 3.0,
-      "perKm": 2.0,
+      "baseFare": 3,
+      "perKm": 2,
       "typicalCrossTownTrip": {
         "min": 15,
         "typical": 25,
@@ -361,7 +361,7 @@
           "typical": 450,
           "max": 600
         },
-        "hourlyStreet": 4.0,
+        "hourlyStreet": 4,
         "notes": "Residential permits required. Monthly parking in garages expensive ($300-600+). Street parking highly competitive in Manhattan. Apartment buildings rarely include dedicated parking."
       },
       "tolls": {
@@ -424,7 +424,7 @@
       "chargingPublic": {
         "perKwh": {
           "min": 0.35,
-          "typical": 0.50,
+          "typical": 0.5,
           "max": 0.75
         },
         "notes": "Tesla Supercharger ~$0.45-0.60/kWh. EVgo/Electrify America ~$0.50-0.75/kWh. ChargePoint varies. Many public chargers in Manhattan, Brooklyn. Street-parking challenges for Level 2 charging."
@@ -724,7 +724,7 @@
         "items": [
           {
             "name": "Seasonal Vegetables (mixed)",
-            "monthlyCost": 70,
+            "monthlyCost": 137,
             "quantity": 1,
             "unit": "weekly box",
             "forWhom": "shared",
@@ -732,7 +732,7 @@
           },
           {
             "name": "Fresh Fruit",
-            "monthlyCost": 50,
+            "monthlyCost": 97,
             "quantity": 1,
             "unit": "weekly variety",
             "forWhom": "adults",
@@ -740,7 +740,7 @@
           },
           {
             "name": "Leafy Greens (salads/spinach)",
-            "monthlyCost": 25,
+            "monthlyCost": 48,
             "quantity": 1,
             "unit": "weekly",
             "forWhom": "adults",
@@ -748,7 +748,7 @@
           },
           {
             "name": "Sweet Potatoes / Potatoes",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 4,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -756,7 +756,7 @@
           },
           {
             "name": "Carrots / Peas / Green Beans",
-            "monthlyCost": 15,
+            "monthlyCost": 29,
             "quantity": 3,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -764,7 +764,7 @@
           },
           {
             "name": "Pumpkin / Squash",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "dog",
@@ -778,7 +778,7 @@
         "items": [
           {
             "name": "Chicken (whole/thighs)",
-            "monthlyCost": 60,
+            "monthlyCost": 116,
             "quantity": 5,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -786,7 +786,7 @@
           },
           {
             "name": "Ground Turkey / Beef",
-            "monthlyCost": 55,
+            "monthlyCost": 106,
             "quantity": 3,
             "unit": "lbs/week",
             "forWhom": "shared",
@@ -794,7 +794,7 @@
           },
           {
             "name": "Fish (salmon/tilapia)",
-            "monthlyCost": 50,
+            "monthlyCost": 97,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -802,7 +802,7 @@
           },
           {
             "name": "Eggs",
-            "monthlyCost": 18,
+            "monthlyCost": 35,
             "quantity": 2,
             "unit": "dozen/week",
             "forWhom": "shared",
@@ -810,7 +810,7 @@
           },
           {
             "name": "Organ Meat (liver/heart)",
-            "monthlyCost": 15,
+            "monthlyCost": 29,
             "quantity": 1,
             "unit": "lb/week",
             "forWhom": "dog",
@@ -818,7 +818,7 @@
           },
           {
             "name": "Beans / Lentils",
-            "monthlyCost": 10,
+            "monthlyCost": 19,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -832,7 +832,7 @@
         "items": [
           {
             "name": "Rice (brown/white)",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 5,
             "unit": "lbs/month",
             "forWhom": "shared",
@@ -840,7 +840,7 @@
           },
           {
             "name": "Bread / Tortillas",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 2,
             "unit": "loaves/week",
             "forWhom": "adults",
@@ -848,7 +848,7 @@
           },
           {
             "name": "Pasta",
-            "monthlyCost": 10,
+            "monthlyCost": 19,
             "quantity": 2,
             "unit": "lbs/week",
             "forWhom": "adults",
@@ -856,7 +856,7 @@
           },
           {
             "name": "Oats / Cereal",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 1,
             "unit": "container/week",
             "forWhom": "adults",
@@ -870,7 +870,7 @@
         "items": [
           {
             "name": "Milk / Plant Milk",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 2,
             "unit": "gallons/week",
             "forWhom": "adults",
@@ -878,7 +878,7 @@
           },
           {
             "name": "Cheese",
-            "monthlyCost": 28,
+            "monthlyCost": 54,
             "quantity": 1,
             "unit": "lb/week",
             "forWhom": "adults",
@@ -886,7 +886,7 @@
           },
           {
             "name": "Yogurt / Kefir",
-            "monthlyCost": 18,
+            "monthlyCost": 35,
             "quantity": 1,
             "unit": "quart/week",
             "forWhom": "shared",
@@ -894,7 +894,7 @@
           },
           {
             "name": "Butter / Cooking Oil",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 1,
             "unit": "unit/month",
             "forWhom": "adults",
@@ -908,7 +908,7 @@
         "items": [
           {
             "name": "Olive Oil / Cooking Oils",
-            "monthlyCost": 18,
+            "monthlyCost": 35,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "adults",
@@ -916,7 +916,7 @@
           },
           {
             "name": "Spices & Seasonings",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 1,
             "unit": "assorted",
             "forWhom": "adults",
@@ -924,7 +924,7 @@
           },
           {
             "name": "Canned Goods (tomatoes, beans)",
-            "monthlyCost": 15,
+            "monthlyCost": 29,
             "quantity": 6,
             "unit": "cans/month",
             "forWhom": "adults",
@@ -932,7 +932,7 @@
           },
           {
             "name": "Condiments & Sauces",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 1,
             "unit": "assorted",
             "forWhom": "adults",
@@ -946,7 +946,7 @@
         "items": [
           {
             "name": "Coffee",
-            "monthlyCost": 35,
+            "monthlyCost": 68,
             "quantity": 2,
             "unit": "lbs/month",
             "forWhom": "adults",
@@ -954,7 +954,7 @@
           },
           {
             "name": "Tea",
-            "monthlyCost": 10,
+            "monthlyCost": 19,
             "quantity": 1,
             "unit": "box/month",
             "forWhom": "adults",
@@ -962,7 +962,7 @@
           },
           {
             "name": "Wine / Beer",
-            "monthlyCost": 50,
+            "monthlyCost": 97,
             "quantity": 8,
             "unit": "bottles/month",
             "forWhom": "adults",
@@ -970,7 +970,7 @@
           },
           {
             "name": "Sparkling Water / Juice",
-            "monthlyCost": 15,
+            "monthlyCost": 29,
             "quantity": 1,
             "unit": "case/week",
             "forWhom": "adults",
@@ -984,7 +984,7 @@
         "items": [
           {
             "name": "Nuts & Trail Mix",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -992,7 +992,7 @@
           },
           {
             "name": "Crackers / Chips",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -1000,7 +1000,7 @@
           },
           {
             "name": "Dark Chocolate",
-            "monthlyCost": 10,
+            "monthlyCost": 19,
             "quantity": 4,
             "unit": "bars/month",
             "forWhom": "adults",
@@ -1014,7 +1014,7 @@
         "items": [
           {
             "name": "Frozen Vegetables",
-            "monthlyCost": 15,
+            "monthlyCost": 29,
             "quantity": 4,
             "unit": "bags/month",
             "forWhom": "shared",
@@ -1022,7 +1022,7 @@
           },
           {
             "name": "Frozen Fruit (smoothies)",
-            "monthlyCost": 12,
+            "monthlyCost": 23,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "adults",
@@ -1030,7 +1030,7 @@
           },
           {
             "name": "Frozen Meals (convenience)",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 4,
             "unit": "meals/month",
             "forWhom": "adults",
@@ -1044,7 +1044,7 @@
         "items": [
           {
             "name": "Joint Supplement (glucosamine)",
-            "monthlyCost": 35,
+            "monthlyCost": 68,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "dog",
@@ -1052,7 +1052,7 @@
           },
           {
             "name": "Fish Oil (omega-3)",
-            "monthlyCost": 18,
+            "monthlyCost": 35,
             "quantity": 1,
             "unit": "bottle/month",
             "forWhom": "dog",
@@ -1060,7 +1060,7 @@
           },
           {
             "name": "Multivitamin / Mineral Mix",
-            "monthlyCost": 25,
+            "monthlyCost": 48,
             "quantity": 1,
             "unit": "container/month",
             "forWhom": "dog",
@@ -1068,7 +1068,7 @@
           },
           {
             "name": "Dog Treats",
-            "monthlyCost": 20,
+            "monthlyCost": 39,
             "quantity": 2,
             "unit": "bags/month",
             "forWhom": "dog",
@@ -1077,7 +1077,20 @@
         ]
       }
     ],
-    "monthlyTotal": 880
+    "monthlyTotal": 1715,
+    "pricingYear": 2027,
+    "asOf": "2026-11-30",
+    "basis": "2 adults + large dog (home-cooked diet)",
+    "sources": [
+      {
+        "name": "USDA ERS Food Price Outlook, summary findings (updated 2026-11-24)",
+        "url": "https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings"
+      },
+      {
+        "name": "BEA Regional Price Parities: Goods, 2023-2024 (via FRED)",
+        "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area"
+      }
+    ]
   },
   "healthcare": {
     "system": "Medicare + Medigap supplement",
@@ -1392,7 +1405,7 @@
           "type": "Discount retail",
           "address": "Manhattan, Brooklyn, Queens, NY",
           "distanceMi": 0,
-          "rating": 4.0,
+          "rating": 4,
           "notes": "Budget-friendly options. Multiple sizes. Discount pricing."
         }
       ]

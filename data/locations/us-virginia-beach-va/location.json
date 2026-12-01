@@ -28,10 +28,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 560,
-      "min": 460,
-      "max": 670,
-      "annualInflation": 0.03
+      "typical": 1520,
+      "min": 1320,
+      "max": 1735,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.918 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Virginia Beach-Norfolk-Newport News MSA 96.9 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 240,
