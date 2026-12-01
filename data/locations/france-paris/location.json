@@ -63,12 +63,12 @@
       ]
     },
     "groceries": {
-      "typical": 650,
-      "min": 500,
-      "max": 820,
+      "typical": 1320,
+      "min": 1150,
+      "max": 1505,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-07",
-      "notes": "Couple grocery average ~530 EUR/mo (INSEE-based, 400-650 range) plus ~70-90 EUR/mo large-breed dog food. Paris food prices run ~10% above the national average. Food CPI +1.2% y/y Oct 2026 (INSEE), so no inflation uplift applied.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.794 grocery price level (Numbeo Groceries Index, Nov 2026: Paris 69.5 vs Washington DC 87.5), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. Local context: Couple grocery average ~530 EUR/mo (INSEE-based, 400-650 range) plus ~70-90 EUR/mo large-breed dog food. Paris food prices run ~10% above the national average. Food CPI +1.2% y/y Oct 2026 (INSEE), so no inflation uplift applied.",
       "sources": [
         {
           "title": "Budget courses 2 personnes 2026 (INSEE-based)",

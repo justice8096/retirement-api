@@ -35,10 +35,11 @@
       "notes": "Florida residential rent exempt from sales tax since June 2023 (was previously taxed at 5. Water, sewage, and trash are separate utility bills (not included in rent)."
     },
     "groceries": {
-      "min": 1135,
-      "max": 1485,
-      "typical": 1310,
-      "annualInflation": 0.03
+      "min": 1340,
+      "max": 1755,
+      "typical": 1540,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.929 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Florida statewide 98.1 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "min": 264,

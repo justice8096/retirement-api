@@ -16,8 +16,9 @@
 
 import { HISTORICAL_RETURNS, bootstrapYear } from './historical-returns.js';
 import { aggregateRentalIncome, straightLineDepreciation, type RentalProperty } from './rental-income.js';
-import { ltcgFederalTax, type LtcgFilingStatus } from './tax-sources.js';import { calcRMD } from '../rmd.js';
-import { ordinaryTaxDelta, type OrdinaryFilingStatus, type OrdinaryTaxInputs } from './ordinary-tax.js';
+import { ltcgFederalTax, type LtcgFilingStatus } from './tax-sources.js';
+import { calcRMD, getRMDStartAge } from '../rmd.js';
+import { ordinaryTaxDelta, ordinaryHeadroomToBracketTop, type OrdinaryFilingStatus, type OrdinaryTaxInputs } from './ordinary-tax.js';
 import { taxableSocialSecurity } from './ordinary-tax.js';
 import { irmaaTier, irmaaMonthlySurcharge, IRMAA_TABLE_YEAR } from './irmaa.js';
 import { TAX_TABLE_YEAR } from './tax-sources.js';
@@ -688,7 +689,8 @@ export interface MonteCarloParams {
    * Roth conversions (`rothConversionByYear`) use the same bucket: the
    * converted amount leaves the pre-tax bucket, `amount x rothConversionTaxRate`
    * is deducted from the balance, and later RMDs shrink accordingly.
-   * Conversions do not count toward the year's RMD (IRS ordering rule).
+   * Conversions do not count toward the year's RMD (IRS ordering rule):
+   * the RMD is distributed first, and only what remains can be converted.
    *
    * v1 simplifications: flat effective tax rates (no bracket stacking);
    * IRMAA ripple not modeled (the kernel's MAGI augment is trial-invariant);
@@ -723,6 +725,34 @@ export interface MonteCarloParams {
   /** Decimal rate on Roth conversions. Default = `rmdEffectiveTaxRate`. */
   rothConversionTaxRate?: number;
   /**
+   * How the yearly conversion amount is chosen:
+   *   'schedule' (default): the nominal USD in `rothConversionByYear`.
+   *   'fill-bracket': convert whatever brings the household's taxable
+   *     income up to the top of the `rothConversionBracketCeiling` bracket
+   *     for the year's filing status, after the year's other ordinary
+   *     income, voluntary pre-tax draws and the resulting taxable share of
+   *     Social Security (IRC 86) are counted. Zero in a year already above
+   *     that line. Runs from sim year 0 through `rothConversionEndYear`
+   *     inclusive; `rothConversionByYear` is ignored. Conversions in this
+   *     mode are always taxed by bracket stacking (`rmdTaxMode: 'flat'`
+   *     still governs the forced RMD excess), since the fill target is
+   *     itself defined by the bracket tables.
+   */
+  rothConversionMode?: 'schedule' | 'fill-bracket';
+  /**
+   * Marginal rate whose bracket is filled in 'fill-bracket' mode, as a
+   * decimal from the 2026 federal table (0.10, 0.12, 0.22, 0.24, 0.32,
+   * 0.35). Default 0.22.
+   */
+  rothConversionBracketCeiling?: number;
+  /**
+   * Last sim year (inclusive) in which 'fill-bracket' conversions run.
+   * Default: the year before the first living owner reaches RMD start age
+   * (the classic conversion window), or `years - 1` if every owner is
+   * already past it.
+   */
+  rothConversionEndYear?: number;
+  /**
    * How RMD excess and conversions are taxed. 'flat' (default) uses
    * rmdEffectiveTaxRate / rothConversionTaxRate. 'bracket' stacks each
    * amount on the year's other ordinary income and Social Security using
@@ -730,8 +760,9 @@ export interface MonteCarloParams {
    * ordinary-tax.ts): MFJ while both adults are alive, single after a
    * spouseDeath; the 65+ additional standard deduction is applied per
    * living adult; the taxable share of SS is re-derived from provisional
-   * income so the SS "tax torpedo" is captured. Conversions are stacked
-   * first, then the forced RMD excess on top. The SS slice is
+   * income so the SS "tax torpedo" is captured. The forced RMD excess is
+   * stacked first (it must be distributed before any conversion), then
+   * the conversion on top of it. The SS slice is
    * `ssMonthlyIncome` when supplied, otherwise all of `monthlyIncome`.
    */
   rmdTaxMode?: 'flat' | 'bracket';
@@ -1519,6 +1550,28 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
   // are 2027-based. The exponent may be negative for a 2026 start, deflating them.
   const rmdIndexBase = Math.pow(1 + (p.meanInflation ?? 0), calStart - IRMAA_TABLE_YEAR);
   const taxIndexBase = Math.pow(1 + (p.meanInflation ?? 0), calStart - TAX_TABLE_YEAR);
+  // Fill-to-bracket Roth conversions (see MonteCarloParams.rothConversionMode).
+  const fillBracket = rmdOn && (p.rothConversionMode ?? 'schedule') === 'fill-bracket';
+  const fillCeiling = p.rothConversionBracketCeiling ?? 0.22;
+  let fillEndYear = years - 1;
+  if (fillBracket) {
+    if (p.rothConversionEndYear != null) {
+      fillEndYear = Math.min(years - 1, Math.floor(p.rothConversionEndYear));
+    } else {
+      // Default window: through the year before the next owner's RMD
+      // start. Owners already past their start age are skipped (their
+      // RMDs run alongside the conversions regardless); when every owner
+      // is past it the window is the whole horizon.
+      let firstRmdYear = Infinity;
+      for (const by of rmdAdults) {
+        const startSimYear = by + getRMDStartAge(by) - calStart;
+        if (startSimYear >= 1) firstRmdYear = Math.min(firstRmdYear, startSimYear);
+      }
+      if (Number.isFinite(firstRmdYear) && firstRmdYear - 1 < years) {
+        fillEndYear = firstRmdYear - 1;
+      }
+    }
+  }
   const afterTaxResults: number[] = [];
   const irmaaOn = rmdOn && !!p.irmaaEnabled;
   const irmaaPartD = p.irmaaPartD ?? true;
@@ -1990,15 +2043,6 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           remainingDraw -= take;
         }
 
-        // 2. Roth conversion (nominal USD schedule), tax paid from the balance.
-        let convWanted = Math.max(0, p.rothConversionByYear?.[y] ?? 0);
-        let convDone = 0;
-        for (let i = 0; i < trad.length && convWanted > 0; i++) {
-          const take = Math.min(trad[i], convWanted);
-          trad[i] -= take;
-          convWanted -= take;
-          convDone += take;
-        }
         // Tax position for this year (nominal USD). Voluntary pre-tax draws
         // count as ordinary income already on the return; conversions stack
         // on top of them, then the forced RMD excess on top of both.
@@ -2018,12 +2062,13 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           otherOrdinary: otherOrdinaryNow, ssAnnual: ssAnnualNow, filingStatus: filingNow,
           filers65, indexFactor: taxIndexBase * cumInfl,
         };
-        const convTax = rmdBracket ? ordinaryTaxDelta(taxInp, convDone) : convDone * convRate;
-        bal -= convTax;
 
-        // 3. RMD per living owner from the prior year-end bucket and the age
+        // 2. RMD per living owner from the prior year-end bucket and the age
         //    attained this calendar year. Only the excess over this year's
-        //    voluntary pre-tax draw is forced; conversions do not offset it.
+        //    voluntary pre-tax draw is forced. The RMD comes out BEFORE any
+        //    conversion (IRS ordering rule: the first dollars distributed in
+        //    a year are the RMD and cannot be converted), so it is both
+        //    taken from the bucket and stacked on the return ahead of it.
         let grossRmd = 0;
         for (let i = 0; i < trad.length; i++) {
           if (!tradAlive[i]) continue;
@@ -2039,10 +2084,30 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           trad[i] -= take;
           remainingExcess -= take;
         }
-        const rmdTax = rmdBracket
-          ? ordinaryTaxDelta({ ...taxInp, otherOrdinary: otherOrdinaryNow + convDone }, excess)
-          : excess * rmdRate;
-        lastTaxInp = { ...taxInp, otherOrdinary: otherOrdinaryNow + convDone + excess };
+        const rmdTax = rmdBracket ? ordinaryTaxDelta(taxInp, excess) : excess * rmdRate;
+        const taxInpAfterRmd: OrdinaryTaxInputs = { ...taxInp, otherOrdinary: otherOrdinaryNow + excess };
+
+        // 3. Roth conversion, tax paid from the balance. Either the nominal
+        //    USD schedule or, in fill-bracket mode, the headroom left under
+        //    the target bracket's top after this year's other income and
+        //    the forced RMD just taken.
+        let convWanted: number;
+        if (fillBracket) {
+          convWanted = y <= fillEndYear ? ordinaryHeadroomToBracketTop(taxInpAfterRmd, fillCeiling) : 0;
+          if (!Number.isFinite(convWanted)) convWanted = Number.MAX_SAFE_INTEGER;
+        } else {
+          convWanted = Math.max(0, p.rothConversionByYear?.[y] ?? 0);
+        }
+        let convDone = 0;
+        for (let i = 0; i < trad.length && convWanted > 0; i++) {
+          const take = Math.min(trad[i], convWanted);
+          trad[i] -= take;
+          convWanted -= take;
+          convDone += take;
+        }
+        const convTax = (rmdBracket || fillBracket) ? ordinaryTaxDelta(taxInpAfterRmd, convDone) : convDone * convRate;
+        bal -= convTax;
+        lastTaxInp = { ...taxInp, otherOrdinary: otherOrdinaryNow + excess + convDone };
 
         // MAGI proxy for this year (AGI: ordinary + conversions + forced
         // excess + taxable SS), recorded for the IRMAA lookback.
