@@ -33,11 +33,11 @@
       "notes": "Very small rental market; mostly single-family or long-term deals."
     },
     "groceries": {
-      "typical": 650,
-      "min": 500,
-      "max": 860,
+      "typical": 2310,
+      "min": 2010,
+      "max": 2635,
       "annualInflation": 0.04,
-      "notes": "Goods shipped via Saipan — extra leg adds cost."
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 1.397 food price level (USDA SNAP FY2027 maximum allotment, 2 people: Guam $829 vs $562 in the 48 states, adjusted for the DC metro at 105.6). No federal food-cost series for this territory; Guam is used as the proxy. Local context: Goods shipped via Saipan — extra leg adds cost."
     },
     "utilities": {
       "typical": 400,
