@@ -34,10 +34,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 600,
-      "min": 500,
-      "max": 720,
-      "annualInflation": 0.03
+      "typical": 1625,
+      "min": 1415,
+      "max": 1850,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.983 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Minneapolis-St. Paul-Bloomington MSA 103.8 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 230,

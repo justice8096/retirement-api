@@ -30,10 +30,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 650,
-      "min": 550,
-      "max": 750,
-      "annualInflation": 0.03
+      "typical": 1610,
+      "min": 1400,
+      "max": 1835,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.972 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Miami-Fort Lauderdale-West Palm Beach MSA 102.7 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 280,
@@ -141,11 +142,24 @@
       "annualInflation": 0.055
     },
     "healthcarePreMedicare": {
-      "min": 1886,
-      "max": 2714,
-      "typical": 2300,
+      "min": 2845,
+      "max": 4093,
+      "typical": 3469,
       "annualInflation": 0.06,
-      "notes": "ACA silver benchmark for 2-adult household both age ~60, before subsidies. County-level estimate (Broward County, FL). Broward — Ambetter, Florida Blue, Molina compete. Estimated ±15% vs healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "notes": "ACA benchmark silver for 2 adults aged 63 and 62, 2027 plan year, before any premium tax credit. Broward County. Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "sources": [
+        {
+          "title": "ACA Marketplace guides: 2027 benchmark silver by county (Florida Health Insurance Agents)",
+          "url": "https://florida-health-agents.com/category/aca-marketplace/",
+          "accessed": "2026-11-29"
+        },
+        {
+          "title": "Family of Four Health Insurance in Florida: 2027 Costs (Florida Health Insurance Agents)",
+          "url": "https://florida-health-agents.com/family-of-four-health-insurance-florida-2027/",
+          "accessed": "2026-11-29"
+        }
+      ],
+      "lastVerified": "2026-11-29"
     }
   },
   "healthcare": {
@@ -155,13 +169,52 @@
     "waitTimes": "Short to moderate",
     "prescriptionCoverage": "Via insurance plan",
     "acaMarketplace": {
-      "benchmarkSilverMonthly2Adult": 2300,
-      "benchmarkSilverMonthlySingle": 1150,
+      "benchmarkSilverMonthly2Adult": 3469,
+      "benchmarkSilverMonthlySingle": 1735,
       "premiumCapPctOfIncome": 0.085,
       "rateArea": "Broward County",
-      "notes": "Broward — Ambetter, Florida Blue, Molina compete.",
+      "notes": "HealthCare.gov, 2027 plan year. Benchmark silver about $761/mo at age 40 in Broward County, scaled to two adults aged 63 and 62 with the federal age curve. Miami-Dade is about 2.5% lower.",
       "estimationLevel": "county",
-      "disclaimer": "Estimated ±15% vs healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "disclaimer": "Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "planYear": 2027
+    },
+    "preMedicareCoverage": {
+      "selected": "ecobra",
+      "options": [
+        {
+          "id": "ecobra",
+          "type": "cobra",
+          "label": "eCOBRA (employer plan continuation)",
+          "monthly2Adult": 3609,
+          "subsidyEligible": false,
+          "maxMonths": 12,
+          "notes": "Household choice for the 2027 bridge, carried from Virginia: state continuation of the Core Interface group plan, up to 12 months from the end of employer coverage, so months already used in Virginia count against the limit. The plan covers care in Florida and on trips to Panama. Not eligible for the premium tax credit.",
+          "source": "Employer quote, as recorded by Justice",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-full-price",
+          "type": "aca",
+          "label": "ACA benchmark silver, full price",
+          "monthly2Adult": 3469,
+          "monthlySingle": 1735,
+          "subsidyEligible": false,
+          "notes": "Benchmark silver (second-lowest-cost silver) at the full sticker price. No premium tax credit applied, whatever the income.",
+          "source": "florida-health-agents.com 2027 county figures (CMS plan data), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-subsidized",
+          "type": "aca",
+          "label": "ACA benchmark silver, with tax credit",
+          "monthly2Adult": 3469,
+          "monthlySingle": 1735,
+          "subsidyEligible": true,
+          "notes": "Same plan with the premium tax credit applied (income at or under 400% of the poverty level).",
+          "source": "florida-health-agents.com 2027 county figures (CMS plan data), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        }
+      ]
     }
   },
   "lifestyle": {

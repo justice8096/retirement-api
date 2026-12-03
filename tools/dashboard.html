@@ -2368,6 +2368,7 @@ function updateHousingTab() {
   if (bd.baseRent) rows.push(['Base Rent', '$' + bd.baseRent]);
   if (bd.baseRentEUR) rows.push(['Base Rent', '\u20AC' + bd.baseRentEUR + ' ($' + Math.round(bd.baseRentEUR * (bd.exchangeRate || 1.075)) + ')']);
   if (bd.rentersInsurance) rows.push(["Renter's Insurance", '$' + bd.rentersInsurance]);
+  if (bd.petRent) rows.push(['Pet Rent', '$' + bd.petRent]);
   if (bd.trashWaterSewer) rows.push(['Trash/Water/Sewer', '$' + bd.trashWaterSewer]);
   if (bd.localTaxesFees > 0) rows.push(['Local Taxes & Fees', '$' + bd.localTaxesFees]);
   if (bd.taxeOrduresMenageresEUR) rows.push(['Garbage Tax (TEOM)', '\u20AC' + bd.taxeOrduresMenageresEUR + '/mo']);

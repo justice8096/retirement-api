@@ -26,19 +26,19 @@
   },
   "monthlyCosts": {
     "rent": {
-      "min": 2397,
-      "max": 3374,
-      "typical": 2885,
-      "type": "2-bedroom single-family house",
-      "annualInflation": 0.035,
-      "notes": "Virginia has no rental tax. Water, sewage, and trash are separate utility bills (not included in rent)."
+      "min": 2100,
+      "max": 3100,
+      "typical": 2695,
+      "type": "2-bedroom 2-bath apartment",
+      "annualInflation": 0.02,
+      "notes": "2BR/2BA apartment, 12-month lease, Fairfax city / Fair Oaks (22030-22033), 2027 estimate. Late-2026 asking rents for 2BR/2BA units run about $2,000-$3,000 (Finley, Ellipse, eaves Fairfax City ~$2,000-2,100; Ridgewood, Lincoln at Fair Oaks, Vista, Jefferson at Fair Oaks ~$2,400-2,500; Camden Monument Place ~$2,600; Julian at Fair Lakes ~$2,900). Stated 2BR averages: Zillow $2,400, Apartment List county median $2,412, RentCafe $2,552, Zumper $2,564, Rentable $2,590. Fairfax County rents were flat to -1.5% YoY through 2026, so 2027 is indexed +1.5%. Typical includes $35 renter's insurance and $60 pet rent (large dog). Short leases (3-6 months) carry a $200-500/mo premium: budget $3,000-3,200 for a May-Jul 2027 stay. Virginia has no rental tax. Water, sewer and trash are usually billed back by the complex (RUBS), see utilities."
     },
     "groceries": {
-      "min": 1400,
-      "max": 1835,
-      "typical": 1610,
+      "min": 1440,
+      "max": 1885,
+      "typical": 1655,
       "annualInflation": 0.03,
-      "notes": "NOVA grocery prices 15-20% above national average"
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Household weekly basket ($1,609/mo at early-2026 prices) indexed to 2027 with USDA ERS food-at-home forecasts (+2.4% for 2026, +1.9% for 2027; Nov 2026 outlook). Min/max cover discount vs premium shopping. Local context: NOVA grocery prices 15-20% above national average"
     },
     "utilities": {
       "min": 230,
@@ -47,24 +47,24 @@
       "annualInflation": 0.03,
       "breakdown": {
         "electricity": {
-          "typical": 155,
-          "notes": "Dominion Energy. Avg across seasons — $100 winter, $220 summer A/C. Includes general household."
+          "typical": 130,
+          "notes": "Dominion Energy. ~1,100 sq ft apartment, avg across seasons: $85 winter, $185 summer A/C. Includes general household."
         },
         "gas": {
-          "typical": 65,
-          "notes": "Washington Gas. Natural gas heating (Nov–Mar primary), cooking, water heater."
+          "typical": 45,
+          "notes": "Washington Gas where the building has gas heat/cooking; many Fairfax complexes are all-electric (then $0 here, higher electricity)."
         },
         "water": {
-          "typical": 50,
-          "notes": "Fairfax Water Authority. 2-adult household, ~6,000 gal/mo."
+          "typical": 45,
+          "notes": "Billed back by the complex (RUBS) or Fairfax Water direct. 2-adult household."
         },
         "sewage": {
-          "typical": 45,
-          "notes": "Billed with water. Fairfax County sanitary sewer charge."
+          "typical": 40,
+          "notes": "Billed with water (RUBS or Fairfax County sanitary sewer)."
         },
         "trash": {
-          "typical": 30,
-          "notes": "Fairfax County solid waste. Billed quarterly (~$90/qtr)."
+          "typical": 40,
+          "notes": "Complex trash/valet fee, typically $25-45/mo flat."
         }
       },
       "taxes": "Virginia exempts residential utilities from state sales tax.",
@@ -94,12 +94,17 @@
       "lastVerified": "2026-11-06"
     },
     "healthcare": {
-      "min": 682,
-      "max": 956,
-      "typical": 796,
+      "min": 695,
+      "max": 969,
+      "typical": 809,
       "notes": "Uses the 2026 Part B standard premium of $202.90 x2, since 2027 is not yet published. Medigap G at age 65 in Virginia runs $138 (cheapest) to $156 among listed carriers, with a $236 average (MoneyGeek, 2026). Part D runs $0 to the $38.99 base beneficiary premium per person. This is not Fairfax-specific, and attained-age Plan G rises with age.",
       "annualInflation": 0.055,
       "sources": [
+        {
+          "title": "CMS fact sheet: 2027 Medicare Parts A and B premiums and deductibles",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+          "accessed": "2026-11-20"
+        },
         {
           "title": "Medigap Plan G premiums rose 12 to 26 percent in 2026 filings (247WallSt)",
           "url": "https://247wallst.com/personal-finance/2026/09/11/medigap-plan-g-premiums-rose-12-to-26-in-2026-filings-one-chubb-block-got-45-attained-age-policyholders-got-their-birthday-increase-on-top/",
@@ -116,37 +121,27 @@
           "accessed": "2026-11-06"
         }
       ],
-      "lastVerified": "2026-11-06"
+      "lastVerified": "2026-11-20"
     },
     "healthcarePreMedicare": {
-      "min": 1712,
-      "max": 2332,
-      "typical": 2332,
+      "min": 1781,
+      "max": 2405,
+      "typical": 2405,
       "annualInflation": 0.06,
-      "notes": "KFF 2027 Virginia statewide averages for a 40-year-old are bronze $403, benchmark silver $549 and lowest gold $518, scaled to age 60 with the federal default age curve (2.714/1.278) for two people. Lowest gold ($2,200 for two) is below benchmark silver because of silver loading, so max is set to the benchmark. These are statewide averages, not Fairfax-specific.",
+      "notes": "ACA benchmark silver for 2 adults aged 63 and 62, 2027 plan year, before any premium tax credit. Fairfax County. Min is the lowest-priced bronze (Kaiser, $346.96 at age 30) for the same two adults; max is the benchmark, because the lowest gold ($445.62 at age 30) is priced under benchmark silver. Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
       "sources": [
+        {
+          "title": "Health Insurance Plans in Northern Virginia Suburbs (Fairfax, Loudoun and Prince William), 2027 (Policymage)",
+          "url": "https://policymage.com/best-health-insurance-in-virginia/nova-suburbs-fairfax-loudoun",
+          "accessed": "2026-11-29"
+        },
         {
           "title": "KFF Average Monthly Marketplace Premiums by Metal Tier",
           "url": "https://www.kff.org/affordable-care-act/state-indicator/average-marketplace-premiums-by-metal-tier/",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "KFF Marketplace Average Benchmark Premiums",
-          "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "2027 Rate Changes - Virginia (ACASignups)",
-          "url": "https://acasignups.net/node/9968",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "Virginia ACA marketplace (healthinsurance.org)",
-          "url": "https://www.healthinsurance.org/aca-marketplace/virginia/",
-          "accessed": "2026-11-06"
+          "accessed": "2026-11-29"
         }
       ],
-      "lastVerified": "2026-11-06"
+      "lastVerified": "2026-11-29"
     },
     "insurance": {
       "min": 8,
@@ -398,13 +393,52 @@
     "prescriptionCoverage": "Part D plan",
     "notes": "Inova Fairfax Medical Center (Level I trauma), Virginia Hospital Center, access to Johns Hopkins/Georgetown specialists. Excellent healthcare infrastructure.",
     "acaMarketplace": {
-      "benchmarkSilverMonthly2Adult": 2300,
-      "benchmarkSilverMonthlySingle": 1150,
+      "benchmarkSilverMonthly2Adult": 2405,
+      "benchmarkSilverMonthlySingle": 1203,
       "premiumCapPctOfIncome": 0.085,
       "rateArea": "Fairfax County",
-      "notes": "NOVA marketplace: Anthem HealthKeepers, CareFirst, Kaiser. Metro pricing.",
+      "notes": "Virginia's Insurance Marketplace, 2027 plan year. Benchmark silver $468.62/mo at age 30 for the Fairfax / Loudoun / Prince William area, scaled to two adults aged 63 and 62 with the federal age curve. Sentara has the lowest-priced silver; Kaiser the lowest bronze and gold.",
       "estimationLevel": "county",
-      "disclaimer": "Estimated ±15% vs healthcare.gov quote — verify for a specific ZIP before relying on the number."
+      "disclaimer": "Derived from a published 2027 benchmark and the federal age curve, not a personal quote. Expect a few dollars of difference from the marketplace; confirm for the exact ZIP and birth dates before relying on it.",
+      "planYear": 2027
+    },
+    "preMedicareCoverage": {
+      "selected": "ecobra",
+      "options": [
+        {
+          "id": "ecobra",
+          "type": "cobra",
+          "label": "eCOBRA (employer plan continuation)",
+          "monthly2Adult": 3609,
+          "subsidyEligible": false,
+          "maxMonths": 12,
+          "notes": "Household choice for the 2027 bridge. Virginia state continuation of the Core Interface group plan, confirmed by the employer for up to 12 months; the plan uses 10 months in 2027. Not eligible for the premium tax credit. The plan covers care in Florida and on trips to Panama.",
+          "source": "Employer quote, as recorded by Justice",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-full-price",
+          "type": "aca",
+          "label": "ACA benchmark silver, full price",
+          "monthly2Adult": 2405,
+          "monthlySingle": 1203,
+          "subsidyEligible": false,
+          "notes": "Benchmark silver (second-lowest-cost silver) at the full sticker price. No premium tax credit applied, whatever the income.",
+          "source": "policymage.com Northern Virginia Suburbs page (2027 rates, updated 2026-11-04), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        },
+        {
+          "id": "aca-silver-subsidized",
+          "type": "aca",
+          "label": "ACA benchmark silver, with tax credit",
+          "monthly2Adult": 2405,
+          "monthlySingle": 1203,
+          "subsidyEligible": true,
+          "notes": "Same plan with the premium tax credit applied (income at or under 400% of the poverty level).",
+          "source": "policymage.com Northern Virginia Suburbs page (2027 rates, updated 2026-11-04), scaled with the CMS federal default age curve",
+          "asOf": "2026-11"
+        }
+      ]
     }
   },
   "lifestyle": {

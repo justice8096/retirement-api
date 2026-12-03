@@ -60,10 +60,11 @@
       ]
     },
     "groceries": {
-      "typical": 400,
-      "min": 300,
-      "max": 520,
-      "annualInflation": 0.03
+      "typical": 1305,
+      "min": 1135,
+      "max": 1490,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.786 grocery price level (Numbeo Groceries Index, Nov 2026: San Jose 68.8 vs Washington DC 87.5), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; San Jose is used as the proxy."
     },
     "utilities": {
       "typical": 95,

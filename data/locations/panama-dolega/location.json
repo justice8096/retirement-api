@@ -53,11 +53,23 @@
       "lastVerified": "2026-11-09"
     },
     "groceries": {
-      "min": 590,
-      "max": 940,
-      "typical": 760,
-      "notes": "2 adults + pet food; shop primarily in David (Super Baru, PriceSmart, Romero). Local Dolega market for produce. Prices similar to Boquete — same regional supply chain. Basket model kept on the 2026-11-06 refresh: INEC food CPI +2.1% y/y to Sep 2026.",
-      "annualInflation": 0.03
+      "min": 855,
+      "max": 1115,
+      "typical": 980,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.633 grocery price level (Numbeo Groceries Index, Nov 2026: Panama City 55.4 vs Washington DC 87.5) x 0.934 interior factor (MEF canasta basica, Mar 2026: rest-of-urban B/.341.81 vs Panama City B/.365.88), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index outside Panama City; the national interior ratio is applied. Local context: 2 adults + pet food; shop primarily in David (Super Baru, PriceSmart, Romero). Local Dolega market for produce. Prices similar to Boquete — same regional supply chain. Basket model kept on the 2026-11-06 refresh: INEC food CPI +2.1% y/y to Sep 2026. Shelf prices checked 2026-09-08 on the chains' online stores: a staples basket (items stocked by both chains, cheapest match in each) cost $113.28 at Super Baru and $114.53 at Super Xtra.",
+      "annualInflation": 0.03,
+      "sources": [
+        {
+          "title": "Super Baru online store",
+          "url": "https://superbaru.com/",
+          "accessed": "2026-09-08"
+        },
+        {
+          "title": "Super Xtra online store",
+          "url": "https://superxtra.com/",
+          "accessed": "2026-09-08"
+        }
+      ]
     },
     "utilities": {
       "min": 50,
@@ -304,9 +316,9 @@
       "lastVerified": "2026-11-09"
     },
     "medicine": {
-      "min": 383,
-      "typical": 479,
-      "max": 529,
+      "min": 388,
+      "typical": 484,
+      "max": 534,
       "annualInflation": 0.045,
       "notes": "Monthly prescription medication costs for household. Farmacia Arrocha and local pharmacies in David carry most common medications at Panama prices."
     },
@@ -347,7 +359,8 @@
     "qualityRating": 6,
     "waitTimes": "low for private in David",
     "dentalIncluded": false,
-    "prescriptionCoverage": "varies by plan; good pharmacy availability in David"
+    "prescriptionCoverage": "varies by plan; good pharmacy availability in David",
+    "notes": "Dolega has no specialist practices of its own. Primary care is in Dolega or Boquete; specialists are in David, 15 to 20 minutes away, at Hospital Chiriqui and Centro Medico Mae Lewis."
   },
   "lifestyle": {
     "internetSpeed": "50-150Mbps; fiber expanding but patchier than Boquete",
@@ -431,5 +444,34 @@
       "https://revisa24.com/pa/en/seguros-de-salud",
       "https://panamarealestateguide.com/living/panama-healthcare-costs-2026"
     ]
+  },
+  "internetOptions": {
+    "starlink": true,
+    "starlinkCost": 55,
+    "starlinkSpeed": "100-200 Mbps"
+  },
+  "petConsiderations": {
+    "breedRestrictions": false,
+    "venomousWildlife": [
+      "cane toads",
+      "coral snakes"
+    ],
+    "vetCostRange": "$7-20 office visit, $15-25 blood work, about $25 house call"
+  },
+  "powerInfrastructure": {
+    "solarViability": "excellent",
+    "solarIncentives": "Law 37 and Law 417: full tax exemption on imported solar equipment",
+    "electricityCostPerKwh": {
+      "min": 0.18,
+      "max": 0.3
+    },
+    "solarPaybackYears": {
+      "min": 4,
+      "max": 6
+    },
+    "solarInstalledCostPerWatt": {
+      "min": 1.85,
+      "max": 2.45
+    }
   }
 }

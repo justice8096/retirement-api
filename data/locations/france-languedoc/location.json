@@ -67,10 +67,11 @@
       ]
     },
     "groceries": {
-      "typical": 460,
-      "min": 370,
-      "max": 580,
-      "annualInflation": 0.03
+      "typical": 1290,
+      "min": 1120,
+      "max": 1470,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.777 grocery price level (Numbeo Groceries Index, Nov 2026: Montpellier 68.0 vs Washington DC 87.5), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Montpellier is used as the proxy."
     },
     "utilities": {
       "typical": 225,

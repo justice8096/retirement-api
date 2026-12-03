@@ -56,10 +56,11 @@
       ]
     },
     "groceries": {
-      "typical": 350,
-      "min": 260,
-      "max": 460,
-      "annualInflation": 0.03
+      "typical": 760,
+      "min": 660,
+      "max": 865,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.442 grocery price level (Numbeo Groceries Index, Nov 2026: Bogota 38.7 vs Washington DC 87.5), with 2027 inflation of 5.7% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates."
     },
     "utilities": {
       "typical": 115,

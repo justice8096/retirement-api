@@ -53,12 +53,12 @@
       ]
     },
     "groceries": {
-      "typical": 580,
-      "min": 460,
-      "max": 740,
+      "typical": 1495,
+      "min": 1300,
+      "max": 1705,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-07",
-      "notes": "CSO HBS 2022-23: two-adult households spend EUR 143.52/wk on food (incl. meals out); uplifted ~10% for food CPI since 2023 (4.5% y/y Oct 2025), ~75% taken as at-home groceries (~EUR 510/mo) plus ~EUR 90/mo food for a 100 lb dog. Buffer is 100 so basket rule does not apply.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.895 grocery price level (Numbeo Groceries Index, Nov 2026: Limerick 78.3 vs Washington DC 87.5), with 2027 inflation of 2.8% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. Local context: CSO HBS 2022-23: two-adult households spend EUR 143.52/wk on food (incl. meals out); uplifted ~10% for food CPI since 2023 (4.5% y/y Oct 2025), ~75% taken as at-home groceries (~EUR 510/mo) plus ~EUR 90/mo food for a 100 lb dog. Buffer is 100 so basket rule does not apply.",
       "sources": [
         {
           "title": "CSO Household Budget Survey 2022-2023 Results and Analysis",

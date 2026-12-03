@@ -16,10 +16,11 @@
 
 import { HISTORICAL_RETURNS, bootstrapYear } from './historical-returns.js';
 import { aggregateRentalIncome, straightLineDepreciation, type RentalProperty } from './rental-income.js';
-import { ltcgFederalTax, type LtcgFilingStatus } from './tax-sources.js';import { calcRMD } from '../rmd.js';
-import { ordinaryTaxDelta, type OrdinaryFilingStatus, type OrdinaryTaxInputs } from './ordinary-tax.js';
+import { ltcgFederalTax, type LtcgFilingStatus } from './tax-sources.js';
+import { calcRMD, getRMDStartAge } from '../rmd.js';
+import { ordinaryTaxDelta, ordinaryHeadroomToBracketTop, type OrdinaryFilingStatus, type OrdinaryTaxInputs } from './ordinary-tax.js';
 import { taxableSocialSecurity } from './ordinary-tax.js';
-import { irmaaTier, irmaaMonthlySurcharge } from './irmaa.js';
+import { irmaaTier, irmaaMonthlySurcharge, IRMAA_TABLE_YEAR } from './irmaa.js';
 import { TAX_TABLE_YEAR } from './tax-sources.js';
 import { catastrophicMonthly, medicareFallbackMonthly, type CatastrophicAgeBand } from './catastrophic-coverage.js';
 
@@ -86,6 +87,14 @@ export interface OneTimeIncome {
 export interface LocationMove {
   /** Year from simulation start when this segment begins (0 = start). */
   fromYear: number;
+  /**
+   * Month within `fromYear` when this segment begins: 0 = January through
+   * 11 = December. Omitted or 0 = the start of the year (legacy behaviour).
+   * A year that holds more than one segment is priced as the month-weighted
+   * average of those segments. Currency handling for that year follows the
+   * last segment to start in it.
+   */
+  fromMonth?: number;
   /** Baseline monthly cost of living at this location, in today's USD. */
   baseCost: number;
   /** Whether this location's currency is not USD. */
@@ -112,6 +121,33 @@ export interface LocationMove {
   acaUnsubsidizedMonthly?: number;
   /** US location: ACA premium cap as fraction of MAGI (e.g. 0.085 = 8.5%). */
   acaSubsidyCapPct?: number;
+  /**
+   * US location: the household's chosen pre-Medicare coverage when it is not
+   * the plain subsidised ACA benchmark (e.g. COBRA / eCOBRA, or an ACA plan
+   * priced at the full sticker). While it applies, under-65 adults are priced
+   * on `monthly` instead of `acaUnsubsidizedMonthly`, and the premium tax
+   * credit is skipped unless `subsidyEligible` is true. See
+   * `pre-medicare-coverage.ts`.
+   */
+  preMedicareCoverage?: {
+    /** Monthly premium for the whole household (today's $). */
+    monthly: number;
+    /** False for COBRA and for full-price ACA: no subsidy cap is applied. */
+    subsidyEligible: boolean;
+    /**
+     * Whole simulation years the coverage lasts, counted from year 0
+     * (COBRA continuation limit). After that the segment falls back to
+     * `acaUnsubsidizedMonthly` with normal subsidy rules. Omit = no limit.
+     */
+    years?: number;
+    /**
+     * Months the coverage lasts, counted from the first month of the
+     * simulation. Wins over `years` when both are set, and may end
+     * mid-year: that year is priced part on this coverage, part on the
+     * ACA benchmark.
+     */
+    months?: number;
+  };
   /** Foreign location: monthly healthcare from stored data (public system or local private). */
   foreignHealthcareMonthly?: number;
   /**
@@ -278,6 +314,14 @@ export interface MonteCarloParams {
    *  $). Clamped to [0, monthlyIncome]. Grows at `incGrowth` alongside
    *  `income`. */
   ssMonthlyIncome?: number;
+  /**
+   * Months from the first month of the simulation before the Social
+   * Security slice starts paying: 0 = from the start, 2 = first check in
+   * the third month (March of year 0). Until then the slice is left out of
+   * the year's cash and of its taxable Social Security. Needs
+   * `ssMonthlyIncome`; without it there is no slice to delay.
+   */
+  ssStartMonth?: number;
   /** Sim year (0-indexed) at which the scheduled SS benefit reduction
    *  fires. Negative or zero ⇒ the cut is already in effect at year 0.
    *  Undefined ⇒ no cut is modeled. */
@@ -326,6 +370,15 @@ export interface MonteCarloParams {
    * their ACA baseline regardless of year.
    */
   adultBirthYears?: number[];
+  /**
+   * A US plan the household keeps paying after it moves abroad (for
+   * example COBRA carried for a few months). Added on top of a foreign
+   * segment's own healthcare for the under-65 share of the household,
+   * for the months it still runs. `months` counts from the first month
+   * of the simulation. US segments ignore it: their own
+   * `preMedicareCoverage` already prices the plan.
+   */
+  carriedCoverage?: { monthly: number; months: number };
   /** Calendar year at sim start (y=0). Defaults to current year. */
   simStartYear?: number;
   /** MAGI for ACA subsidy calc. Held constant across the sim (v1 simplification). */
@@ -650,7 +703,8 @@ export interface MonteCarloParams {
    * Roth conversions (`rothConversionByYear`) use the same bucket: the
    * converted amount leaves the pre-tax bucket, `amount x rothConversionTaxRate`
    * is deducted from the balance, and later RMDs shrink accordingly.
-   * Conversions do not count toward the year's RMD (IRS ordering rule).
+   * Conversions do not count toward the year's RMD (IRS ordering rule):
+   * the RMD is distributed first, and only what remains can be converted.
    *
    * v1 simplifications: flat effective tax rates (no bracket stacking);
    * IRMAA ripple not modeled (the kernel's MAGI augment is trial-invariant);
@@ -685,6 +739,34 @@ export interface MonteCarloParams {
   /** Decimal rate on Roth conversions. Default = `rmdEffectiveTaxRate`. */
   rothConversionTaxRate?: number;
   /**
+   * How the yearly conversion amount is chosen:
+   *   'schedule' (default): the nominal USD in `rothConversionByYear`.
+   *   'fill-bracket': convert whatever brings the household's taxable
+   *     income up to the top of the `rothConversionBracketCeiling` bracket
+   *     for the year's filing status, after the year's other ordinary
+   *     income, voluntary pre-tax draws and the resulting taxable share of
+   *     Social Security (IRC 86) are counted. Zero in a year already above
+   *     that line. Runs from sim year 0 through `rothConversionEndYear`
+   *     inclusive; `rothConversionByYear` is ignored. Conversions in this
+   *     mode are always taxed by bracket stacking (`rmdTaxMode: 'flat'`
+   *     still governs the forced RMD excess), since the fill target is
+   *     itself defined by the bracket tables.
+   */
+  rothConversionMode?: 'schedule' | 'fill-bracket';
+  /**
+   * Marginal rate whose bracket is filled in 'fill-bracket' mode, as a
+   * decimal from the 2026 federal table (0.10, 0.12, 0.22, 0.24, 0.32,
+   * 0.35). Default 0.22.
+   */
+  rothConversionBracketCeiling?: number;
+  /**
+   * Last sim year (inclusive) in which 'fill-bracket' conversions run.
+   * Default: the year before the first living owner reaches RMD start age
+   * (the classic conversion window), or `years - 1` if every owner is
+   * already past it.
+   */
+  rothConversionEndYear?: number;
+  /**
    * How RMD excess and conversions are taxed. 'flat' (default) uses
    * rmdEffectiveTaxRate / rothConversionTaxRate. 'bracket' stacks each
    * amount on the year's other ordinary income and Social Security using
@@ -692,8 +774,9 @@ export interface MonteCarloParams {
    * ordinary-tax.ts): MFJ while both adults are alive, single after a
    * spouseDeath; the 65+ additional standard deduction is applied per
    * living adult; the taxable share of SS is re-derived from provisional
-   * income so the SS "tax torpedo" is captured. Conversions are stacked
-   * first, then the forced RMD excess on top. The SS slice is
+   * income so the SS "tax torpedo" is captured. The forced RMD excess is
+   * stacked first (it must be distributed before any conversion), then
+   * the conversion on top of it. The SS slice is
    * `ssMonthlyIncome` when supplied, otherwise all of `monthlyIncome`.
    */
   rmdTaxMode?: 'flat' | 'bracket';
@@ -923,7 +1006,7 @@ interface SegmentCost {
   healthcare: number;
 }
 
-function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, survivorPhase = false, magiAugment = 0): SegmentCost {
+function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, survivorPhase = false, magiAugment = 0, range: MonthRange = FULL_YEAR): SegmentCost {
   if (m.nonHealthcareBase == null) return { total: m.baseCost, healthcare: 0 };
   // Survivor-phase overrides: single-filer tax, single-IRMAA Medicare, and a
   // ratio applied to the non-tax / non-healthcare lifestyle portion.
@@ -972,7 +1055,16 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
       const medicareCount = adults.filter(by => (calYear - by) >= 65).length;
       const acaCount = nAdults - medicareCount;
       const medicarePerAdult = medicareTotal / nAdults;
-      const acaFullPerAdult = (m.acaUnsubsidizedMonthly ?? 0) / nAdults;
+      // Chosen pre-Medicare coverage (COBRA / full-price ACA) replaces the
+      // ACA benchmark while it lasts. `years` is counted from sim year 0.
+      const chosen = m.preMedicareCoverage;
+      // Share of this year's months (within `range`) the chosen coverage runs.
+      const chosenShare = chosen && chosen.monthly > 0
+        ? coveredShare(coverageLimitMonths(chosen), y, range)
+        : 0;
+      const benchmarkPerAdult = (m.acaUnsubsidizedMonthly ?? 0) / nAdults;
+      const chosenPerAdult = chosenShare > 0 ? chosen!.monthly / nAdults : 0;
+      const chosenSubsidy = chosen?.subsidyEligible === true;
       // Year-aware MAGI: transition value in year 0, steady state thereafter.
       // Plus optional caller-supplied augmentation for inherited-IRA drain
       // years (#31 priority 5) — the per-year distribution from a SECURE Act
@@ -1002,9 +1094,13 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
         annualCap = magi * cap;
       }
 
-      const acaPerAdult = acaCount > 0 && magi > 0 && isFinite(annualCap)
-        ? Math.min(acaFullPerAdult, (annualCap / 12) / acaCount)
-        : acaFullPerAdult; // above cliff (or zero MAGI) → full sticker
+      const priced = (fullPerAdult: number, subsidyAllowed: boolean): number =>
+        subsidyAllowed && acaCount > 0 && magi > 0 && isFinite(annualCap)
+          ? Math.min(fullPerAdult, (annualCap / 12) / acaCount)
+          : fullPerAdult; // above cliff, zero MAGI, or not subsidy-eligible: full sticker
+      const acaPerAdult = chosenShare >= 1 ? priced(chosenPerAdult, chosenSubsidy)
+        : chosenShare <= 0 ? priced(benchmarkPerAdult, true)
+        : chosenShare * priced(chosenPerAdult, chosenSubsidy) + (1 - chosenShare) * priced(benchmarkPerAdult, true);
       healthcare = medicareCount * medicarePerAdult + acaCount * acaPerAdult;
     }
   } else {
@@ -1032,6 +1128,18 @@ function segmentCostAtYear(m: LocationMove, y: number, p: MonteCarloParams, surv
       healthcare += catastrophicMonthly(m.foreignCatastrophicAgeBands, ages)
         + medicareFallbackMonthly(m.foreignMedicareFallbackMonthlyPerAdult, ages);
     }
+    // A US plan kept after the move abroad, for the months it still runs.
+    const carried = p.carriedCoverage;
+    if (carried && carried.monthly > 0) {
+      const share = coveredShare(Math.max(0, carried.months), y, range);
+      if (share > 0) {
+        const ages = p.adultBirthYears ?? [];
+        const under65 = ages.length
+          ? ages.filter(by => (calYear - by) < 65).length / ages.length
+          : 1;
+        healthcare += carried.monthly * under65 * share;
+      }
+    }
   }
 
   // Lifestyle ratio scales the non-tax / non-healthcare portion only —
@@ -1053,6 +1161,89 @@ function catastrophicBandAges(p: MonteCarloParams): number[] {
     }
   }
   return ages;
+}
+
+/** Months [from, to) within one simulation year (0 = January, 12 = year end). */
+interface MonthRange { from: number; to: number }
+const FULL_YEAR: MonthRange = { from: 0, to: 12 };
+
+/** Absolute month (from the start of the simulation) a segment begins. */
+export function moveStartMonth(m: LocationMove): number {
+  const raw = Math.floor(m.fromMonth ?? 0);
+  const month = isFinite(raw) ? Math.min(11, Math.max(0, raw)) : 0;
+  return m.fromYear * 12 + month;
+}
+
+/** Absolute month at which a time-limited coverage ends (Infinity = no limit). */
+function coverageLimitMonths(c: { years?: number; months?: number } | undefined): number {
+  if (!c) return Infinity;
+  if (c.months != null) return Math.max(0, c.months);
+  if (c.years != null) return Math.max(0, c.years) * 12;
+  return Infinity;
+}
+
+/** Share (0..1) of the months in `range` of year `y` that fall before `limitMonths`. */
+function coveredShare(limitMonths: number, y: number, range: MonthRange): number {
+  const len = range.to - range.from;
+  if (len <= 0) return 0;
+  const covered = Math.min(range.to, limitMonths - y * 12) - range.from;
+  return Math.min(1, Math.max(0, covered / len));
+}
+
+/**
+ * The segments in effect during year `y` and the months each one covers.
+ * `sched` must be sorted by start month. The first entry is the starting
+ * location and always begins at month 0. A later entry that also starts at
+ * month 0 is ignored, as it always has been (legacy: a second year-0 entry
+ * is not a move). Entries sharing a later start month: the last one wins.
+ */
+function piecesForYear(y: number, sched: LocationMove[]): { seg: LocationMove; range: MonthRange }[] {
+  const yearStart = y * 12;
+  const yearEnd = yearStart + 12;
+  const eff: { seg: LocationMove; start: number }[] = [];
+  sched.forEach((seg, i) => {
+    const start = i === 0 ? 0 : moveStartMonth(seg);
+    if (i > 0 && start === 0) return;
+    eff.push({ seg, start });
+  });
+  const out: { seg: LocationMove; range: MonthRange }[] = [];
+  for (let i = 0; i < eff.length; i++) {
+    const lo = Math.max(eff[i].start, yearStart);
+    const hi = Math.min(i + 1 < eff.length ? eff[i + 1].start : Infinity, yearEnd);
+    if (hi > lo) out.push({ seg: eff[i].seg, range: { from: lo - yearStart, to: hi - yearStart } });
+  }
+  return out.length ? out : [{ seg: sched[sched.length - 1], range: FULL_YEAR }];
+}
+
+/** Month-weighted cost of year `y` across every segment in effect that year. */
+function blendedCostAtYear(y: number, sched: LocationMove[], p: MonteCarloParams, survivorPhase = false, magiAugment = 0): SegmentCost {
+  const pieces = piecesForYear(y, sched);
+  if (pieces.length === 1) return segmentCostAtYear(pieces[0].seg, y, p, survivorPhase, magiAugment, pieces[0].range);
+  let total = 0;
+  let healthcare = 0;
+  for (const piece of pieces) {
+    const weight = (piece.range.to - piece.range.from) / 12;
+    const sc = segmentCostAtYear(piece.seg, y, p, survivorPhase, magiAugment, piece.range);
+    total += weight * sc.total;
+    healthcare += weight * sc.healthcare;
+  }
+  return { total, healthcare };
+}
+
+/**
+ * Must year `y` be repriced even though no move or birthday falls in it?
+ * Yes when the year before was split across locations (the new location now
+ * applies for a full year), or when a time-limited coverage ends during the
+ * year before, at the turn of the year, or during this year.
+ */
+function blendNeedsReprice(y: number, sched: LocationMove[], p: MonteCarloParams): boolean {
+  if (y <= 0) return false;
+  const before = piecesForYear(y - 1, sched);
+  if (before.length > 1) return true;
+  const limits = [p.carriedCoverage ? Math.max(0, p.carriedCoverage.months) : Infinity];
+  for (const piece of before) limits.push(coverageLimitMonths(piece.seg.preMedicareCoverage));
+  for (const piece of piecesForYear(y, sched)) limits.push(coverageLimitMonths(piece.seg.preMedicareCoverage));
+  return limits.some(limit => isFinite(limit) && limit > (y - 1) * 12 && limit < (y + 1) * 12);
 }
 
 /**
@@ -1195,9 +1386,14 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
   // `m.isUS` (Medicaid spend-down, US-specific Medicare swap) work for
   // legacy callers without forcing them to provide a full LocationMove.
   const schedule: LocationMove[] = p.moveSchedule?.length
-    ? [...p.moveSchedule].sort((a, b) => a.fromYear - b.fromYear)
+    ? [...p.moveSchedule].sort((a, b) => moveStartMonth(a) - moveStartMonth(b))
     : [{ fromYear: 0, baseCost, isForeign, isUS: !isForeign, fxDrift: drift }];
   const initial = schedule[0];
+  // Years that need a cost reprice with no move or birthday in them (the
+  // year after a mid-year move; a coverage limit ending). Same for every
+  // trial unless a survivor relocation rewrites the trial's schedule.
+  const repriceYears: boolean[] = [];
+  for (let yy = 0; yy < p.years; yy++) repriceYears.push(blendNeedsReprice(yy, schedule, p));
 
   // Unified Life Events timeline (#31 steps 2a + 2b + 2c).
   // `compileLifeEvents` projects legacy fields (oneTimeExpenses,
@@ -1401,12 +1597,33 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
     magi: new Array<number>(years).fill(0),
   } : null;
   const rmdBracket = rmdOn && (p.rmdTaxMode ?? 'flat') === 'bracket';
-  // Indexation of the 2026 tables to the sim's calendar start year.
-  // IRMAA still uses the 2026 CMS tables (2027 not yet published), so it
-  // keeps a 2026 base; the ordinary-tax pass uses the 2027 IRS tables. The
-  // exponent may be negative for a 2026 start, deflating the 2027 tables.
-  const rmdIndexBase = Math.pow(1 + (p.meanInflation ?? 0), Math.max(0, calStart - 2026));
+  // Indexation of the 2027 tables to the sim's calendar start year.
+  // Both the IRMAA tables (CMS 2027) and the ordinary-tax tables (IRS 2027)
+  // are 2027-based. The exponent may be negative for a 2026 start, deflating them.
+  const rmdIndexBase = Math.pow(1 + (p.meanInflation ?? 0), calStart - IRMAA_TABLE_YEAR);
   const taxIndexBase = Math.pow(1 + (p.meanInflation ?? 0), calStart - TAX_TABLE_YEAR);
+  // Fill-to-bracket Roth conversions (see MonteCarloParams.rothConversionMode).
+  const fillBracket = rmdOn && (p.rothConversionMode ?? 'schedule') === 'fill-bracket';
+  const fillCeiling = p.rothConversionBracketCeiling ?? 0.22;
+  let fillEndYear = years - 1;
+  if (fillBracket) {
+    if (p.rothConversionEndYear != null) {
+      fillEndYear = Math.min(years - 1, Math.floor(p.rothConversionEndYear));
+    } else {
+      // Default window: through the year before the next owner's RMD
+      // start. Owners already past their start age are skipped (their
+      // RMDs run alongside the conversions regardless); when every owner
+      // is past it the window is the whole horizon.
+      let firstRmdYear = Infinity;
+      for (const by of rmdAdults) {
+        const startSimYear = by + getRMDStartAge(by) - calStart;
+        if (startSimYear >= 1) firstRmdYear = Math.min(firstRmdYear, startSimYear);
+      }
+      if (Number.isFinite(firstRmdYear) && firstRmdYear - 1 < years) {
+        fillEndYear = firstRmdYear - 1;
+      }
+    }
+  }
   const afterTaxResults: number[] = [];
   const irmaaOn = rmdOn && !!p.irmaaEnabled;
   const irmaaPartD = p.irmaaPartD ?? true;
@@ -1424,6 +1641,8 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
     // `incGrowth` alongside `income`; at `ssCutSimYear` it is reduced once by
     // (1 - ssCutFactor). No cut year ⇒ the slice is inert.
     const ssCutFactor = p.ssCutFactor ?? 0.77;
+    const ssStartRaw = Math.floor(p.ssStartMonth ?? 0);
+    const ssStartMonth = isFinite(ssStartRaw) ? Math.max(0, ssStartRaw) : 0;
     let ssIncome = Math.min(Math.max(p.ssMonthlyIncome ?? 0, 0), monthlyIncome);
     let ssCutApplied = false;
     // Part-time income tracked separately so it can cliff to zero at
@@ -1434,7 +1653,7 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
     // otherwise the legacy flat `baseCost`. `costHealthcare` tracks the
     // healthcare-only portion of `cost` in parallel — used for HSA draw
     // each year (#33 item 3).
-    let { total: cost, healthcare: costHealthcare } = segmentCostAtYear(initial, 0, p, false, magiAugmentByYear[0] ?? 0);
+    let { total: cost, healthcare: costHealthcare } = blendedCostAtYear(0, schedule, p, false, magiAugmentByYear[0] ?? 0);
     let curIsForeign = initial.isForeign;
     let curDrift = initial.fxDrift ?? drift;
     let fxMult = 1;
@@ -1514,32 +1733,59 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       // updating `moveEvent` so we end on the last match — byte-identical
       // to the legacy Map semantics for callers using `moveSchedule`.
       let moveEvent: { kind: 'move'; year: number; segment: LocationMove } | null = null;
-      if (y > 0 && eventsThisYear) {
+      // Mid-year moves: the latest-starting move of the year sets the
+      // location going forward; earlier moves in the same year still
+      // happened, so their one-time move costs are still paid.
+      let earlierMoveCosts = 0;
+      if (eventsThisYear) {
         for (const ev of eventsThisYear) {
-          if (ev.kind === 'move') moveEvent = ev;
+          if (ev.kind !== 'move') continue;
+          const start = moveStartMonth(ev.segment);
+          // A year-0 entry with no start month is the starting location.
+          if (y === 0 && start === 0) continue;
+          if (!moveEvent || start >= moveStartMonth(moveEvent.segment)) {
+            if (moveEvent && start !== moveStartMonth(moveEvent.segment)) {
+              earlierMoveCosts += moveEvent.segment.moveCostUSD ?? 0;
+            }
+            moveEvent = ev;
+          } else {
+            earlierMoveCosts += ev.segment.moveCostUSD ?? 0;
+          }
         }
       }
       const ageTransition = ageTransitionAtYear(y, p);
+      // Time-limited chosen coverage (COBRA) lapses at the start of year
+      // `years`: reprice the active segment so it drops to the ACA benchmark.
+      const coverageLapse = trialSchedule === schedule
+        ? repriceYears[y] === true
+        : blendNeedsReprice(y, trialSchedule, p);
 
       // Location swap at the start of the year: new cost = new baseCost
       // scaled by accumulated inflation so we move to "$X in today's dollars".
       // FX resets (new currency baseline). Optional one-time move cost.
       if (moveEvent) {
         const m = moveEvent.segment;
-        const sc = segmentCostAtYear(m, y, p, survivorPhase, magiAugmentY);
+        // A year split across locations is priced month-weighted.
+        const sc = piecesForYear(y, trialSchedule).length > 1
+          ? blendedCostAtYear(y, trialSchedule, p, survivorPhase, magiAugmentY)
+          : segmentCostAtYear(m, y, p, survivorPhase, magiAugmentY);
         cost = sc.total * cumInfl;
         costHealthcare = sc.healthcare * cumInfl;
         curIsForeign = m.isForeign;
         curDrift = m.fxDrift ?? curDrift;
         fxMult = 1;
         if (m.moveCostUSD) bal -= m.moveCostUSD;
-      } else if (ageTransition) {
-        // Medicare crossover or any age-65 transition in a US segment —
+        if (earlierMoveCosts) bal -= earlierMoveCosts;
+      } else if (ageTransition || coverageLapse) {
+        // Medicare crossover or any age-65 transition in a US segment (or a
+        // chosen pre-Medicare coverage running out) —
         // recompute the segment's cost without resetting FX. Reads from
         // `trialSchedule` so a post-spouseDeath survivor-relocation
         // (#31 priority 4) sticks across the transition.
         const active = activeSegmentAt(y, trialSchedule);
-        const sc = segmentCostAtYear(active, y, p, survivorPhase, magiAugmentY);
+        const sc = coverageLapse
+          ? blendedCostAtYear(y, trialSchedule, p, survivorPhase, magiAugmentY)
+          : segmentCostAtYear(active, y, p, survivorPhase, magiAugmentY);
         cost = sc.total * cumInfl;
         costHealthcare = sc.healthcare * cumInfl;
       }
@@ -1797,7 +2043,10 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       // can be reduced (favorable FX, costShockMult between 0 and 1) but cannot
       // fund the portfolio.
       const costAnnualWithShock = Math.max(0, cost * 12 * costShockMult);
-      bal += (income + activePartTime) * 12 - costAnnualWithShock + hsaDraw;
+      // Social Security not yet started: the unpaid months of this year.
+      const ssUnpaidMonths = Math.min(12, Math.max(0, ssStartMonth - y * 12));
+      const ssUnpaidAnnual = ssUnpaidMonths > 0 ? ssIncome * ssUnpaidMonths : 0;
+      bal += (income + activePartTime) * 12 - ssUnpaidAnnual - costAnnualWithShock + hsaDraw;
 
       // Primary-residence mortgage P+I (Todo #28). Sticky — NO cumInfl
       // multiplier (mortgage payments are nominal) and NO costShockMult
@@ -1825,7 +2074,7 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
       if (rmdOn && rmdAcc) {
         // 1. Attribute the year's spending shortfall to buckets.
         const mortgageAnnual = (mortgageMonthlyPayment > 0 && y < mortgageEndYear) ? mortgageMonthlyPayment * 12 : 0;
-        const netCash = (income + activePartTime) * 12 - costAnnualWithShock + hsaDraw
+        const netCash = (income + activePartTime) * 12 - ssUnpaidAnnual - costAnnualWithShock + hsaDraw
           - mortgageAnnual - householdExtraAnnual * cumInfl;
         const tradTotalBefore = trad.reduce((s, v) => s + v, 0);
         const otherBefore = Math.max(0, (bal - netCash) - tradTotalBefore);
@@ -1846,20 +2095,13 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           remainingDraw -= take;
         }
 
-        // 2. Roth conversion (nominal USD schedule), tax paid from the balance.
-        let convWanted = Math.max(0, p.rothConversionByYear?.[y] ?? 0);
-        let convDone = 0;
-        for (let i = 0; i < trad.length && convWanted > 0; i++) {
-          const take = Math.min(trad[i], convWanted);
-          trad[i] -= take;
-          convWanted -= take;
-          convDone += take;
-        }
         // Tax position for this year (nominal USD). Voluntary pre-tax draws
         // count as ordinary income already on the return; conversions stack
         // on top of them, then the forced RMD excess on top of both.
-        const ssAnnualNow = (p.ssMonthlyIncome != null ? ssIncome : income) * 12;
-        const otherOrdinaryNow = Math.max(0, income * 12 - ssAnnualNow) + activePartTime * 12 + voluntaryTrad;
+        const ssAnnualFull = (p.ssMonthlyIncome != null ? ssIncome : income) * 12;
+        // Only the months actually paid count as Social Security income.
+        const ssAnnualNow = Math.max(0, ssAnnualFull - ssUnpaidAnnual);
+        const otherOrdinaryNow = Math.max(0, income * 12 - ssAnnualFull) + activePartTime * 12 + voluntaryTrad;
         let livingAdults = 0;
         let filers65 = 0;
         for (let i = 0; i < rmdAdults.length; i++) {
@@ -1872,12 +2114,13 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           otherOrdinary: otherOrdinaryNow, ssAnnual: ssAnnualNow, filingStatus: filingNow,
           filers65, indexFactor: taxIndexBase * cumInfl,
         };
-        const convTax = rmdBracket ? ordinaryTaxDelta(taxInp, convDone) : convDone * convRate;
-        bal -= convTax;
 
-        // 3. RMD per living owner from the prior year-end bucket and the age
+        // 2. RMD per living owner from the prior year-end bucket and the age
         //    attained this calendar year. Only the excess over this year's
-        //    voluntary pre-tax draw is forced; conversions do not offset it.
+        //    voluntary pre-tax draw is forced. The RMD comes out BEFORE any
+        //    conversion (IRS ordering rule: the first dollars distributed in
+        //    a year are the RMD and cannot be converted), so it is both
+        //    taken from the bucket and stacked on the return ahead of it.
         let grossRmd = 0;
         for (let i = 0; i < trad.length; i++) {
           if (!tradAlive[i]) continue;
@@ -1893,10 +2136,30 @@ export function runMonteCarlo(p: MonteCarloParams): MonteCarloResult {
           trad[i] -= take;
           remainingExcess -= take;
         }
-        const rmdTax = rmdBracket
-          ? ordinaryTaxDelta({ ...taxInp, otherOrdinary: otherOrdinaryNow + convDone }, excess)
-          : excess * rmdRate;
-        lastTaxInp = { ...taxInp, otherOrdinary: otherOrdinaryNow + convDone + excess };
+        const rmdTax = rmdBracket ? ordinaryTaxDelta(taxInp, excess) : excess * rmdRate;
+        const taxInpAfterRmd: OrdinaryTaxInputs = { ...taxInp, otherOrdinary: otherOrdinaryNow + excess };
+
+        // 3. Roth conversion, tax paid from the balance. Either the nominal
+        //    USD schedule or, in fill-bracket mode, the headroom left under
+        //    the target bracket's top after this year's other income and
+        //    the forced RMD just taken.
+        let convWanted: number;
+        if (fillBracket) {
+          convWanted = y <= fillEndYear ? ordinaryHeadroomToBracketTop(taxInpAfterRmd, fillCeiling) : 0;
+          if (!Number.isFinite(convWanted)) convWanted = Number.MAX_SAFE_INTEGER;
+        } else {
+          convWanted = Math.max(0, p.rothConversionByYear?.[y] ?? 0);
+        }
+        let convDone = 0;
+        for (let i = 0; i < trad.length && convWanted > 0; i++) {
+          const take = Math.min(trad[i], convWanted);
+          trad[i] -= take;
+          convWanted -= take;
+          convDone += take;
+        }
+        const convTax = (rmdBracket || fillBracket) ? ordinaryTaxDelta(taxInpAfterRmd, convDone) : convDone * convRate;
+        bal -= convTax;
+        lastTaxInp = { ...taxInp, otherOrdinary: otherOrdinaryNow + excess + convDone };
 
         // MAGI proxy for this year (AGI: ordinary + conversions + forced
         // excess + taxable SS), recorded for the IRMAA lookback.

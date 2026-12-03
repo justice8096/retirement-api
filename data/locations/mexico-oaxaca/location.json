@@ -63,12 +63,12 @@
       ]
     },
     "groceries": {
-      "typical": 480,
-      "min": 320,
-      "max": 750,
+      "typical": 875,
+      "min": 760,
+      "max": 995,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-08",
-      "notes": "INEGI/CONEVAL urban food basket is 2,597 MXN per person (May 2026), about 280 USD for two as a floor; expat budgets run 330 USD (local markets) to 685 USD (with Sam's Club). Adds 600-1,200 MXN/mo basic to 2,500-4,500 MXN premium food for a large dog. Food CPI +4.57% y/y Sep 2026.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.521 grocery price level (Numbeo Groceries Index, Nov 2026: average of 8 listed Mexico cities 45.6 vs Washington DC 87.5), with 2027 inflation of 3.6% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; average of 8 listed Mexico cities is used as the proxy. Local context: INEGI/CONEVAL urban food basket is 2,597 MXN per person (May 2026), about 280 USD for two as a floor; expat budgets run 330 USD (local markets) to 685 USD (with Sam's Club). Adds 600-1,200 MXN/mo basic to 2,500-4,500 MXN premium food for a large dog. Food CPI +4.57% y/y Sep 2026.",
       "sources": [
         {
           "title": "El Imparcial - INEGI canasta alimentaria 2026",

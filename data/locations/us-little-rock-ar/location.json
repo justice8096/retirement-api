@@ -28,10 +28,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 470,
-      "min": 380,
-      "max": 570,
-      "annualInflation": 0.03
+      "typical": 1465,
+      "min": 1275,
+      "max": 1670,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.884 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Little Rock-North Little Rock-Conway MSA 93.3 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 230,

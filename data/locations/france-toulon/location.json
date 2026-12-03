@@ -61,12 +61,12 @@
       ]
     },
     "groceries": {
-      "typical": 580,
-      "min": 460,
-      "max": 720,
+      "typical": 1520,
+      "min": 1320,
+      "max": 1735,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-07",
-      "notes": "Couple grocery average ~530 EUR/mo (INSEE-based, 400-650 range) plus ~70-90 EUR/mo large-breed dog food. Toulon prices close to the national average. Food CPI +1.2% y/y Oct 2026 (INSEE), so no inflation uplift applied.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.915 grocery price level (Numbeo Groceries Index, Nov 2026: Marseille 80.1 vs Washington DC 87.5), with 2027 inflation of 2.2% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Marseille is used as the proxy. Local context: Couple grocery average ~530 EUR/mo (INSEE-based, 400-650 range) plus ~70-90 EUR/mo large-breed dog food. Toulon prices close to the national average. Food CPI +1.2% y/y Oct 2026 (INSEE), so no inflation uplift applied.",
       "sources": [
         {
           "title": "Budget courses 2 personnes 2026 (INSEE-based)",

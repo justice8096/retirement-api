@@ -75,6 +75,14 @@ export interface OneTimeIncome {
 export interface LocationMove {
     /** Year from simulation start when this segment begins (0 = start). */
     fromYear: number;
+    /**
+     * Month within `fromYear` when this segment begins: 0 = January through
+     * 11 = December. Omitted or 0 = the start of the year (legacy behaviour).
+     * A year that holds more than one segment is priced as the month-weighted
+     * average of those segments. Currency handling for that year follows the
+     * last segment to start in it.
+     */
+    fromMonth?: number;
     /** Baseline monthly cost of living at this location, in today's USD. */
     baseCost: number;
     /** Whether this location's currency is not USD. */
@@ -95,6 +103,33 @@ export interface LocationMove {
     acaUnsubsidizedMonthly?: number;
     /** US location: ACA premium cap as fraction of MAGI (e.g. 0.085 = 8.5%). */
     acaSubsidyCapPct?: number;
+    /**
+     * US location: the household's chosen pre-Medicare coverage when it is not
+     * the plain subsidised ACA benchmark (e.g. COBRA / eCOBRA, or an ACA plan
+     * priced at the full sticker). While it applies, under-65 adults are priced
+     * on `monthly` instead of `acaUnsubsidizedMonthly`, and the premium tax
+     * credit is skipped unless `subsidyEligible` is true. See
+     * `pre-medicare-coverage.ts`.
+     */
+    preMedicareCoverage?: {
+        /** Monthly premium for the whole household (today's $). */
+        monthly: number;
+        /** False for COBRA and for full-price ACA: no subsidy cap is applied. */
+        subsidyEligible: boolean;
+        /**
+         * Whole simulation years the coverage lasts, counted from year 0
+         * (COBRA continuation limit). After that the segment falls back to
+         * `acaUnsubsidizedMonthly` with normal subsidy rules. Omit = no limit.
+         */
+        years?: number;
+        /**
+         * Months the coverage lasts, counted from the first month of the
+         * simulation. Wins over `years` when both are set, and may end
+         * mid-year: that year is priced part on this coverage, part on the
+         * ACA benchmark.
+         */
+        months?: number;
+    };
     /** Foreign location: monthly healthcare from stored data (public system or local private). */
     foreignHealthcareMonthly?: number;
     /**
@@ -281,6 +316,14 @@ export interface MonteCarloParams {
      *  $). Clamped to [0, monthlyIncome]. Grows at `incGrowth` alongside
      *  `income`. */
     ssMonthlyIncome?: number;
+    /**
+     * Months from the first month of the simulation before the Social
+     * Security slice starts paying: 0 = from the start, 2 = first check in
+     * the third month (March of year 0). Until then the slice is left out of
+     * the year's cash and of its taxable Social Security. Needs
+     * `ssMonthlyIncome`; without it there is no slice to delay.
+     */
+    ssStartMonth?: number;
     /** Sim year (0-indexed) at which the scheduled SS benefit reduction
      *  fires. Negative or zero ⇒ the cut is already in effect at year 0.
      *  Undefined ⇒ no cut is modeled. */
@@ -327,6 +370,18 @@ export interface MonteCarloParams {
      * their ACA baseline regardless of year.
      */
     adultBirthYears?: number[];
+    /**
+     * A US plan the household keeps paying after it moves abroad (for
+     * example COBRA carried for a few months). Added on top of a foreign
+     * segment's own healthcare for the under-65 share of the household,
+     * for the months it still runs. `months` counts from the first month
+     * of the simulation. US segments ignore it: their own
+     * `preMedicareCoverage` already prices the plan.
+     */
+    carriedCoverage?: {
+        monthly: number;
+        months: number;
+    };
     /** Calendar year at sim start (y=0). Defaults to current year. */
     simStartYear?: number;
     /** MAGI for ACA subsidy calc. Held constant across the sim (v1 simplification). */
@@ -635,7 +690,8 @@ export interface MonteCarloParams {
      * Roth conversions (`rothConversionByYear`) use the same bucket: the
      * converted amount leaves the pre-tax bucket, `amount x rothConversionTaxRate`
      * is deducted from the balance, and later RMDs shrink accordingly.
-     * Conversions do not count toward the year's RMD (IRS ordering rule).
+     * Conversions do not count toward the year's RMD (IRS ordering rule):
+     * the RMD is distributed first, and only what remains can be converted.
      *
      * v1 simplifications: flat effective tax rates (no bracket stacking);
      * IRMAA ripple not modeled (the kernel's MAGI augment is trial-invariant);
@@ -670,6 +726,34 @@ export interface MonteCarloParams {
     /** Decimal rate on Roth conversions. Default = `rmdEffectiveTaxRate`. */
     rothConversionTaxRate?: number;
     /**
+     * How the yearly conversion amount is chosen:
+     *   'schedule' (default): the nominal USD in `rothConversionByYear`.
+     *   'fill-bracket': convert whatever brings the household's taxable
+     *     income up to the top of the `rothConversionBracketCeiling` bracket
+     *     for the year's filing status, after the year's other ordinary
+     *     income, voluntary pre-tax draws and the resulting taxable share of
+     *     Social Security (IRC 86) are counted. Zero in a year already above
+     *     that line. Runs from sim year 0 through `rothConversionEndYear`
+     *     inclusive; `rothConversionByYear` is ignored. Conversions in this
+     *     mode are always taxed by bracket stacking (`rmdTaxMode: 'flat'`
+     *     still governs the forced RMD excess), since the fill target is
+     *     itself defined by the bracket tables.
+     */
+    rothConversionMode?: 'schedule' | 'fill-bracket';
+    /**
+     * Marginal rate whose bracket is filled in 'fill-bracket' mode, as a
+     * decimal from the 2026 federal table (0.10, 0.12, 0.22, 0.24, 0.32,
+     * 0.35). Default 0.22.
+     */
+    rothConversionBracketCeiling?: number;
+    /**
+     * Last sim year (inclusive) in which 'fill-bracket' conversions run.
+     * Default: the year before the first living owner reaches RMD start age
+     * (the classic conversion window), or `years - 1` if every owner is
+     * already past it.
+     */
+    rothConversionEndYear?: number;
+    /**
      * How RMD excess and conversions are taxed. 'flat' (default) uses
      * rmdEffectiveTaxRate / rothConversionTaxRate. 'bracket' stacks each
      * amount on the year's other ordinary income and Social Security using
@@ -677,8 +761,9 @@ export interface MonteCarloParams {
      * ordinary-tax.ts): MFJ while both adults are alive, single after a
      * spouseDeath; the 65+ additional standard deduction is applied per
      * living adult; the taxable share of SS is re-derived from provisional
-     * income so the SS "tax torpedo" is captured. Conversions are stacked
-     * first, then the forced RMD excess on top. The SS slice is
+     * income so the SS "tax torpedo" is captured. The forced RMD excess is
+     * stacked first (it must be distributed before any conversion), then
+     * the conversion on top of it. The SS slice is
      * `ssMonthlyIncome` when supplied, otherwise all of `monthlyIncome`.
      */
     rmdTaxMode?: 'flat' | 'bracket';
@@ -879,6 +964,8 @@ export interface MonteCarloResult {
     /** Present only when `rmdEnabled` (see RmdSummary). */
     rmd?: RmdSummary;
 }
+/** Absolute month (from the start of the simulation) a segment begins. */
+export declare function moveStartMonth(m: LocationMove): number;
 /**
  * Mulberry32 seeded PRNG factory. Returns a function that produces a
  * deterministic stream of `Math.random()`-compatible values in `[0, 1)`

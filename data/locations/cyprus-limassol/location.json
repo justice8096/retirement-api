@@ -64,10 +64,11 @@
       ]
     },
     "groceries": {
-      "typical": 430,
-      "min": 340,
-      "max": 540,
-      "annualInflation": 0.03
+      "typical": 1035,
+      "min": 900,
+      "max": 1180,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.625 grocery price level (Numbeo Groceries Index, Nov 2026: Limassol 54.7 vs Washington DC 87.5), with 2027 inflation of 1.9% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates."
     },
     "utilities": {
       "typical": 230,

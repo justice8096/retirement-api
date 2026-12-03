@@ -59,12 +59,12 @@
       ]
     },
     "groceries": {
-      "typical": 505,
-      "min": 400,
-      "max": 640,
+      "typical": 945,
+      "min": 820,
+      "max": 1075,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-08",
-      "notes": "ISTAT 2025 household food and non-alcoholic beverage spend averages 552 EUR/mo nationally; Sicilian total household spend (2,305) is the lowest tier, so 2 adults modeled at ~450 plus ~55/mo of large-breed kibble for a 100 lb dog. ISTAT Oct 2026: unprocessed food +7.5% y/y, carrello della spesa +2.5%.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.565 grocery price level (Numbeo Groceries Index, Nov 2026: average of Palermo, Catania 49.5 vs Washington DC 87.5), with 2027 inflation of 2.8% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; average of Palermo, Catania is used as the proxy. Local context: ISTAT 2025 household food and non-alcoholic beverage spend averages 552 EUR/mo nationally; Sicilian total household spend (2,305) is the lowest tier, so 2 adults modeled at ~450 plus ~55/mo of large-breed kibble for a 100 lb dog. ISTAT Oct 2026: unprocessed food +7.5% y/y, carrello della spesa +2.5%.",
       "sources": [
         {
           "title": "ISTAT - Spese per consumi delle famiglie, anno 2025 (report PDF)",

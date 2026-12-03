@@ -29,10 +29,11 @@
       "annualInflation": 0.04
     },
     "groceries": {
-      "typical": 440,
-      "min": 350,
-      "max": 540,
-      "annualInflation": 0.03
+      "typical": 1560,
+      "min": 1355,
+      "max": 1780,
+      "annualInflation": 0.03,
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.942 goods price level (BEA Regional Price Parities, goods, 2023-24 average: Pittsburgh MSA 99.5 vs Washington DC metro 105.6)."
     },
     "utilities": {
       "typical": 210,

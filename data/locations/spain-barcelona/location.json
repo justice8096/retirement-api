@@ -63,12 +63,12 @@
       ]
     },
     "groceries": {
-      "typical": 600,
-      "min": 500,
-      "max": 760,
+      "typical": 1040,
+      "min": 905,
+      "max": 1185,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-09",
-      "notes": "OCU 2026 study: average Spanish household basket EUR 6,602/yr (EUR 550/mo), with Catalonia among the most expensive regions; food CPI +2.3% y/y Aug 2026. Add about EUR 60-80/mo of food for a 100 lb dog (large-dog upkeep starts near EUR 100/mo, Hola/vet estimate).",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.623 grocery price level (Numbeo Groceries Index, Nov 2026: Barcelona 54.5 vs Washington DC 87.5), with 2027 inflation of 2.7% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. Local context: OCU 2026 study: average Spanish household basket EUR 6,602/yr (EUR 550/mo), with Catalonia among the most expensive regions; food CPI +2.3% y/y Aug 2026. Add about EUR 60-80/mo of food for a 100 lb dog (large-dog upkeep starts near EUR 100/mo, Hola/vet estimate).",
       "sources": [
         {
           "title": "idealista/news: OCU 2026 supermarket price study",

@@ -65,12 +65,12 @@
       ]
     },
     "groceries": {
-      "typical": 535,
-      "min": 420,
-      "max": 680,
+      "typical": 1145,
+      "min": 995,
+      "max": 1305,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-08",
-      "notes": "ISTAT 2025 household food and non-alcoholic beverage spend averages 552 EUR/mo nationally (avg household ~2.2 people); Sardinian total household spend (2,431) is below the national level, so 2 adults modeled at ~480 plus ~55/mo of large-breed kibble (about 14 kg/mo) for a 100 lb dog. ISTAT Oct 2026 shows unprocessed food +7.5% y/y and carrello della spesa +2.5%, which is folded in.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.685 grocery price level (Numbeo Groceries Index, Nov 2026: Cagliari 59.9 vs Washington DC 87.5), with 2027 inflation of 2.8% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Cagliari is used as the proxy. Local context: ISTAT 2025 household food and non-alcoholic beverage spend averages 552 EUR/mo nationally (avg household ~2.2 people); Sardinian total household spend (2,431) is below the national level, so 2 adults modeled at ~480 plus ~55/mo of large-breed kibble (about 14 kg/mo) for a 100 lb dog. ISTAT Oct 2026 shows unprocessed food +7.5% y/y and carrello della spesa +2.5%, which is folded in.",
       "sources": [
         {
           "title": "ISTAT - Spese per consumi delle famiglie, anno 2025 (report PDF)",

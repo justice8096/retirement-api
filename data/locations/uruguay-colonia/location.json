@@ -48,12 +48,12 @@
       ]
     },
     "groceries": {
-      "typical": 620,
-      "min": 480,
-      "max": 800,
+      "typical": 995,
+      "min": 865,
+      "max": 1135,
       "annualInflation": 0.03,
       "lastVerified": "2026-11-09",
-      "notes": "Montevideo Numbeo (Nov 2026, 73 contributors): single-person monthly costs excl. rent 969 USD; Expatistan May 2026 milk 54 UYU/l, eggs 231 UYU/dozen, chicken breast 246 UYU/500g. Food for two about 450-520 USD plus food for a 45 kg dog: cuantomecuesta mid-range dog food 4,500 UYU/mo x1.6 large-dog factor = ~7,200 UYU (about 180 USD), economy 4,800 UYU (~120 USD). CPI 4.68% y/y Sep 2026 so no basket shock. Colonia is a smaller market with slightly lower prices than Montevideo but limited supermarket choice; set a little below Montevideo.",
+      "notes": "2027 estimate for 2 adults + large dog (home-cooked diet). Fairfax household basket ($1,655/mo) x 0.587 grocery price level (Numbeo Groceries Index, Nov 2026: Montevideo 51.4 vs Washington DC 87.5), with 2027 inflation of 4.5% (IMF WEO Oct 2026) vs 1.9% US food-at-home. USD at current exchange rates. No city-level index for this location; Montevideo is used as the proxy. Local context: Montevideo Numbeo (Nov 2026, 73 contributors): single-person monthly costs excl. rent 969 USD; Expatistan May 2026 milk 54 UYU/l, eggs 231 UYU/dozen, chicken breast 246 UYU/500g. Food for two about 450-520 USD plus food for a 45 kg dog: cuantomecuesta mid-range dog food 4,500 UYU/mo x1.6 large-dog factor = ~7,200 UYU (about 180 USD), economy 4,800 UYU (~120 USD). CPI 4.68% y/y Sep 2026 so no basket shock. Colonia is a smaller market with slightly lower prices than Montevideo but limited supermarket choice; set a little below Montevideo.",
       "sources": [
         {
           "title": "Numbeo Cost of Living in Montevideo (updated Nov 6 2026)",
