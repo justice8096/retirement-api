@@ -52,6 +52,44 @@ same shape.
 - **Don't over-fit to your visit.** A trip to Cascais in August isn't a
   four-season sample. Reflect that in the summary.
 
+## Pre-Medicare coverage choice (`location.json`)
+
+A US location can list the ways an under-65 household may be insured and
+name the one that was picked. The block is optional and lives at
+`healthcare.preMedicareCoverage`:
+
+```jsonc
+"preMedicareCoverage": {
+  "selected": "ecobra",              // id of the chosen option; omit for legacy ACA pricing
+  "options": [
+    {
+      "id": "ecobra",                // unique within the location
+      "type": "cobra",               // "cobra" or "aca"
+      "label": "eCOBRA (employer plan continuation)",
+      "monthly2Adult": 3609,         // whole USD per month, two adults
+      "monthlySingle": 1805,         // optional; defaults to half of monthly2Adult
+      "subsidyEligible": false,      // must be false for COBRA
+      "maxMonths": 12,               // optional continuation limit
+      "notes": "...", "source": "...", "asOf": "2026-11"
+    }
+  ]
+}
+```
+
+Rules:
+
+- `subsidyEligible: false` means the premium tax credit is never applied to
+  that option. Use it for COBRA and for a marketplace plan you want priced at
+  the full sticker. `true` keeps the normal MAGI-based subsidy math.
+- When `maxMonths` is set, the Monte Carlo engine prices the option for that
+  many whole years from the start of the run, then drops back to the ACA
+  benchmark in `monthlyCosts.healthcarePreMedicare`.
+- Keep `monthlyCosts.healthcarePreMedicare` and `healthcare.acaMarketplace`
+  as the ACA benchmark. They are the fallback, and older consumers read them.
+- `resolvePreMedicareCoverage` in `shared/engine/pre-medicare-coverage.ts` is
+  the one place that turns the block into a price. The seed-data integrity
+  test checks the shape.
+
 ## `neighborhoods.json`
 
 ```json
