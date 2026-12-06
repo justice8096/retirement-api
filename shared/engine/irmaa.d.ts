@@ -29,7 +29,10 @@ export declare const PART_B_DEDUCTIBLE_2027 = 292;
 export declare const IRMAA_THRESHOLDS_2027: Record<OrdinaryFilingStatus, number[]>;
 export declare const IRMAA_PART_B_SURCHARGE_2027: number[];
 export declare const IRMAA_PART_D_SURCHARGE_2027: number[];
-/** Tier index (0 = no surcharge) for a MAGI, thresholds scaled by indexFactor. */
+/** Tier index (0 = no surcharge) for a MAGI, thresholds scaled by indexFactor.
+ *  CMS tiers 0-3 end at "less than or equal to" their threshold, but tier 4
+ *  ends at "less than" the top line, so MAGI exactly at 500,000 single or
+ *  750,000 joint is already in the top tier. */
 export declare function irmaaTier(magi: number, filingStatus: OrdinaryFilingStatus, indexFactor?: number): number;
 /** Monthly surcharge per person for a tier, in 2027 dollars scaled by indexFactor. */
 export declare function irmaaMonthlySurcharge(tier: number, includePartD?: boolean, indexFactor?: number): number;
