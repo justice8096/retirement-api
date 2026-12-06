@@ -34,11 +34,16 @@ export const IRMAA_THRESHOLDS_2027 = {
 };
 export const IRMAA_PART_B_SURCHARGE_2027 = [0, 83.70, 209.40, 335.00, 460.60, 502.40];
 export const IRMAA_PART_D_SURCHARGE_2027 = [0, 15.40, 39.70, 64.00, 88.30, 96.40];
-/** Tier index (0 = no surcharge) for a MAGI, thresholds scaled by indexFactor. */
+/** Tier index (0 = no surcharge) for a MAGI, thresholds scaled by indexFactor.
+ *  CMS tiers 0-3 end at "less than or equal to" their threshold, but tier 4
+ *  ends at "less than" the top line, so MAGI exactly at 500,000 single or
+ *  750,000 joint is already in the top tier. */
 export function irmaaTier(magi, filingStatus, indexFactor = 1) {
     const t = IRMAA_THRESHOLDS_2027[filingStatus];
+    const top = t.length - 1;
     for (let i = 0; i < t.length; i++) {
-        if (magi <= t[i] * indexFactor)
+        const limit = t[i] * indexFactor;
+        if (i === top ? magi < limit : magi <= limit)
             return i;
     }
     return t.length;
