@@ -82,6 +82,9 @@ const simulateSchema = z
     rmdEffectiveTaxRate: num.min(0).max(1).optional(),
     rmdWithdrawalOrder: z.enum(['traditional-first', 'other-first']).optional(),
     rmdTaxMode: z.enum(['flat', 'bracket']).optional(),
+    // Bracket-tax the spending funded from pre-tax money. This route has
+    // no income-tax line, so without it those draws come out untaxed.
+    taxVoluntaryDraws: z.coerce.boolean().default(false),
     rothConversionByYear: z.array(num.min(0).max(100_000_000)).max(100).optional(),
     rothConversionTaxRate: num.min(0).max(1).optional(),
     // Fill-to-bracket conversions: convert up to the top of the ceiling
@@ -120,6 +123,13 @@ const simulateSchema = z
         code: z.ZodIssueCode.custom,
         path: ['traditionalBalance'],
         message: 'traditionalBalance array must have one entry per adultBirthYears entry.',
+      });
+    }
+    if (v.taxVoluntaryDraws && !v.rmdEnabled) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['taxVoluntaryDraws'],
+        message: 'taxVoluntaryDraws needs rmdEnabled (it uses the pre-tax buckets).',
       });
     }
     if (v.ssAnnualIncome > v.annualIncome) {
@@ -170,6 +180,7 @@ export default async function simulateRoutes(app: FastifyInstance): Promise<void
       rmdEffectiveTaxRate: i.rmdEffectiveTaxRate,
       rmdWithdrawalOrder: i.rmdWithdrawalOrder,
       rmdTaxMode: i.rmdTaxMode,
+      taxVoluntaryDraws: i.taxVoluntaryDraws,
       rothConversionByYear: i.rothConversionByYear,
       rothConversionTaxRate: i.rothConversionTaxRate,
       rothConversionMode: i.rothConversionMode,
@@ -253,6 +264,7 @@ export default async function simulateRoutes(app: FastifyInstance): Promise<void
         dependentCurveYears: i.dependentCostByYear?.length ?? 0,
         rmdEnabled: i.rmdEnabled,
         rmdTaxMode: i.rmdTaxMode ?? (i.rmdEnabled ? 'flat' : null),
+        taxVoluntaryDraws: i.taxVoluntaryDraws,
         conversionYears: i.rothConversionByYear?.filter((v) => v > 0).length ?? 0,
         rothConversionMode: i.rmdEnabled ? (i.rothConversionMode ?? 'schedule') : null,
         rothConversionBracketCeiling: i.rothConversionMode === 'fill-bracket' ? (i.rothConversionBracketCeiling ?? 0.22) : null,

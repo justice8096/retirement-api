@@ -210,6 +210,24 @@ describe('SS scheduled-cut fields (spec 2026-08-29)', () => {
       expect(res.statusCode).toBe(400);
     });
 
+    it('rejects taxVoluntaryDraws without rmdEnabled', async () => {
+      const res = await post({ ...base, taxVoluntaryDraws: true });
+      expect(res.statusCode).toBe(400);
+    });
+
+    it('taxes voluntary pre-tax draws when taxVoluntaryDraws is set', async () => {
+      const body = { ...base, years: 1, annualSpending: 96_000, rmdEnabled: true, adultBirthYears: [1990], rmdTaxMode: 'bracket' };
+      const off = (await post(body)).json();
+      const on = (await post({ ...body, taxVoluntaryDraws: true })).json();
+      expect(off.rmd.totalVoluntaryDraws).toBe(72_000);
+      expect(off.rmd.totalVoluntaryTax).toBe(0);
+      expect(on.rmd.totalVoluntaryTax).toBeGreaterThan(0);
+      expect(on.rmd.totalTaxAndIrmaa).toBe(on.rmd.totalVoluntaryTax);
+      // Both sides are rounded separately, so allow a dollar.
+      expect(Math.abs(off.median - on.median - on.rmd.totalVoluntaryTax)).toBeLessThanOrEqual(1);
+      expect(on.inputs.taxVoluntaryDraws).toBe(true);
+    });
+
     it('returns the rmd digest with flat-rate arithmetic matching the engine', async () => {
       // Owner born 1950 (age 77 in 2027): RMD 500000/22.9 = 21834.06, voluntary draw 12000,
       // excess 9834.06 taxed at 22% = 2163.49.
