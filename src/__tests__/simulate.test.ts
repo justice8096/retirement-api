@@ -187,6 +187,44 @@ describe('SS scheduled-cut fields (spec 2026-08-29)', () => {
     expect(d.message).toBe('Social Security income cannot exceed total income.');
   });
 
+  describe('one-off events and delayed Social Security', () => {
+    const flat = {
+      portfolio: 500_000, annualSpending: 36_000, annualIncome: 24_000, years: 2, runs: 1,
+      meanReturn: 0, volReturn: 0, meanInflation: 0, volInflation: 0, seed: 1,
+    };
+
+    it('applies one-time expenses and incomes in their year', async () => {
+      const base = (await post(flat)).json();
+      const ev = (await post({
+        ...flat,
+        oneTimeExpenses: [{ year: 0, amountUSD: 60_000, label: 'bridge year' }],
+        oneTimeIncomes: [{ year: 1, amountUSD: 150_000, label: 'house sale', inflate: false }],
+      })).json();
+      expect(base.median).toBe(500_000 - 24_000);
+      expect(ev.median).toBe(500_000 - 24_000 - 60_000 + 150_000);
+      expect(ev.inputs.oneTimeExpenses).toBe(1);
+      expect(ev.inputs.oneTimeIncomes).toBe(1);
+    });
+
+    it('rejects an event past the horizon', async () => {
+      const res = await post({ ...flat, oneTimeIncomes: [{ year: 2, amountUSD: 1 }] });
+      expect(res.statusCode).toBe(400);
+    });
+
+    it('delays the Social Security slice by ssStartMonth', async () => {
+      const body = { ...flat, years: 1, ssAnnualIncome: 24_000, ssCutPct: 0 };
+      const now = (await post(body)).json();
+      const feb = (await post({ ...body, ssStartMonth: 1 })).json();
+      expect(now.median - feb.median).toBe(2_000);
+      expect(feb.inputs.ssStartMonth).toBe(1);
+    });
+
+    it('rejects ssStartMonth without ssAnnualIncome', async () => {
+      const res = await post({ ...flat, ssStartMonth: 1 });
+      expect(res.statusCode).toBe(400);
+    });
+  });
+
   describe('RMD / Roth conversion / IRMAA pass-through', () => {
     const base = {
       portfolio: 500_000, annualSpending: 36_000, annualIncome: 24_000, ssAnnualIncome: 24_000,

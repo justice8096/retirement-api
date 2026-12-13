@@ -32,6 +32,21 @@ const regimeSchema = z
   })
   .strict();
 
+// One-off cash events by sim year (0 = first simulated year). amountUSD is
+// today's dollars grown by inflation to the event year unless inflate is
+// false (then nominal). Pure balance moves: they do not flow into the tax,
+// RMD or MAGI pathways, so use them for already-taxed or tax-free cash (a
+// primary-residence sale inside the exclusion, net final pay, a bridge-year
+// overspend funded from cash or Roth).
+const oneTimeEventSchema = z
+  .object({
+    year: z.coerce.number().int().min(0).max(99),
+    amountUSD: num.min(0).max(100_000_000),
+    label: z.string().max(80).optional(),
+    inflate: z.coerce.boolean().optional(),
+  })
+  .strict();
+
 const simulateSchema = z
   .object({
     // Required core
@@ -68,6 +83,13 @@ const simulateSchema = z
     // petGrooming categories — exclude those from annualSpending when set.
     petCostByYear: z.array(num.min(0).max(10_000_000)).max(100).optional(),
     dependentCostByYear: z.array(num.min(0).max(10_000_000)).max(100).optional(),
+
+    // One-off expenses and inflows (see oneTimeEventSchema).
+    oneTimeExpenses: z.array(oneTimeEventSchema).max(50).optional(),
+    oneTimeIncomes: z.array(oneTimeEventSchema).max(50).optional(),
+    // Months into year 0 before the Social Security slice (ssAnnualIncome)
+    // starts paying, e.g. 1 = from February when the sim starts in January.
+    ssStartMonth: z.coerce.number().int().min(0).max(1200).optional(),
 
     // Required Minimum Distributions, Roth conversions and Medicare IRMAA
     // (engine PRs #177, #179, #180). Off unless rmdEnabled; then adultBirthYears
@@ -132,6 +154,24 @@ const simulateSchema = z
         message: 'taxVoluntaryDraws needs rmdEnabled (it uses the pre-tax buckets).',
       });
     }
+    for (const key of ['oneTimeExpenses', 'oneTimeIncomes'] as const) {
+      (v[key] ?? []).forEach((e, idx) => {
+        if (e.year >= v.years) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: [key, idx, 'year'],
+            message: `Event year ${e.year} is past the horizon (years = ${v.years}).`,
+          });
+        }
+      });
+    }
+    if (v.ssStartMonth != null && !(v.ssAnnualIncome > 0)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['ssStartMonth'],
+        message: 'ssStartMonth needs ssAnnualIncome (the Social Security slice it delays).',
+      });
+    }
     if (v.ssAnnualIncome > v.annualIncome) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -173,6 +213,9 @@ export default async function simulateRoutes(app: FastifyInstance): Promise<void
       historicalStartYear: i.historicalStartYear,
       petCostByYear: i.petCostByYear,
       dependentCostByYear: i.dependentCostByYear,
+      oneTimeExpenses: i.oneTimeExpenses,
+      oneTimeIncomes: i.oneTimeIncomes,
+      ssStartMonth: i.ssStartMonth,
       adultBirthYears: i.adultBirthYears,
       simStartYear: i.simStartYear,
       rmdEnabled: i.rmdEnabled,
@@ -262,6 +305,9 @@ export default async function simulateRoutes(app: FastifyInstance): Promise<void
         returnMode: i.returnMode,
         petCurveYears: i.petCostByYear?.length ?? 0,
         dependentCurveYears: i.dependentCostByYear?.length ?? 0,
+        oneTimeExpenses: i.oneTimeExpenses?.length ?? 0,
+        oneTimeIncomes: i.oneTimeIncomes?.length ?? 0,
+        ssStartMonth: i.ssStartMonth ?? null,
         rmdEnabled: i.rmdEnabled,
         rmdTaxMode: i.rmdTaxMode ?? (i.rmdEnabled ? 'flat' : null),
         taxVoluntaryDraws: i.taxVoluntaryDraws,
