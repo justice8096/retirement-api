@@ -7,6 +7,11 @@ describe('irmaaTier (2027 CMS thresholds)', () => {
     expect(irmaaTier(224_001, 'mfj')).toBe(1);
     expect(irmaaTier(354_000, 'mfj')).toBe(2);
     expect(irmaaTier(750_001, 'mfj')).toBe(5);
+    expect(irmaaTier(749_999, 'mfj')).toBe(4);
+    expect(irmaaTier(750_000, 'mfj')).toBe(5);
+    expect(irmaaTier(499_999, 'single')).toBe(4);
+    expect(irmaaTier(500_000, 'single')).toBe(5);
+    expect(irmaaTier(212_000, 'single')).toBe(3);
     expect(irmaaTier(112_000, 'single')).toBe(0);
     expect(irmaaTier(200_000, 'single')).toBe(3);
   });
