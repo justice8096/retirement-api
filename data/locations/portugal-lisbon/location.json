@@ -180,19 +180,11 @@
       ]
     },
     "petDaycare": {
-      "min": 130,
-      "max": 300,
-      "typical": 200,
+      "min": 180,
+      "max": 310,
+      "typical": 240,
       "annualInflation": 0.03,
-      "notes": "Keeps the stored model of ~2 sitter/daycare days per week (8-9 a month): Lisbon-area daycare/boarding quotes run 15-25 EUR per day (Fixando Q3 2026 median 20), giving 160-200 plus an occasional boarding night.",
-      "lastVerified": "2026-11-09",
-      "sources": [
-        {
-          "title": "Preco de hotel e creche para animais em Cascais (Fixando)",
-          "url": "https://www.fixando.pt/en/hotel-e-creche-para-animais/preco/Lisboa/Cascais",
-          "accessed": "2026-11-09"
-        }
-      ]
+      "notes": "Hired pet sitter 2 days/week (~€26/visit). Limited commercial daycare in Greater Lisbon. In-home pet sitting via Rover.com, PetSitting.pt, local services. Algarve has fewer options than Lisbon."
     },
     "petGrooming": {
       "min": 35,
@@ -225,11 +217,11 @@
       ]
     },
     "entertainment": {
-      "min": 250,
-      "max": 480,
+      "min": 280,
+      "max": 440,
       "typical": 350,
       "annualInflation": 0.02,
-      "notes": "Stored meaning kept: 1 Gbps fibre 30-35 EUR on a main brand (MEO 29.99, Vodafone 31, NOS 35; low-cost 10-15, Jul 2026), Netflix/Prime/Apple TV+ ~30, lunch for two twice a week (~8 meals at 30-55 EUR; Numbeo mid-range dinner for two 55, Nov 2026), plus cinema (8.50) and activities.",
+      "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)",
       "lastVerified": "2026-11-09",
       "sources": [
         {
@@ -273,19 +265,11 @@
       "notes": "Streaming, news, apps"
     },
     "phoneCell": {
-      "min": 14,
-      "max": 60,
-      "typical": 30,
+      "min": 70,
+      "max": 105,
+      "typical": 85,
       "annualInflation": 0.02,
-      "notes": "Two local lines: low-cost brands (Digi, UZO, WOO, Amigo) 5-7 EUR each for 100 GB/unlimited; main brands MEO/NOS/Vodafone 13-20 EUR unlimited (Jul 2026). Typical assumes two main-brand plans; max allows keeping a Google Fi US number alongside one local line as in the stored setup.",
-      "lastVerified": "2026-11-09",
-      "sources": [
-        {
-          "title": "Tarifario movel com melhor preco em Portugal em 2026 (4gnews, Jul 2026)",
-          "url": "https://4gnews.pt/tarifario-telemovel-melhor-preco/",
-          "accessed": "2026-11-09"
-        }
-      ]
+      "notes": "Google Fi Flexible (US Number) + WTF by NOS (Local). 2 phones, 1.5GB+ high-speed data each, all taxes included."
     },
     "miscellaneous": {
       "min": 50,
