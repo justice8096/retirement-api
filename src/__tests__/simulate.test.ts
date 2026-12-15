@@ -325,6 +325,27 @@ describe('SS scheduled-cut fields (spec 2026-08-29)', () => {
       expect(typeof b.inputs.seed).toBe('number');
     });
 
+    it('netLifetimeTax counts the voluntary-draw tax difference when taxVoluntaryDraws is on', async () => {
+      const b = (await post({
+        ...base, rmdEnabled: true, adultBirthYears: [1990], rmdTaxMode: 'bracket', taxVoluntaryDraws: true,
+        rothConversionMode: 'fill-bracket', rothConversionBracketCeiling: 0.12, compareWithoutConversions: true,
+      })).json();
+      const d = (a: number, c: number) => Math.round(a - c);
+      expect(b.rothDelta.voluntaryTaxSaved).toBe(d(b.withoutConversions.rmd.totalVoluntaryTax, b.rmd.totalVoluntaryTax));
+      expect(b.rothDelta.netLifetimeTax).toBeCloseTo(
+        b.rothDelta.rmdTaxSaved + b.rothDelta.irmaaSaved + b.rothDelta.voluntaryTaxSaved - b.rothDelta.totalConversionTax, 6);
+    });
+
+    it('voluntaryTaxSaved is zero when taxVoluntaryDraws is off', async () => {
+      const b = (await post({
+        ...base, rmdEnabled: true, adultBirthYears: [1990], rmdTaxMode: 'bracket',
+        rothConversionMode: 'fill-bracket', rothConversionBracketCeiling: 0.12, compareWithoutConversions: true,
+      })).json();
+      expect(b.rothDelta.voluntaryTaxSaved).toBe(0);
+      expect(b.rothDelta.netLifetimeTax).toBeCloseTo(
+        b.rothDelta.rmdTaxSaved + b.rothDelta.irmaaSaved - b.rothDelta.totalConversionTax, 6);
+    });
+
     it('compareWithoutConversions is inert without rmdEnabled', async () => {
       const b = (await post({ ...base, compareWithoutConversions: true })).json();
       expect(b.withoutConversions).toBeUndefined();

@@ -276,12 +276,17 @@ export default async function simulateRoutes(app: FastifyInstance): Promise<void
           afterTaxMedian: d(withConv.rmd?.afterTax.median, without.rmd?.afterTax.median),
           totalConversions: withConv.rmd?.totalConversions ?? 0,
           totalConversionTax: withConv.rmd?.totalConversionTax ?? 0,
-          // Lifetime tax the household avoided: forced-RMD tax + IRMAA saved,
-          // net of the conversion tax it paid up front.
+          // Lifetime tax the household avoided: forced-RMD tax, IRMAA and
+          // (with taxVoluntaryDraws) tax on voluntary pre-tax draws saved,
+          // net of the conversion tax it paid up front. Conversions shrink the
+          // pre-tax bucket and raise ordinary income in conversion years, so
+          // the voluntary-draw tax can move either way.
           rmdTaxSaved: d(without.rmd?.totalRmdTax, withConv.rmd?.totalRmdTax),
           irmaaSaved: d(without.rmd?.totalIrmaa, withConv.rmd?.totalIrmaa),
+          voluntaryTaxSaved: d(without.rmd?.totalVoluntaryTax, withConv.rmd?.totalVoluntaryTax),
           netLifetimeTax: d(without.rmd?.totalRmdTax, withConv.rmd?.totalRmdTax)
             + d(without.rmd?.totalIrmaa, withConv.rmd?.totalIrmaa)
+            + d(without.rmd?.totalVoluntaryTax, withConv.rmd?.totalVoluntaryTax)
             - (withConv.rmd?.totalConversionTax ?? 0),
           peakRmdReduction: d(without.rmd?.peakRmdMean, withConv.rmd?.peakRmdMean),
         },
