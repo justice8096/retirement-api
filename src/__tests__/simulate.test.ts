@@ -187,6 +187,44 @@ describe('SS scheduled-cut fields (spec 2026-08-29)', () => {
     expect(d.message).toBe('Social Security income cannot exceed total income.');
   });
 
+  describe('one-off events and delayed Social Security', () => {
+    const flat = {
+      portfolio: 500_000, annualSpending: 36_000, annualIncome: 24_000, years: 2, runs: 1,
+      meanReturn: 0, volReturn: 0, meanInflation: 0, volInflation: 0, seed: 1,
+    };
+
+    it('applies one-time expenses and incomes in their year', async () => {
+      const base = (await post(flat)).json();
+      const ev = (await post({
+        ...flat,
+        oneTimeExpenses: [{ year: 0, amountUSD: 60_000, label: 'bridge year' }],
+        oneTimeIncomes: [{ year: 1, amountUSD: 150_000, label: 'house sale', inflate: false }],
+      })).json();
+      expect(base.median).toBe(500_000 - 24_000);
+      expect(ev.median).toBe(500_000 - 24_000 - 60_000 + 150_000);
+      expect(ev.inputs.oneTimeExpenses).toBe(1);
+      expect(ev.inputs.oneTimeIncomes).toBe(1);
+    });
+
+    it('rejects an event past the horizon', async () => {
+      const res = await post({ ...flat, oneTimeIncomes: [{ year: 2, amountUSD: 1 }] });
+      expect(res.statusCode).toBe(400);
+    });
+
+    it('delays the Social Security slice by ssStartMonth', async () => {
+      const body = { ...flat, years: 1, ssAnnualIncome: 24_000, ssCutPct: 0 };
+      const now = (await post(body)).json();
+      const feb = (await post({ ...body, ssStartMonth: 1 })).json();
+      expect(now.median - feb.median).toBe(2_000);
+      expect(feb.inputs.ssStartMonth).toBe(1);
+    });
+
+    it('rejects ssStartMonth without ssAnnualIncome', async () => {
+      const res = await post({ ...flat, ssStartMonth: 1 });
+      expect(res.statusCode).toBe(400);
+    });
+  });
+
   describe('RMD / Roth conversion / IRMAA pass-through', () => {
     const base = {
       portfolio: 500_000, annualSpending: 36_000, annualIncome: 24_000, ssAnnualIncome: 24_000,
@@ -208,6 +246,24 @@ describe('SS scheduled-cut fields (spec 2026-08-29)', () => {
     it('rejects a traditionalBalance array that does not match adultBirthYears', async () => {
       const res = await post({ ...base, rmdEnabled: true, adultBirthYears: [1950, 1955], traditionalBalance: [1] });
       expect(res.statusCode).toBe(400);
+    });
+
+    it('rejects taxVoluntaryDraws without rmdEnabled', async () => {
+      const res = await post({ ...base, taxVoluntaryDraws: true });
+      expect(res.statusCode).toBe(400);
+    });
+
+    it('taxes voluntary pre-tax draws when taxVoluntaryDraws is set', async () => {
+      const body = { ...base, years: 1, annualSpending: 96_000, rmdEnabled: true, adultBirthYears: [1990], rmdTaxMode: 'bracket' };
+      const off = (await post(body)).json();
+      const on = (await post({ ...body, taxVoluntaryDraws: true })).json();
+      expect(off.rmd.totalVoluntaryDraws).toBe(72_000);
+      expect(off.rmd.totalVoluntaryTax).toBe(0);
+      expect(on.rmd.totalVoluntaryTax).toBeGreaterThan(0);
+      expect(on.rmd.totalTaxAndIrmaa).toBe(on.rmd.totalVoluntaryTax);
+      // Both sides are rounded separately, so allow a dollar.
+      expect(Math.abs(off.median - on.median - on.rmd.totalVoluntaryTax)).toBeLessThanOrEqual(1);
+      expect(on.inputs.taxVoluntaryDraws).toBe(true);
     });
 
     it('returns the rmd digest with flat-rate arithmetic matching the engine', async () => {
