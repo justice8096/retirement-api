@@ -29,6 +29,13 @@ All notable changes to `retirement-api`. Format based on
   (2 = first check in March of year 0). Unpaid months are left out of the
   year's cash and of its taxable Social Security. Other income is not delayed.
 
+### Fixed
+- **Roth comparison counts voluntary-draw tax**: with `compareWithoutConversions`
+  and `taxVoluntaryDraws` both on, `rothDelta.netLifetimeTax` now includes the
+  change in tax on voluntary pre-tax draws, reported separately as
+  `rothDelta.voluntaryTaxSaved`. Before, the comparison counted only RMD tax
+  and IRMAA against conversion tax and could misstate the difference.
+
 ### Data
 - **us-virginia (Fairfax)**: eCOBRA at $3,609/mo for two adults is the
   selected pre-Medicare coverage (12-month limit). ACA benchmark silver
