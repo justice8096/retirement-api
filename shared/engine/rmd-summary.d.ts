@@ -11,12 +11,18 @@ export interface RmdDigest {
     totalConversions: number;
     totalConversionTax: number;
     totalIrmaa: number;
+    /** Voluntary pre-tax draws and the tax charged on them (0 unless taxVoluntaryDraws). */
+    totalVoluntaryDraws: number;
+    totalVoluntaryTax: number;
+    /** Every federal tax and surcharge the pass deducted: voluntary + RMD + conversion + IRMAA. */
+    totalTaxAndIrmaa: number;
     firstRmdSimYear: number;
     firstRmdMean: number;
     peakRmdSimYear: number;
     peakRmdMean: number;
     meanGrossByYear: number[];
     meanTaxByYear: number[];
+    meanVoluntaryTaxByYear: number[];
     meanConversionByYear: number[];
     meanConversionTaxByYear: number[];
     meanExcessByYear: number[];

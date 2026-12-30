@@ -172,24 +172,11 @@
       "notes": "Vet care in NOVA premium-priced. VCA, Pender, and Fairfax Animal Hospital nearby."
     },
     "petDaycare": {
-      "min": 312,
-      "max": 516,
-      "typical": 403,
+      "min": 340,
+      "max": 520,
+      "typical": 420,
       "annualInflation": 0.035,
-      "notes": "Rover Fairfax daycare averages $39/day (range $29-45), and Dogtopia Fairfax City charges $41/day on an 8-day pass or $43/day on a 4-day pass, with $75/night boarding for non-enrolled dogs. Min is 8 days at $39, typical is an 8-day pass plus 1 boarding night, and max is 12 days at $43.",
-      "sources": [
-        {
-          "title": "Doggy Day Care in Fairfax (Rover)",
-          "url": "https://www.rover.com/fairfax--va--doggy-day-care/",
-          "accessed": "2026-11-06"
-        },
-        {
-          "title": "Dogtopia Fairfax City Pricing",
-          "url": "https://www.dogtopia.com/fairfax-city/?p=19",
-          "accessed": "2026-11-06"
-        }
-      ],
-      "lastVerified": "2026-11-06"
+      "notes": "Doggy daycare 2 days/week, large breed rate (~$48/day). Camp Bow Wow, Dogtopia, Whole Dogz in Fairfax area. NoVA premium pricing."
     },
     "petGrooming": {
       "min": 80,
@@ -236,7 +223,7 @@
       "max": 654,
       "typical": 534,
       "annualInflation": 0.025,
-      "notes": "Fios 1 Gig is $89.99/mo with AutoPay. BLS puts Washington-metro food away from home at $5,905/yr per household (about $492/mo), which supports the stored dining and activities assumptions. Streaming and activities line items are not separately sourced.",
+      "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)",
       "sources": [
         {
           "title": "Verizon plans and pricing (HighSpeedInternet.com)",
@@ -291,17 +278,9 @@
     "phoneCell": {
       "min": 50,
       "max": 80,
-      "typical": 50,
+      "typical": 62,
       "annualInflation": 0.02,
-      "notes": "US Mobile Unlimited Starter is $50 for 2 lines with taxes included, and Visible is $25/line. T-Mobile Essentials Saver is $80 for 2 lines plus taxes, and Verizon starts at $110 (all prices Oct 2026).",
-      "sources": [
-        {
-          "title": "Best cell phone plans for 2 lines October 2026 (US Mobile)",
-          "url": "https://www.usmobile.com/blog/best-cell-phone-plans-for-2-lines-october-2026/",
-          "accessed": "2026-11-06"
-        }
-      ],
-      "lastVerified": "2026-11-06"
+      "notes": "T-Mobile 55+ Essentials. 2 phones, 1.5GB+ high-speed data each, all taxes included."
     },
     "miscellaneous": {
       "min": 120,

@@ -185,19 +185,11 @@
       ]
     },
     "petDaycare": {
-      "min": 130,
+      "min": 170,
       "max": 290,
-      "typical": 200,
+      "typical": 220,
       "annualInflation": 0.03,
-      "notes": "Kept the stored model of a sitter/daycare about 8 days per month: Cronoshare national daycare price EUR 9-30/day, average EUR 16 (8 x 16 = EUR 128; 8 x 24-30 = EUR 190-240) plus a week of boarding per year. Commercial daycare remains thin on the Costa Blanca; in-home sitters dominate.",
-      "lastVerified": "2026-11-09",
-      "sources": [
-        {
-          "title": "Cronoshare: guarderia canina precios",
-          "url": "https://www.cronoshare.com/servicios/guarderia-canina",
-          "accessed": "2026-11-09"
-        }
-      ]
+      "notes": "Hired pet sitter 2 days/week (~€24/visit). Commercial daycare very limited on Costa Blanca. In-home pet sitting via Rover.com, Gudog, local cuidadores. Many expat pet sitters available."
     },
     "petGrooming": {
       "min": 35,
@@ -240,11 +232,11 @@
       ]
     },
     "entertainment": {
-      "min": 280,
-      "max": 450,
-      "typical": 355,
+      "min": 282,
+      "max": 442,
+      "typical": 352,
       "annualInflation": 0.02,
-      "notes": "Home fibre 1 Gbps EUR 20-30 (Digi; Numbeo city average EUR 26-33) plus about EUR 35 streaming, 4 mid-range meals for two at about EUR 60 (Numbeo), and EUR 40-70 activities. Alicante meal for two EUR 60 (35-80).",
+      "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)",
       "lastVerified": "2026-11-09",
       "sources": [
         {
@@ -279,24 +271,11 @@
       "notes": "Streaming, news, apps"
     },
     "phoneCell": {
-      "min": 14,
-      "max": 40,
-      "typical": 20,
+      "min": 68,
+      "max": 100,
+      "typical": 82,
       "annualInflation": 0.02,
-      "notes": "Two local lines: Digi 50 GB unlimited calls EUR 7/line, 100 GB EUR 10, unlimited EUR 12 (Kelisto, Oct 2026; Digi froze prices for 2026); Numbeo city average for a 10 GB+ plan is about EUR 17/line. Stored value included a US Google Fi line; add roughly EUR 45/mo if that line is kept.",
-      "lastVerified": "2026-11-09",
-      "sources": [
-        {
-          "title": "Kelisto: tarifas de Digi movil (octubre 2026)",
-          "url": "https://www.kelisto.es/telefonia-movil/consejos-y-analisis/movil-con-digi-son-sus-tarifas-las-mas-baratas-del-mercado",
-          "accessed": "2026-11-09"
-        },
-        {
-          "title": "Numbeo: Cost of Living in Alicante (Nov 2026)",
-          "url": "https://www.numbeo.com/cost-of-living/in/Alicante",
-          "accessed": "2026-11-09"
-        }
-      ]
+      "notes": "Google Fi Flexible (US Number) + Digi Mobil (Local). 2 phones, 1.5GB+ high-speed data each, all taxes included."
     },
     "miscellaneous": {
       "min": 50,

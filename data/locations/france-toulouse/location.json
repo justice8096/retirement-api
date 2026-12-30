@@ -154,24 +154,11 @@
       ]
     },
     "petDaycare": {
-      "min": 160,
+      "min": 210,
       "max": 350,
-      "typical": 250,
+      "typical": 270,
       "annualInflation": 0.025,
-      "notes": "Keeps the stored model of ~8 sitter/garderie days a month: pension canine or garderie 15-30 EUR/day nationally, Toulouse home pet-sitters list ~15 EUR/hour; 8 x ~30 EUR = ~250/mo. CESU tax credit may offset half of declared in-home sitting.",
-      "lastVerified": "2026-11-07",
-      "sources": [
-        {
-          "title": "Ymanci - Quel budget par mois pour un chien (juillet 2026)",
-          "url": "https://ymanci.fr/assurance-animaux/guide/quel-budget-par-mois-pour-un-chien/",
-          "accessed": "2026-11-07"
-        },
-        {
-          "title": "Aladom - Garde de chien Toulouse",
-          "url": "https://www.aladom.fr/garde-chien/toulouse-31/toilettage-et-garde-animaliere-a-domicile-2s1k",
-          "accessed": "2026-11-07"
-        }
-      ]
+      "notes": "Hired pet sitter 2 days/week (~€29/visit). Few commercial daycare facilities in Toulouse. In-home pet care via local garde d'animaux, Rover.com. CESU eligible for 50% tax credit."
     },
     "petGrooming": {
       "min": 45,
@@ -209,11 +196,11 @@
       ]
     },
     "entertainment": {
-      "min": 300,
+      "min": 310,
       "max": 480,
-      "typical": 370,
+      "typical": 380,
       "annualInflation": 0.02,
-      "notes": "Freebox Pop fibre 5 Gb/s 29.99 EUR (39.99 after year 1) or Ultra 8 Gb/s 49.99; streaming ~35; lunch for 2 twice a week at ~15 EUR/head (Numbeo inexpensive meal) = ~240; activities/cinema (12 EUR) ~50.",
+      "notes": "Incl cable+1Gig internet, Netflix, Amazon Prime, Apple TV+, dining out (lunch for 2 2x/week w/ tax+tip)",
       "lastVerified": "2026-11-07",
       "sources": [
         {
@@ -248,24 +235,11 @@
       "notes": "Streaming, news, apps"
     },
     "phoneCell": {
-      "min": 35,
-      "max": 85,
-      "typical": 60,
+      "min": 70,
+      "max": 105,
+      "typical": 85,
       "annualInflation": 0.02,
-      "notes": "Two local lines: Free Mobile 5G+ 350 Go at 19.99 EUR each (9.99-15.99 for Freebox subscribers), ~40/mo; plus the stored Google Fi Flexible US-number line at $20/mo base (~19 EUR). Min = 2 discounted Free lines + Fi; max keeps headroom for Fi data.",
-      "lastVerified": "2026-11-07",
-      "sources": [
-        {
-          "title": "Selectra - Forfaits Free Mobile 2026",
-          "url": "https://selectra.info/telecom/fournisseurs/free/mobile",
-          "accessed": "2026-11-07"
-        },
-        {
-          "title": "UpPhone - Google Fi Flexible plan",
-          "url": "https://www.upphone.com/cell-phone-plans/googlefi/googlefi-flexible/",
-          "accessed": "2026-11-07"
-        }
-      ]
+      "notes": "Google Fi Flexible (US Number) + Free Mobile (Local). 2 phones, 1.5GB+ high-speed data each, all taxes included."
     },
     "miscellaneous": {
       "min": 50,

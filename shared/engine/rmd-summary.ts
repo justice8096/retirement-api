@@ -13,12 +13,18 @@ export interface RmdDigest {
   totalConversions: number;
   totalConversionTax: number;
   totalIrmaa: number;
+  /** Voluntary pre-tax draws and the tax charged on them (0 unless taxVoluntaryDraws). */
+  totalVoluntaryDraws: number;
+  totalVoluntaryTax: number;
+  /** Every federal tax and surcharge the pass deducted: voluntary + RMD + conversion + IRMAA. */
+  totalTaxAndIrmaa: number;
   firstRmdSimYear: number;
   firstRmdMean: number;
   peakRmdSimYear: number;
   peakRmdMean: number;
   meanGrossByYear: number[];
   meanTaxByYear: number[];
+  meanVoluntaryTaxByYear: number[];
   meanConversionByYear: number[];
   meanConversionTaxByYear: number[];
   meanExcessByYear: number[];
@@ -48,12 +54,17 @@ export function digestRmdSummary(m: RmdSummary): RmdDigest {
     totalConversions: sum(m.meanConversionByYear),
     totalConversionTax: sum(m.meanConversionTaxByYear),
     totalIrmaa: sum(m.meanIrmaaByYear),
+    totalVoluntaryDraws: sum(m.meanVoluntaryDrawByYear ?? []),
+    totalVoluntaryTax: sum(m.meanVoluntaryTaxByYear ?? []),
+    totalTaxAndIrmaa: sum(m.meanVoluntaryTaxByYear ?? []) + sum(m.meanTaxByYear)
+      + sum(m.meanConversionTaxByYear) + sum(m.meanIrmaaByYear),
     firstRmdSimYear: firstYear,
     firstRmdMean: firstYear >= 0 ? Math.round(m.meanGrossByYear[firstYear]) : 0,
     peakRmdSimYear: peakYear,
     peakRmdMean: Math.round(m.meanGrossByYear[peakYear] ?? 0),
     meanGrossByYear: round(m.meanGrossByYear),
     meanTaxByYear: round(m.meanTaxByYear),
+    meanVoluntaryTaxByYear: round(m.meanVoluntaryTaxByYear ?? []),
     meanConversionByYear: round(m.meanConversionByYear),
     meanConversionTaxByYear: round(m.meanConversionTaxByYear),
     meanExcessByYear: round(m.meanExcessByYear),

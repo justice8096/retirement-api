@@ -611,11 +611,14 @@ export function runMonteCarlo(p) {
         tax: new Array(years).fill(0),
         conversion: new Array(years).fill(0),
         conversionTax: new Array(years).fill(0),
+        voluntaryDraw: new Array(years).fill(0),
+        voluntaryTax: new Array(years).fill(0),
         tradEnd: new Array(years).fill(0),
         irmaa: new Array(years).fill(0),
         magi: new Array(years).fill(0),
     } : null;
     const rmdBracket = rmdOn && (p.rmdTaxMode ?? 'flat') === 'bracket';
+    const taxVoluntary = rmdOn && !!p.taxVoluntaryDraws;
     // Indexation of the 2027 tables to the sim's calendar start year.
     // Both the IRMAA tables (CMS 2027) and the ordinary-tax tables (IRS 2027)
     // are 2027-based. The exponent may be negative for a 2026 start, deflating them.
@@ -1134,6 +1137,13 @@ export function runMonteCarlo(p) {
                     otherOrdinary: otherOrdinaryNow, ssAnnual: ssAnnualNow, filingStatus: filingNow,
                     filers65, indexFactor: taxIndexBase * cumInfl,
                 };
+                // 1b. Optional tax on the voluntary pre-tax draw itself, stacked on
+                //     the year's non-draw ordinary income and Social Security.
+                let voluntaryTax = 0;
+                if (taxVoluntary && voluntaryTrad > 0) {
+                    voluntaryTax = ordinaryTaxDelta({ ...taxInp, otherOrdinary: otherOrdinaryNow - voluntaryTrad }, voluntaryTrad);
+                    bal -= voluntaryTax;
+                }
                 // 2. RMD per living owner from the prior year-end bucket and the age
                 //    attained this calendar year. Only the excess over this year's
                 //    voluntary pre-tax draw is forced. The RMD comes out BEFORE any
@@ -1224,6 +1234,8 @@ export function runMonteCarlo(p) {
                 rmdAcc.tax[y] += rmdTax;
                 rmdAcc.conversion[y] += convDone;
                 rmdAcc.conversionTax[y] += convTax;
+                rmdAcc.voluntaryDraw[y] += voluntaryTrad;
+                rmdAcc.voluntaryTax[y] += voluntaryTax;
                 rmdAcc.tradEnd[y] += trad.reduce((s, v) => s + v, 0);
             }
             // Late-pass dispatch (#31 step 2a + priority 2) — handles event
@@ -1474,6 +1486,8 @@ export function runMonteCarlo(p) {
                 meanTaxByYear: rmdAcc.tax.map((v) => v / effectiveRuns),
                 meanConversionByYear: rmdAcc.conversion.map((v) => v / effectiveRuns),
                 meanConversionTaxByYear: rmdAcc.conversionTax.map((v) => v / effectiveRuns),
+                meanVoluntaryDrawByYear: rmdAcc.voluntaryDraw.map((v) => v / effectiveRuns),
+                meanVoluntaryTaxByYear: rmdAcc.voluntaryTax.map((v) => v / effectiveRuns),
                 meanTraditionalEndByYear: rmdAcc.tradEnd.map((v) => v / effectiveRuns),
                 meanIrmaaByYear: rmdAcc.irmaa.map((v) => v / effectiveRuns),
                 meanMagiByYear: rmdAcc.magi.map((v) => v / effectiveRuns),

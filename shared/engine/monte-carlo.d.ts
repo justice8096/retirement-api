@@ -768,6 +768,19 @@ export interface MonteCarloParams {
      */
     rmdTaxMode?: 'flat' | 'bracket';
     /**
+     * Tax the year's voluntary pre-tax draw (spending funded from the
+     * traditional bucket) by bracket stacking. Requires `rmdEnabled`.
+     * Off by default because segment-based callers already tax those
+     * draws through `monthlyIncomeTax`; turn it on for flat-spending
+     * callers (POST /api/simulate) that carry no income-tax line, or the
+     * draws come out untaxed. The draw is stacked on the year's non-draw
+     * ordinary income and Social Security (so the SS torpedo applies),
+     * ahead of the forced RMD excess and conversions, and the tax is paid
+     * from the balance with no same-year gross-up. Uses the same federal
+     * tables as rmdTaxMode 'bracket' whatever rmdTaxMode is set to.
+     */
+    taxVoluntaryDraws?: boolean;
+    /**
      * Medicare IRMAA surcharges driven by the RMD pass's own MAGI proxy
      * (ordinary income + conversions + forced RMD excess + taxable SS), with
      * the statutory two-year lookback. Requires `rmdEnabled`. Each living
@@ -921,6 +934,10 @@ export interface RmdSummary {
     meanExcessByYear: number[];
     /** Tax deducted on the forced excess. */
     meanTaxByYear: number[];
+    /** Voluntary pre-tax draw funding the year's spending shortfall. */
+    meanVoluntaryDrawByYear?: number[];
+    /** Tax deducted on the voluntary draw (only when taxVoluntaryDraws). */
+    meanVoluntaryTaxByYear?: number[];
     /** Roth conversion executed. */
     meanConversionByYear: number[];
     /** Tax deducted on conversions. */
